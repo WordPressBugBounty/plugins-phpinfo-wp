@@ -2,8 +2,8 @@
 Contributors: exeebit
 Tags: site health, health check, php compatibility, troubleshooting, phpinfo
 Requires at least: 5.9
-Tested up to: 7.1.3
-Stable tag: 8.0.7
+Tested up to: 7.1.5
+Stable tag: 8.0.8
 Requires PHP: 7.3
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -165,6 +165,11 @@ Yes. Unlike scanners that rely on PHP_CodeSniffer or the `exec()` function, our 
 9. Executive White-Label PDF Audit Report (Pro): Generate client-ready site audit reports with your agency logo, custom accent branding, and server health breakdown.
 
 == Changelog ==
+
+= 8.0.8 =
+* Compatibility: Confirmed full compatibility with WordPress 7.1.5.
+* Fix: Resolved an issue on the updates screen and improved reliability. Special thanks to Vere Chappell for reporting this.
+* Improved: General performance, stability improvements, and bug fixes.
 
 = 8.0.7 =
 * Improved: Enhanced license verification reliability and offline support.

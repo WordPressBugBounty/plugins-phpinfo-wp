@@ -96,6 +96,9 @@ class Phpinfo_WP_Whats_New_Notice {
             '8.0.7' => [
                 'headline' => 'phpinfo() WP 8.0.7 — Server Intelligence & Security Suite',
             ],
+            '8.0.8' => [
+                'headline' => 'phpinfo() WP 8.0.8 — Server Intelligence & Security Suite',
+            ],
         ];
 
         $notice = $catalog[PHPINFOWP_VERSION] ?? [

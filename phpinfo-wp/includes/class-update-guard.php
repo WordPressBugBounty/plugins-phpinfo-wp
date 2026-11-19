@@ -1364,8 +1364,12 @@ class Phpinfo_WP_Update_Guard {
      */
     public static function render_core_preamble(): void {
         if (!class_exists('Phpinfo_WP_Update_Audit')) return;
-        $target_ver = Phpinfo_WP_Update_Audit::get_target_wp();
-        $target_php = Phpinfo_WP_Update_Audit::get_target_php();
+        $target_ver = method_exists('Phpinfo_WP_Update_Audit', 'get_target_wp')
+            ? Phpinfo_WP_Update_Audit::get_target_wp()
+            : (method_exists('Phpinfo_WP_Update_Audit', 'default_target') ? Phpinfo_WP_Update_Audit::default_target() : get_bloginfo('version'));
+        $target_php = method_exists('Phpinfo_WP_Update_Audit', 'get_target_php')
+            ? Phpinfo_WP_Update_Audit::get_target_php($target_ver)
+            : '7.4';
 
         $cached = get_option('phpinfowp_update_audit_cache', null);
         $audit_url = admin_url('admin.php?page=piwp-update-audit');

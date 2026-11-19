@@ -88,6 +88,21 @@ class Phpinfo_WP_Update_Audit {
         return self::major_minor($current);
     }
 
+    /**
+     * Target WordPress version for pre-flight core audits.
+     */
+    public static function get_target_wp(): string {
+        return self::default_target();
+    }
+
+    /**
+     * Minimum PHP requirement for the target WordPress version.
+     */
+    public static function get_target_php(?string $target_wp = null): string {
+        $target = $target_wp ?: self::default_target();
+        return self::core_php_requirement($target);
+    }
+
     // -------------------------------------------------------------------------
     // Rulesets
     // -------------------------------------------------------------------------
@@ -662,7 +677,7 @@ class Phpinfo_WP_Update_Audit {
     }
 
     /** Best-effort: what PHP the target core needs. Cloud floor map wins. */
-    private static function core_php_requirement(string $target): string {
+    public static function core_php_requirement(string $target): string {
         $r = self::remote_ruleset();
         if ($r && !empty($r['core_php_floor']) && is_array($r['core_php_floor'])) {
             $floor = $r['core_php_floor'];

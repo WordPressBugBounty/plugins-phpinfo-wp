@@ -316,7 +316,7 @@ if ($is_pro && empty($triage_items) && $is_capped && (int)$locked_n > 0) {
                 <span class="dashicons dashicons-info"></span> <?php _e('phpinfo() Raw Viewer', 'phpinfo-wp'); ?>
             </a>
             <?php if (!$is_pro): ?>
-                <a href="https://exeebit.com/phpinfo-wp#pricing" target="_blank" rel="noopener" class="button button-primary phpinfowp-btn-upgrade-top">
+                <a href="https://phpinfowp.com/pricing" target="_blank" rel="noopener" class="button button-primary phpinfowp-btn-upgrade-top">
                     <span class="dashicons dashicons-star-filled" style="color:#fbbf24; font-size:14px; width:14px; height:14px; margin-right:4px;"></span>
                     <?php _e('Upgrade to Pro', 'phpinfo-wp'); ?>
                 </a>
@@ -480,7 +480,7 @@ if ($is_pro && empty($triage_items) && $is_capped && (int)$locked_n > 0) {
                                 </div>
                                 <p style="margin:0 0 4px; font-size:13.5px; font-weight:800; color:#0f172a;"><?php _e('Full Server Audit — Pro Only', 'phpinfo-wp'); ?></p>
                                 <p style="margin:0 0 12px; font-size:12px; color:#64748b; line-height:1.5;"><?php _e('Unlock the complete dual-track audit: see your server&#39;s real configuration score alongside your site-level score, with actionable server-level recommendations.', 'phpinfo-wp'); ?></p>
-                                <a href="https://exeebit.com/phpinfo-wp#pricing" target="_blank" rel="noopener" class="button" style="background:#6366f1; border-color:#4f46e5; color:#fff; font-weight:700; font-size:12px; height:32px; line-height:30px; padding:0 16px; border-radius:6px; text-decoration:none; display:inline-block;">
+                                <a href="https://phpinfowp.com/pricing" target="_blank" rel="noopener" class="button" style="background:#6366f1; border-color:#4f46e5; color:#fff; font-weight:700; font-size:12px; height:32px; line-height:30px; padding:0 16px; border-radius:6px; text-decoration:none; display:inline-block;">
                                     <span class="dashicons dashicons-star-filled" style="font-size:13px; width:13px; height:13px; color:#fbbf24; margin-right:4px; vertical-align:middle;"></span>
                                     <?php _e('Upgrade to Pro &rarr;', 'phpinfo-wp'); ?>
                                 </a>
@@ -616,7 +616,7 @@ if ($is_pro && empty($triage_items) && $is_capped && (int)$locked_n > 0) {
                     </div>
                     <strong class="phpinfowp-pct-title"><?php _e('Security Triage & Priority Alerts', 'phpinfo-wp'); ?></strong>
                     <p class="phpinfowp-pct-desc"><?php _e('Automatically surface your top PHP security risks, config inconsistencies, and overdue background tasks — ranked by severity with one-click remediation.', 'phpinfo-wp'); ?></p>
-                    <a href="https://exeebit.com/phpinfo-wp#pricing" target="_blank" rel="noopener" class="button" style="background:#6366f1; border-color:#4f46e5; color:#fff; font-weight:700; font-size:12px; margin-top:4px; text-decoration:none;">
+                    <a href="https://phpinfowp.com/pricing" target="_blank" rel="noopener" class="button" style="background:#6366f1; border-color:#4f46e5; color:#fff; font-weight:700; font-size:12px; margin-top:4px; text-decoration:none;">
                         <span class="dashicons dashicons-star-filled" style="font-size:13px; width:13px; height:13px; color:#fbbf24; margin-right:4px; vertical-align:middle;"></span>
                         <?php _e('Upgrade to Pro &rarr;', 'phpinfo-wp'); ?>
                     </a>
@@ -730,7 +730,7 @@ if ($is_pro && empty($triage_items) && $is_capped && (int)$locked_n > 0) {
             </div>
 
             <div class="phpinfowp-tel-footer">
-                <a href="<?php echo esc_url($is_pro ? admin_url('admin.php?page=piwp-db-health') : 'https://exeebit.com/phpinfo-wp#pricing'); ?>" <?php echo $is_pro ? '' : 'target="_blank" rel="noopener"'; ?> class="phpinfowp-tel-link">
+                <a href="<?php echo esc_url($is_pro ? admin_url('admin.php?page=piwp-db-health') : 'https://phpinfowp.com/pricing'); ?>" <?php echo $is_pro ? '' : 'target="_blank" rel="noopener"'; ?> class="phpinfowp-tel-link">
                     <?php echo $is_pro ? __('Database Health & Optimization', 'phpinfo-wp') : __('Unlock Database Health &rarr;', 'phpinfo-wp'); ?>
                 </a>
             </div>
@@ -858,7 +858,7 @@ if ($is_pro && empty($triage_items) && $is_capped && (int)$locked_n > 0) {
             </div>
 
             <div class="phpinfowp-tel-footer">
-                <a href="<?php echo esc_url($is_pro ? admin_url('admin.php?page=piwp-cron') : 'https://exeebit.com/phpinfo-wp#pricing'); ?>" <?php echo $is_pro ? '' : 'target="_blank" rel="noopener"'; ?> class="phpinfowp-tel-link">
+                <a href="<?php echo esc_url($is_pro ? admin_url('admin.php?page=piwp-cron') : 'https://phpinfowp.com/pricing'); ?>" <?php echo $is_pro ? '' : 'target="_blank" rel="noopener"'; ?> class="phpinfowp-tel-link">
                     <?php echo $is_pro ? __('Inspect WP-Cron Schedule', 'phpinfo-wp') : __('Unlock WP-Cron Manager &rarr;', 'phpinfo-wp'); ?>
                 </a>
             </div>

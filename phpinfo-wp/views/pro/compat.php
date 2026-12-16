@@ -59,7 +59,7 @@ if (class_exists('Phpinfo_WP_Background_Scan')) {
                     <?php _e('Upgrade to Pro for automated post-update crash detection, instant email alerts, and 1-click rollback if an update breaks your site.', 'phpinfo-wp'); ?>
                 </div>
             </div>
-            <a href="https://exeebit.com/phpinfo-wp#pricing" target="_blank" rel="noopener" class="button button-primary" style="background:#6366f1; border-color:#6366f1; height:36px; line-height:34px; font-weight:600; font-size:13px; padding:0 18px; border-radius:6px; white-space:nowrap; flex-shrink:0; text-decoration:none; box-shadow:0 2px 6px rgba(99,102,241,0.25); display:inline-flex; align-items:center; justify-content:center; align-self:center; margin:0;">
+            <a href="https://phpinfowp.com/pricing" target="_blank" rel="noopener" class="button button-primary" style="background:#6366f1; border-color:#6366f1; height:36px; line-height:34px; font-weight:600; font-size:13px; padding:0 18px; border-radius:6px; white-space:nowrap; flex-shrink:0; text-decoration:none; box-shadow:0 2px 6px rgba(99,102,241,0.25); display:inline-flex; align-items:center; justify-content:center; align-self:center; margin:0;">
                 <?php _e('Get Pro &rarr;', 'phpinfo-wp'); ?>
             </a>
         </div>

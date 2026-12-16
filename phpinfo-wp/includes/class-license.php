@@ -336,7 +336,7 @@ class Phpinfo_WP_License {
             } elseif ($reason === 'site_limit_exceeded') {
                 $msg = __('Activation failed: This license has reached its maximum site limit. Upgrade your license or deactivate another site.', 'phpinfo-wp');
             } elseif (in_array($reason, ['revoked', 'refund', 'refunded', 'dispute', 'disputed'], true)) {
-                $msg = __('Activation failed: This license has been revoked or refunded. Contact support@exeebit.com.', 'phpinfo-wp');
+                $msg = __('Activation failed: This license has been revoked or refunded. Contact support@phpinfowp.com.', 'phpinfo-wp');
             } elseif ($reason === 'expired') {
                 $msg = __('Activation failed: This license has expired. Please renew your license to continue using Pro features.', 'phpinfo-wp');
             } else {

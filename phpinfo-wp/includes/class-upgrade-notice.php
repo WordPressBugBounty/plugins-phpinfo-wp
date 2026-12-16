@@ -90,7 +90,7 @@ class Phpinfo_WP_Upgrade_Notice {
                     '<strong>WordPress 7.0 integration:</strong> exposes 6 audit abilities via the new Abilities API for AI assistants, and adds an <code>Explain with AI</code> button on failing Config Grader checks (uses core AI Client + Connectors API — no keys handled here).',
                     'Repositioned as a maintained alternative to the abandoned Health Check & Troubleshooting plugin.',
                 ],
-                'cta_url'   => 'https://exeebit.com/phpinfo-wp',
+                'cta_url'   => 'https://phpinfowp.com',
                 'cta_label' => 'See what\'s new',
             ],
         ];

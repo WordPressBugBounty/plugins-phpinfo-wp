@@ -139,7 +139,7 @@ class Phpinfo_WP_Admin_Bar {
                                 <?php echo $hud_grade_display; ?> <span style="font-weight:400;opacity:.75;font-size:10px;">(<?php echo (int)$status['score']; ?>)</span>
                             </a>
                         <?php else: ?>
-                            <a href="https://exeebit.com/phpinfo-wp#pricing" target="_blank" rel="noopener noreferrer" class="phpinfowp-hud-grade-badge grade-pro-only" title="<?php esc_attr_e('Server Telemetry & host-locked analysis is a Pro feature — Click to unlock', 'phpinfo-wp'); ?>">
+                            <a href="https://phpinfowp.com/pricing" target="_blank" rel="noopener noreferrer" class="phpinfowp-hud-grade-badge grade-pro-only" title="<?php esc_attr_e('Server Telemetry & host-locked analysis is a Pro feature — Click to unlock', 'phpinfo-wp'); ?>">
                                 <?php _e('PRO ONLY', 'phpinfo-wp'); ?>
                             </a>
                         <?php endif; ?>
@@ -158,7 +158,7 @@ class Phpinfo_WP_Admin_Bar {
                                 <?php echo esc_html($site_ctl_grade); ?> <span style="font-weight:400;opacity:.75;font-size:10px;">(<?php echo $site_ctl_score; ?>)</span>
                             </a>
                         <?php else: ?>
-                            <a href="https://exeebit.com/phpinfo-wp#pricing" target="_blank" rel="noopener noreferrer" class="phpinfowp-hud-grade-badge grade-pro-only" title="<?php esc_attr_e('Site Controllable actionable issue audit is a Pro feature — Click to unlock', 'phpinfo-wp'); ?>">
+                            <a href="https://phpinfowp.com/pricing" target="_blank" rel="noopener noreferrer" class="phpinfowp-hud-grade-badge grade-pro-only" title="<?php esc_attr_e('Site Controllable actionable issue audit is a Pro feature — Click to unlock', 'phpinfo-wp'); ?>">
                                 <?php _e('PRO ONLY', 'phpinfo-wp'); ?>
                             </a>
                         <?php endif; ?>
@@ -322,7 +322,7 @@ class Phpinfo_WP_Admin_Bar {
                         <span class="phpinfowp-saas-tag">Zero SaaS Tracking</span>
                     </div>
                 <?php else: ?>
-                    <a href="https://exeebit.com/phpinfo-wp#pricing" target="_blank" rel="noopener noreferrer" class="phpinfowp-hud-upsell-link">
+                    <a href="https://phpinfowp.com/pricing" target="_blank" rel="noopener noreferrer" class="phpinfowp-hud-upsell-link">
                         <span class="piwp-upsell-tag"><?php _e('PRO', 'phpinfo-wp'); ?></span>
                         <span class="piwp-upsell-copy"><?php _e('Unlock 1-Click Fixes &amp; Update Guard', 'phpinfo-wp'); ?></span>
                         <span class="piwp-upsell-arrow">&rarr;</span>

@@ -84,7 +84,7 @@ class Phpinfo_WP_Admin_Nav {
                 'desc'  => __('Get help from our engineers and read documentation', 'phpinfo-wp'),
                 'tabs'  => [
                     'piwp-support' => ['label' => __('Support', 'phpinfo-wp'),           'pro' => false, 'icon' => 'dashicons-sos'],
-                    'piwp-docs'    => ['label' => __('Documentation ↗', 'phpinfo-wp'),     'pro' => false, 'icon' => 'dashicons-book-alt', 'url' => 'https://exeebit.com/phpinfo-wp/docs', 'external' => true],
+                    'piwp-docs'    => ['label' => __('Documentation ↗', 'phpinfo-wp'),     'pro' => false, 'icon' => 'dashicons-book-alt', 'url' => 'https://phpinfowp.com/docs', 'external' => true],
                 ],
             ],
         ];
@@ -361,7 +361,7 @@ class Phpinfo_WP_Admin_Nav {
                     </div>
                 <?php elseif (!$is_pro): ?>
                     <div style="margin-top:12px; border-top:1px solid #e2e8f0; padding-top:10px;">
-                        <a href="https://exeebit.com/phpinfo-wp#pricing" target="_blank" rel="noopener" class="button button-primary" style="width:100%; text-align:center; justify-content:center; display:flex; align-items:center; gap:6px; font-size:12px; font-weight:600; height:32px; line-height:30px; background:#777BB3; border-color:#777BB3; text-decoration:none;">
+                        <a href="https://phpinfowp.com/pricing" target="_blank" rel="noopener" class="button button-primary" style="width:100%; text-align:center; justify-content:center; display:flex; align-items:center; gap:6px; font-size:12px; font-weight:600; height:32px; line-height:30px; background:#777BB3; border-color:#777BB3; text-decoration:none;">
                             <span class="dashicons dashicons-lock" style="font-size:14px; width:14px; height:14px; margin-top:2px;"></span>
                             <?php _e('Unlock DB Optimizer &rarr;', 'phpinfo-wp'); ?>
                         </a>
@@ -462,7 +462,7 @@ class Phpinfo_WP_Admin_Nav {
                     </div>
                 <?php else: ?>
                     <div style="margin-top:12px; border-top:1px solid #e2e8f0; padding-top:10px;">
-                        <a href="https://exeebit.com/phpinfo-wp#pricing" target="_blank" rel="noopener" class="button button-primary" style="width:100%; text-align:center; justify-content:center; display:flex; align-items:center; gap:6px; font-size:12px; font-weight:600; height:32px; line-height:30px; background:#777BB3; border-color:#777BB3; text-decoration:none;">
+                        <a href="https://phpinfowp.com/pricing" target="_blank" rel="noopener" class="button button-primary" style="width:100%; text-align:center; justify-content:center; display:flex; align-items:center; gap:6px; font-size:12px; font-weight:600; height:32px; line-height:30px; background:#777BB3; border-color:#777BB3; text-decoration:none;">
                             <span class="dashicons dashicons-lock" style="font-size:14px; width:14px; height:14px; margin-top:2px;"></span>
                             <?php _e('Unlock API Monitor &rarr;', 'phpinfo-wp'); ?>
                         </a>
@@ -955,7 +955,7 @@ class Phpinfo_WP_Admin_Nav {
 
                 <?php if (!$is_pro): ?>
                     <div style="margin-top:12px; border-top:1px solid #e2e8f0; padding-top:10px;">
-                        <a href="https://exeebit.com/phpinfo-wp#pricing" target="_blank" rel="noopener" class="button button-primary" style="width:100%; text-align:center; justify-content:center; display:flex; align-items:center; gap:6px; font-size:12px; font-weight:600; height:32px; line-height:30px; background:#777BB3; border-color:#777BB3; text-decoration:none;">
+                        <a href="https://phpinfowp.com/pricing" target="_blank" rel="noopener" class="button button-primary" style="width:100%; text-align:center; justify-content:center; display:flex; align-items:center; gap:6px; font-size:12px; font-weight:600; height:32px; line-height:30px; background:#777BB3; border-color:#777BB3; text-decoration:none;">
                             <span class="dashicons dashicons-lock" style="font-size:14px; width:14px; height:14px; margin-top:2px;"></span>
                             <?php _e('Unlock Permissions Audit &rarr;', 'phpinfo-wp'); ?>
                         </a>
@@ -1027,7 +1027,7 @@ class Phpinfo_WP_Admin_Nav {
 
                 <?php if (!$is_pro): ?>
                     <div style="margin-top:12px; border-top:1px solid #e2e8f0; padding-top:10px;">
-                        <a href="https://exeebit.com/phpinfo-wp#pricing" target="_blank" rel="noopener" class="button button-primary" style="width:100%; text-align:center; justify-content:center; display:flex; align-items:center; gap:6px; font-size:12px; font-weight:600; height:32px; line-height:30px; background:#777BB3; border-color:#777BB3; text-decoration:none;">
+                        <a href="https://phpinfowp.com/pricing" target="_blank" rel="noopener" class="button button-primary" style="width:100%; text-align:center; justify-content:center; display:flex; align-items:center; gap:6px; font-size:12px; font-weight:600; height:32px; line-height:30px; background:#777BB3; border-color:#777BB3; text-decoration:none;">
                             <span class="dashicons dashicons-lock" style="font-size:14px; width:14px; height:14px; margin-top:2px;"></span>
                             <?php _e('Unlock Security Headers &rarr;', 'phpinfo-wp'); ?>
                         </a>
@@ -1087,7 +1087,7 @@ class Phpinfo_WP_Admin_Nav {
 
                 <?php if (!$is_pro): ?>
                     <div style="margin-top:12px; border-top:1px solid #e2e8f0; padding-top:10px;">
-                        <a href="https://exeebit.com/phpinfo-wp#pricing" target="_blank" rel="noopener" class="button button-primary" style="width:100%; text-align:center; justify-content:center; display:flex; align-items:center; gap:6px; font-size:12px; font-weight:600; height:32px; line-height:30px; background:#777BB3; border-color:#777BB3; text-decoration:none;">
+                        <a href="https://phpinfowp.com/pricing" target="_blank" rel="noopener" class="button button-primary" style="width:100%; text-align:center; justify-content:center; display:flex; align-items:center; gap:6px; font-size:12px; font-weight:600; height:32px; line-height:30px; background:#777BB3; border-color:#777BB3; text-decoration:none;">
                             <span class="dashicons dashicons-lock" style="font-size:14px; width:14px; height:14px; margin-top:2px;"></span>
                             <?php _e('Unlock SSL Monitor &rarr;', 'phpinfo-wp'); ?>
                         </a>
@@ -1348,7 +1348,7 @@ class Phpinfo_WP_Admin_Nav {
 
                 <?php if (!$is_pro): ?>
                     <div style="margin-top:12px; border-top:1px solid #e2e8f0; padding-top:10px;">
-                        <a href="https://exeebit.com/phpinfo-wp#pricing" target="_blank" rel="noopener" class="button button-primary" style="width:100%; text-align:center; justify-content:center; display:flex; align-items:center; gap:6px; font-size:12px; font-weight:600; height:32px; line-height:30px; background:#777BB3; border-color:#777BB3; text-decoration:none;">
+                        <a href="https://phpinfowp.com/pricing" target="_blank" rel="noopener" class="button button-primary" style="width:100%; text-align:center; justify-content:center; display:flex; align-items:center; gap:6px; font-size:12px; font-weight:600; height:32px; line-height:30px; background:#777BB3; border-color:#777BB3; text-decoration:none;">
                             <span class="dashicons dashicons-lock" style="font-size:14px; width:14px; height:14px; margin-top:2px;"></span>
                             <?php _e('Unlock Config Snapshots &rarr;', 'phpinfo-wp'); ?>
                         </a>
@@ -1418,7 +1418,7 @@ class Phpinfo_WP_Admin_Nav {
 
                 <?php if (!$is_pro): ?>
                     <div style="margin-top:12px; border-top:1px solid #e2e8f0; padding-top:10px;">
-                        <a href="https://exeebit.com/phpinfo-wp#pricing" target="_blank" rel="noopener" class="button button-primary" style="width:100%; text-align:center; justify-content:center; display:flex; align-items:center; gap:6px; font-size:12px; font-weight:600; height:32px; line-height:30px; background:#777BB3; border-color:#777BB3; text-decoration:none;">
+                        <a href="https://phpinfowp.com/pricing" target="_blank" rel="noopener" class="button button-primary" style="width:100%; text-align:center; justify-content:center; display:flex; align-items:center; gap:6px; font-size:12px; font-weight:600; height:32px; line-height:30px; background:#777BB3; border-color:#777BB3; text-decoration:none;">
                             <span class="dashicons dashicons-lock" style="font-size:14px; width:14px; height:14px; margin-top:2px;"></span>
                             <?php _e('Unlock WP-Cron Monitor &rarr;', 'phpinfo-wp'); ?>
                         </a>
@@ -1501,7 +1501,7 @@ class Phpinfo_WP_Admin_Nav {
 
                 <?php if (!$is_pro): ?>
                     <div style="margin-top:12px; border-top:1px solid #e2e8f0; padding-top:10px;">
-                        <a href="https://exeebit.com/phpinfo-wp#pricing" target="_blank" rel="noopener" class="button button-primary" style="width:100%; text-align:center; justify-content:center; display:flex; align-items:center; gap:6px; font-size:12px; font-weight:600; height:32px; line-height:30px; background:#777BB3; border-color:#777BB3; text-decoration:none;">
+                        <a href="https://phpinfowp.com/pricing" target="_blank" rel="noopener" class="button button-primary" style="width:100%; text-align:center; justify-content:center; display:flex; align-items:center; gap:6px; font-size:12px; font-weight:600; height:32px; line-height:30px; background:#777BB3; border-color:#777BB3; text-decoration:none;">
                             <span class="dashicons dashicons-lock" style="font-size:14px; width:14px; height:14px; margin-top:2px;"></span>
                             <?php _e('Unlock Mail Health Monitor &rarr;', 'phpinfo-wp'); ?>
                         </a>
@@ -1564,7 +1564,7 @@ class Phpinfo_WP_Admin_Nav {
 
                 <?php if (!$is_pro): ?>
                     <div style="margin-top:12px; border-top:1px solid #e2e8f0; padding-top:10px;">
-                        <a href="https://exeebit.com/phpinfo-wp#pricing" target="_blank" rel="noopener" class="button button-primary" style="width:100%; text-align:center; justify-content:center; display:flex; align-items:center; gap:6px; font-size:12px; font-weight:600; height:32px; line-height:30px; background:#777BB3; border-color:#777BB3; text-decoration:none;">
+                        <a href="https://phpinfowp.com/pricing" target="_blank" rel="noopener" class="button button-primary" style="width:100%; text-align:center; justify-content:center; display:flex; align-items:center; gap:6px; font-size:12px; font-weight:600; height:32px; line-height:30px; background:#777BB3; border-color:#777BB3; text-decoration:none;">
                             <span class="dashicons dashicons-lock" style="font-size:14px; width:14px; height:14px; margin-top:2px;"></span>
                             <?php _e('Unlock Alert Engine &rarr;', 'phpinfo-wp'); ?>
                         </a>
@@ -1655,7 +1655,7 @@ class Phpinfo_WP_Admin_Nav {
 
                 <?php if (!$is_pro): ?>
                     <div style="margin-top:12px; border-top:1px solid #e2e8f0; padding-top:10px;">
-                        <a href="https://exeebit.com/phpinfo-wp#pricing" target="_blank" rel="noopener" class="button button-primary" style="width:100%; text-align:center; justify-content:center; display:flex; align-items:center; gap:6px; font-size:12px; font-weight:600; height:32px; line-height:30px; background:#777BB3; border-color:#777BB3; text-decoration:none;">
+                        <a href="https://phpinfowp.com/pricing" target="_blank" rel="noopener" class="button button-primary" style="width:100%; text-align:center; justify-content:center; display:flex; align-items:center; gap:6px; font-size:12px; font-weight:600; height:32px; line-height:30px; background:#777BB3; border-color:#777BB3; text-decoration:none;">
                             <span class="dashicons dashicons-lock" style="font-size:14px; width:14px; height:14px; margin-top:2px;"></span>
                             <?php _e('Unlock Error Log &rarr;', 'phpinfo-wp'); ?>
                         </a>

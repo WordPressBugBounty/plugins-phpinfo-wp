@@ -114,7 +114,7 @@ foreach ($sysinfo as $k => $v) {
                 </p>
             </div>
         </div>
-        <a href="https://exeebit.com/phpinfo-wp/docs" target="_blank" rel="noopener noreferrer" class="button button-secondary" style="height:34px; line-height:32px; padding:0 16px; font-size:13px; font-weight:600; display:inline-flex; align-items:center; gap:6px; white-space:nowrap;">
+        <a href="https://phpinfowp.com/docs" target="_blank" rel="noopener noreferrer" class="button button-secondary" style="height:34px; line-height:32px; padding:0 16px; font-size:13px; font-weight:600; display:inline-flex; align-items:center; gap:6px; white-space:nowrap;">
             <?php _e('Browse Documentation', 'phpinfo-wp'); ?> <span class="dashicons dashicons-external" style="font-size:15px; width:15px; height:15px; vertical-align:middle; line-height:1;"></span>
         </a>
     </div>
@@ -173,7 +173,7 @@ foreach ($sysinfo as $k => $v) {
                     <p style="margin:0 0 14px; font-size:13px; color:#475569; line-height:1.5; max-width:440px; margin-left:auto; margin-right:auto;">
                         <?php _e('Get direct private email ticket support, <24-hour response SLA (including weekends), and expert server troubleshooting from our core engineers.', 'phpinfo-wp'); ?>
                     </p>
-                    <a href="https://exeebit.com/phpinfo-wp#pricing" target="_blank" rel="noopener" class="button button-primary" style="background:#6366f1; border-color:#6366f1; min-height:38px; line-height:36px; padding:0 22px; font-size:13.5px; font-weight:600; border-radius:6px; box-shadow:0 2px 6px rgba(99,102,241,0.25);">
+                    <a href="https://phpinfowp.com/pricing" target="_blank" rel="noopener" class="button button-primary" style="background:#6366f1; border-color:#6366f1; min-height:38px; line-height:36px; padding:0 22px; font-size:13.5px; font-weight:600; border-radius:6px; box-shadow:0 2px 6px rgba(99,102,241,0.25);">
                         <?php _e('Unlock Pro Support &rarr;', 'phpinfo-wp'); ?>
                     </a>
                     <div style="margin-top:14px; font-size:11.5px; color:#64748b; display:flex; justify-content:center; gap:16px; flex-wrap:wrap;">
@@ -194,7 +194,7 @@ foreach ($sysinfo as $k => $v) {
                     <p style="color:#475569; font-size:14px; line-height:1.6; margin-bottom:20px;">
                         <?php _e('As a Pro user, you get priority email support. If you are experiencing a bug, need help configuring the plugin, or have a feature request, please open a ticket. We usually reply within an hour on weekdays and weekends.', 'phpinfo-wp'); ?>
                     </p>
-                    <a href="https://exeebit.com/support" target="_blank" rel="noopener" class="button button-primary button-large" style="background:#777BB3; border-color:#777BB3;">
+                    <a href="https://phpinfowp.com/support" target="_blank" rel="noopener" class="button button-primary button-large" style="background:#777BB3; border-color:#777BB3;">
                         <?php _e('Open a Support Ticket &rarr;', 'phpinfo-wp'); ?>
                     </a>
                 </div>
@@ -206,7 +206,7 @@ foreach ($sysinfo as $k => $v) {
                     <p style="color:#475569; font-size:13px; line-height:1.5; margin-bottom:14px;">
                         <?php _e('Managing client websites? Upgrade to Unlimited or Lifetime to unlock White-Label PDF Reports (your own agency logo & colors), multi-site license keys, and VIP 1-hour weekend response.', 'phpinfo-wp'); ?>
                     </p>
-                    <a href="https://exeebit.com/phpinfo-wp#pricing" target="_blank" rel="noopener" class="button button-secondary">
+                    <a href="https://phpinfowp.com/pricing" target="_blank" rel="noopener" class="button button-secondary">
                         <?php _e('Upgrade to Unlimited / Lifetime &rarr;', 'phpinfo-wp'); ?>
                     </a>
                 </div>

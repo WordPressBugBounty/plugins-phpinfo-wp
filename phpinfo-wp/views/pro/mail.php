@@ -160,7 +160,7 @@ $row = function($title, $ok, $value, $warning = null) {
                             <span><strong><?php _e('Silent Mail Failure Detection:', 'phpinfo-wp'); ?></strong> <?php _e('Get alerted immediately if your transactional SMTP provider disconnects or authentication expires.', 'phpinfo-wp'); ?></span>
                         </div>
                     </div>
-                    <a href="https://exeebit.com/phpinfo-wp#pricing" target="_blank" rel="noopener" class="button button-primary button-large" style="background:#6366f1; border-color:#6366f1; height:40px; line-height:38px; font-size:14px; font-weight:600; padding:0 26px; border-radius:6px; text-decoration:none; display:inline-block; box-shadow:0 2px 6px rgba(99,102,241,0.25);">
+                    <a href="https://phpinfowp.com/pricing" target="_blank" rel="noopener" class="button button-primary button-large" style="background:#6366f1; border-color:#6366f1; height:40px; line-height:38px; font-size:14px; font-weight:600; padding:0 26px; border-radius:6px; text-decoration:none; display:inline-block; box-shadow:0 2px 6px rgba(99,102,241,0.25);">
                         <?php _e('Unlock Mail Diagnostics with Pro &rarr;', 'phpinfo-wp'); ?>
                     </a>
                 </div>

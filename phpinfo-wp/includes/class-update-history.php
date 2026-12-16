@@ -14,17 +14,24 @@ class Phpinfo_WP_Update_History {
 
     private static function _pro(): bool { return Phpinfo_WP_License::is_valid(); }
 
-    const OPT_SNAPSHOTS   = 'piwp_ug_latest_snapshot';
-    const OPT_ROLLBACK_LOG = 'piwp_ug_rollback_log';
+    const OPT_SNAPSHOTS          = 'piwp_ug_latest_snapshot';
+    const OPT_ROLLBACK_LOG       = 'piwp_ug_rollback_log';
+    const OPT_SNAPSHOT_RETENTION = 'piwp_ug_snapshot_retention';
+    const OPT_ORPHAN_SWEEP_DONE  = 'piwp_ug_orphan_sweep_v1';
+    const DEFAULT_RETENTION      = 1;
+    const ALLOWED_RETENTION      = [0, 1, 2, 3];
 
     public static function register(): void {
         add_filter('upgrader_pre_install',      [self::class, 'pre_install_snapshot'], 10, 2);
         add_action('upgrader_process_complete', [self::class, 'on_update_complete'], 10, 2);
         add_action(self::HEALTH_HOOK,           [self::class, 'deferred_health_check']);
         add_action('admin_notices',             [self::class, 'maybe_show_health_alert']);
-        add_action('wp_ajax_phpinfowp_uh_health_check', [self::class, 'ajax_health_check']);
-        add_action('wp_ajax_phpinfowp_uh_rollback',     [self::class, 'ajax_rollback']);
-        add_action('wp_ajax_phpinfowp_uh_clear',        [self::class, 'ajax_clear']);
+        add_action('admin_init',                [self::class, 'maybe_sweep_orphaned_snapshots']);
+        add_action('wp_ajax_phpinfowp_uh_health_check',      [self::class, 'ajax_health_check']);
+        add_action('wp_ajax_phpinfowp_uh_rollback',          [self::class, 'ajax_rollback']);
+        add_action('wp_ajax_phpinfowp_uh_clear',             [self::class, 'ajax_clear']);
+        add_action('wp_ajax_phpinfowp_uh_snapshot_settings', [self::class, 'ajax_snapshot_settings']);
+        add_action('wp_ajax_phpinfowp_uh_purge_snapshots',   [self::class, 'ajax_purge_snapshots']);
     }
 
     public static function ajax_health_check(): void {
@@ -601,11 +608,35 @@ class Phpinfo_WP_Update_History {
     }
 
     /**
+     * Get the configured per-plugin snapshot retention count (0 = disabled).
+     */
+    public static function get_snapshot_retention(): int {
+        $val = (int) get_option(self::OPT_SNAPSHOT_RETENTION, self::DEFAULT_RETENTION);
+        return in_array($val, self::ALLOWED_RETENTION, true) ? $val : self::DEFAULT_RETENTION;
+    }
+
+    /**
+     * Persist the per-plugin snapshot retention count.
+     */
+    public static function set_snapshot_retention(int $retention): int {
+        $clean = in_array($retention, self::ALLOWED_RETENTION, true) ? $retention : self::DEFAULT_RETENTION;
+        update_option(self::OPT_SNAPSHOT_RETENTION, $clean, false);
+        return $clean;
+    }
+
+    /**
+     * Resolve the backup directory path without creating it.
+     */
+    public static function get_backup_dir(): string {
+        $upload_dir = wp_upload_dir();
+        return trailingslashit($upload_dir['basedir']) . 'piwp-update-guard-backups';
+    }
+
+    /**
      * Initialize secure backup directory for pre-install snapshots.
      */
     public static function init_backup_dir(): string {
-        $upload_dir = wp_upload_dir();
-        $dir        = trailingslashit($upload_dir['basedir']) . 'piwp-update-guard-backups';
+        $dir = self::get_backup_dir();
         if (!file_exists($dir)) {
             wp_mkdir_p($dir);
             @file_put_contents(trailingslashit($dir) . '.htaccess', "Deny from all\n");
@@ -619,7 +650,10 @@ class Phpinfo_WP_Update_History {
      * of the existing plugin directory before core replaces it.
      */
     public static function pre_install_snapshot($response, $hook_extra) {
-        if (empty($hook_extra['plugin'])) return $response;
+        $retention = self::get_snapshot_retention();
+        if ($retention <= 0 || empty($hook_extra['plugin'])) {
+            return $response;
+        }
 
         $plugin_file = $hook_extra['plugin'];
         $slug        = strpos($plugin_file, '/') !== false ? dirname($plugin_file) : basename($plugin_file, '.php');
@@ -628,7 +662,9 @@ class Phpinfo_WP_Update_History {
         if (!is_dir($plugin_dir) || !class_exists('ZipArchive')) return $response;
 
         $backup_dir  = self::init_backup_dir();
-        $backup_path = trailingslashit($backup_dir) . sprintf('%s-%s.zip', sanitize_file_name($slug), time());
+        $safe_slug   = sanitize_file_name($slug);
+        $token       = wp_generate_password(8, false, false);
+        $backup_path = trailingslashit($backup_dir) . sprintf('%s-%d-%s.zip', $safe_slug, time(), $token);
         $zip         = new ZipArchive();
 
         if ($zip->open($backup_path, ZipArchive::CREATE) !== true) return $response;
@@ -644,7 +680,11 @@ class Phpinfo_WP_Update_History {
                 $local_name = 'plugin/' . substr($abs, strlen($plugin_dir) + 1);
                 $zip->addFile($abs, $local_name);
             }
-            $zip->close();
+
+            if ($zip->close() !== true || !file_exists($backup_path) || filesize($backup_path) === 0) {
+                @unlink($backup_path);
+                return $response;
+            }
 
             $from_ver = null;
             if (function_exists('get_plugin_data') && file_exists(trailingslashit(WP_PLUGIN_DIR) . $plugin_file)) {
@@ -654,6 +694,8 @@ class Phpinfo_WP_Update_History {
 
             $snapshots = get_option(self::OPT_SNAPSHOTS, []);
             if (!is_array($snapshots)) $snapshots = [];
+
+            $prev_path = $snapshots[$slug]['path'] ?? '';
             $snapshots[$slug] = [
                 'path'         => $backup_path,
                 'time'         => time(),
@@ -662,11 +704,175 @@ class Phpinfo_WP_Update_History {
                 'slug'         => $slug,
             ];
             update_option(self::OPT_SNAPSHOTS, $snapshots, false);
+
+            self::prune_slug_snapshots($slug, $retention, $backup_path, $prev_path);
         } catch (Throwable $e) {
+            if (file_exists($backup_path)) {
+                @unlink($backup_path);
+            }
             // Never break standard update process on snapshot error
         }
 
         return $response;
+    }
+
+    /**
+     * Prune older snapshot archives for a single plugin slug, keeping at most $keep.
+     */
+    private static function prune_slug_snapshots(string $slug, int $keep, string $newest_path = '', string $prev_path = ''): void {
+        $backup_dir = self::get_backup_dir();
+        if (!is_dir($backup_dir)) return;
+
+        $safe_slug = sanitize_file_name($slug);
+        $pattern   = '/^' . preg_quote($safe_slug, '/') . '-\d+(?:-[A-Za-z0-9]+)?\.zip$/';
+        $matches   = [];
+
+        foreach (glob(trailingslashit($backup_dir) . '*.zip') ?: [] as $file) {
+            if (preg_match($pattern, basename($file))) {
+                $matches[] = $file;
+            }
+        }
+
+        if ($prev_path && $prev_path !== $newest_path && file_exists($prev_path) && !in_array($prev_path, $matches, true)) {
+            $matches[] = $prev_path;
+        }
+
+        usort($matches, static function (string $a, string $b) use ($newest_path): int {
+            if ($a === $newest_path) return -1;
+            if ($b === $newest_path) return 1;
+            $ma = @filemtime($a) ?: 0;
+            $mb = @filemtime($b) ?: 0;
+            return $mb <=> $ma;
+        });
+
+        foreach (array_slice($matches, max(0, $keep)) as $old_file) {
+            if ($old_file !== $newest_path && is_file($old_file)) {
+                @unlink($old_file);
+            }
+        }
+    }
+
+    /**
+     * Return disk usage statistics for the pre-install snapshot backup folder.
+     */
+    public static function get_backup_stats(): array {
+        $dir = self::get_backup_dir();
+        $stats = [
+            'count'          => 0,
+            'bytes'          => 0,
+            'orphaned_count' => 0,
+            'orphaned_bytes' => 0,
+            'dir'            => $dir,
+        ];
+        if (!is_dir($dir)) return $stats;
+
+        $active_paths = [];
+        foreach (self::get_snapshots() as $snap) {
+            if (!empty($snap['path'])) {
+                $active_paths[wp_normalize_path($snap['path'])] = true;
+            }
+        }
+
+        foreach (glob(trailingslashit($dir) . '*.zip') ?: [] as $file) {
+            if (!is_file($file)) continue;
+            $size = (int) (@filesize($file) ?: 0);
+            $stats['count']++;
+            $stats['bytes'] += $size;
+
+            if (empty($active_paths[wp_normalize_path($file)])) {
+                $stats['orphaned_count']++;
+                $stats['orphaned_bytes'] += $size;
+            }
+        }
+
+        return $stats;
+    }
+
+    /**
+     * Purge snapshot zip files on disk (either orphaned only, or all).
+     */
+    public static function purge_snapshots(bool $orphaned_only = false): array {
+        $dir     = self::get_backup_dir();
+        $deleted = 0;
+        $freed   = 0;
+
+        $active_paths = [];
+        if ($orphaned_only) {
+            foreach (self::get_snapshots() as $snap) {
+                if (!empty($snap['path'])) {
+                    $active_paths[wp_normalize_path($snap['path'])] = true;
+                }
+            }
+        }
+
+        if (is_dir($dir)) {
+            foreach (glob(trailingslashit($dir) . '*.zip') ?: [] as $file) {
+                if (!is_file($file)) continue;
+                if ($orphaned_only && !empty($active_paths[wp_normalize_path($file)])) {
+                    continue;
+                }
+                $size = (int) (@filesize($file) ?: 0);
+                if (@unlink($file)) {
+                    $deleted++;
+                    $freed += $size;
+                }
+            }
+        }
+
+        if (!$orphaned_only) {
+            delete_option(self::OPT_SNAPSHOTS);
+        }
+
+        return ['deleted' => $deleted, 'freed_bytes' => $freed];
+    }
+
+    /**
+     * One-time automatic cleanup of orphaned pre-8.0.9 snapshot zips.
+     * Preserves all active rollback archives referenced by OPT_SNAPSHOTS.
+     */
+    public static function maybe_sweep_orphaned_snapshots(): void {
+        if (get_option(self::OPT_ORPHAN_SWEEP_DONE)) return;
+        update_option(self::OPT_ORPHAN_SWEEP_DONE, 1, false);
+        self::purge_snapshots(true);
+    }
+
+    /**
+     * AJAX handler to update snapshot retention settings.
+     */
+    public static function ajax_snapshot_settings(): void {
+        check_ajax_referer('phpinfowp_uh_nonce', 'nonce');
+        if (!current_user_can('manage_options')) {
+            wp_send_json_error(['message' => __('Unauthorized.', 'phpinfo-wp')]);
+        }
+
+        $retention = isset($_POST['retention']) ? (int) $_POST['retention'] : self::DEFAULT_RETENTION;
+        $saved     = self::set_snapshot_retention($retention);
+
+        wp_send_json_success([
+            'retention' => $saved,
+            'stats'     => self::get_backup_stats(),
+        ]);
+    }
+
+    /**
+     * AJAX handler to purge orphaned or all snapshot zip files.
+     */
+    public static function ajax_purge_snapshots(): void {
+        check_ajax_referer('phpinfowp_uh_nonce', 'nonce');
+        if (!current_user_can('manage_options')) {
+            wp_send_json_error(['message' => __('Unauthorized.', 'phpinfo-wp')]);
+        }
+
+        $mode          = isset($_POST['mode']) ? sanitize_key($_POST['mode']) : 'orphaned';
+        $orphaned_only = ($mode !== 'all');
+        $result        = self::purge_snapshots($orphaned_only);
+
+        wp_send_json_success([
+            'deleted'     => $result['deleted'],
+            'freed_bytes' => $result['freed_bytes'],
+            'freed_human' => size_format($result['freed_bytes']),
+            'stats'       => self::get_backup_stats(),
+        ]);
     }
 
     /**

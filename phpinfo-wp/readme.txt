@@ -2,8 +2,8 @@
 Contributors: exeebit
 Tags: site health, health check, php compatibility, troubleshooting, phpinfo
 Requires at least: 5.9
-Tested up to: 7.1.5
-Stable tag: 8.0.8
+Tested up to: 7.2
+Stable tag: 8.0.10
 Requires PHP: 7.3
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -83,7 +83,7 @@ phpinfo() WP gives you **one in-admin plugin** that covers all of it, with a sin
 
 14-day money-back guarantee. Instant license delivery. Site-locked license keys.
 
-Buy at [exeebit.com/phpinfo-wp](https://exeebit.com/phpinfo-wp#pricing).
+Buy at [phpinfowp.com/pricing](https://phpinfowp.com/pricing).
 
 == Installation ==
 
@@ -150,7 +150,7 @@ Yes. Unlike scanners that rely on PHP_CodeSniffer or the `exec()` function, our 
 = Where do I get support? =
 
 *   Free: [WordPress.org support forum](https://wordpress.org/support/plugin/phpinfo-wp/).
-*   Pro: email support@exeebit.com with your license key for priority response.
+*   Pro: email support@phpinfowp.com with your license key for priority response.
 
 == Screenshots ==
 
@@ -165,6 +165,12 @@ Yes. Unlike scanners that rely on PHP_CodeSniffer or the `exec()` function, our 
 9. Executive White-Label PDF Audit Report (Pro): Generate client-ready site audit reports with your agency logo, custom accent branding, and server health breakdown.
 
 == Changelog ==
+
+= 8.0.10 =
+* Compatibility: Confirmed full compatibility with WordPress 7.2.
+* Fix: Update Guard now automatically cleans up older plugin backup files when a new update backup is saved, preventing unnecessary disk usage. Special thanks to Simon Richards for reporting this.
+* Improved: Added an option in Update Guard to turn update backups off or choose how many to keep, along with a backup storage overview and cleanup button.
+* Improved: General performance, stability improvements, and bug fixes.
 
 = 8.0.8 =
 * Compatibility: Confirmed full compatibility with WordPress 7.1.5.

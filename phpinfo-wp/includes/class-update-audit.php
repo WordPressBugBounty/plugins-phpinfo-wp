@@ -855,7 +855,7 @@ class Phpinfo_WP_Update_Audit {
             printf(
                 '<div class="notice notice-info piwp-notice"><p><strong>phpinfo() WP:</strong> WordPress %s is available. '
                 . '<a href="%s">Run a pre-update audit</a> to see which plugins/themes may break. '
-                . '<a href="https://exeebit.com/phpinfo-wp#pricing" target="_blank">Pro</a> warns you here automatically before every core update.</p></div>',
+                . '<a href="https://phpinfowp.com/pricing" target="_blank">Pro</a> warns you here automatically before every core update.</p></div>',
                 esc_html($avail), esc_url($audit_url)
             );
             return;

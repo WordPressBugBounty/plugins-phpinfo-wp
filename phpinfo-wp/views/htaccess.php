@@ -851,7 +851,7 @@ Phpinfo_wp::thankyou();
                       </button>
                   </form>
               <?php else: ?>
-                  <a href="https://exeebit.com/phpinfo-wp#pricing" target="_blank" rel="noopener" class="phpinfowp-btn phpinfowp-btn-primary" style="background:#777BB3; border-color:#777BB3;">
+                  <a href="https://phpinfowp.com/pricing" target="_blank" rel="noopener" class="phpinfowp-btn phpinfowp-btn-primary" style="background:#777BB3; border-color:#777BB3;">
                       <span class="dashicons dashicons-lock" style="font-size:14px; width:14px; height:14px;"></span>
                       <?php _e('Upgrade to Pro', 'phpinfo-wp'); ?>
                   </a>
@@ -912,7 +912,7 @@ Phpinfo_wp::thankyou();
                                   ⚡ <strong><?php _e('These settings can make your site up to 2x faster!', 'phpinfo-wp'); ?></strong> <?php _e('Unlock this optimization snippet and boost your performance instantly.', 'phpinfo-wp'); ?>
                               </p>
                               <div style="display: flex; align-items: center; justify-content: space-between; width: 100%; flex-wrap: wrap; gap: 10px;">
-                                  <a href="https://exeebit.com/phpinfo-wp#pricing" target="_blank" rel="noopener" class="phpinfowp-btn phpinfowp-btn-primary" style="padding: 6px 14px; font-size: 12.5px; background: #777BB3; border-color: #777BB3;">
+                                  <a href="https://phpinfowp.com/pricing" target="_blank" rel="noopener" class="phpinfowp-btn phpinfowp-btn-primary" style="padding: 6px 14px; font-size: 12.5px; background: #777BB3; border-color: #777BB3;">
                                       <span class="dashicons dashicons-lock" style="font-size: 14px; width: 14px; height: 14px;"></span>
                                       <?php _e('Upgrade to Pro', 'phpinfo-wp'); ?>
                                   </a>

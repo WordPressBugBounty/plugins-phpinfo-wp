@@ -25,9 +25,9 @@ if (isset($_POST['phpinfowp_license_action']) && $nonce_field && check_admin_ref
             if ($reason === 'site_limit_exceeded') {
                 $message = __('Activation failed: This license has reached its maximum site limit. Upgrade your license or deactivate another site.', 'phpinfo-wp');
             } elseif ($reason === 'revoked' || $reason === 'refunded' || $reason === 'disputed') {
-                $message = __('Activation failed: This license has been revoked or refunded. Contact <a href="mailto:support@exeebit.com">support@exeebit.com</a>.', 'phpinfo-wp');
+                $message = __('Activation failed: This license has been revoked or refunded. Contact <a href="mailto:support@phpinfowp.com">support@phpinfowp.com</a>.', 'phpinfo-wp');
             } else {
-                $message = __('License key invalid, expired, or unrecognised. If you just purchased, allow a moment for activation to propagate, then try again. Contact <a href="mailto:support@exeebit.com">support@exeebit.com</a> if the problem persists.', 'phpinfo-wp');
+                $message = __('License key invalid, expired, or unrecognised. If you just purchased, allow a moment for activation to propagate, then try again. Contact <a href="mailto:support@phpinfowp.com">support@phpinfowp.com</a> if the problem persists.', 'phpinfo-wp');
             }
             $msg_type  = 'error';
             $is_valid  = false;
@@ -132,7 +132,7 @@ $pillars = [
                 <span class="dashicons dashicons-dismiss"></span>
                 <div class="phpinfowp-license-alert-content">
                     <strong><?php _e('License Revoked.', 'phpinfo-wp'); ?></strong>
-                    <?php _e('This license has been revoked or refunded. Pro features have been disabled. Contact <a href="mailto:support@exeebit.com">support@exeebit.com</a> if you believe this is an error.', 'phpinfo-wp'); ?>
+                    <?php _e('This license has been revoked or refunded. Pro features have been disabled. Contact <a href="mailto:support@phpinfowp.com">support@phpinfowp.com</a> if you believe this is an error.', 'phpinfo-wp'); ?>
                 </div>
             </div>
         <?php elseif ($revoke_reason === 'site_limit_exceeded'): ?>
@@ -148,7 +148,7 @@ $pillars = [
                 <span class="dashicons dashicons-lock"></span>
                 <div class="phpinfowp-license-alert-content">
                     <strong><?php _e('License locked.', 'phpinfo-wp'); ?></strong>
-                    <?php _e('Your license could not be verified with our servers. Re-enter your key to unlock, or contact <a href="mailto:support@exeebit.com">support@exeebit.com</a>.', 'phpinfo-wp'); ?>
+                    <?php _e('Your license could not be verified with our servers. Re-enter your key to unlock, or contact <a href="mailto:support@phpinfowp.com">support@phpinfowp.com</a>.', 'phpinfo-wp'); ?>
                 </div>
             </div>
         <?php endif; ?>
@@ -332,7 +332,7 @@ $pillars = [
                 </div>
                 <p class="description" style="margin-top:10px">
                     This site: <strong><?php echo esc_html(get_site_url()); ?></strong><br>
-                    Don't have a license? <a href="https://exeebit.com/phpinfo-wp#pricing" target="_blank"><?php _e('Get phpinfo() WP Pro →', 'phpinfo-wp'); ?></a>
+                    Don't have a license? <a href="https://phpinfowp.com/pricing" target="_blank"><?php _e('Get phpinfo() WP Pro →', 'phpinfo-wp'); ?></a>
                 </p>
             </form>
 
@@ -494,13 +494,13 @@ $pillars = [
                         <td></td>
                         <td></td>
                         <td>
-                            <a href="https://exeebit.com/phpinfo-wp#pricing" target="_blank" rel="noopener" class="button"><?php _e('Buy Single Site', 'phpinfo-wp'); ?></a>
+                            <a href="https://phpinfowp.com/pricing" target="_blank" rel="noopener" class="button"><?php _e('Buy Single Site', 'phpinfo-wp'); ?></a>
                         </td>
                         <td class="is-featured">
-                            <a href="https://exeebit.com/phpinfo-wp#pricing" target="_blank" rel="noopener" class="button button-primary"><?php _e('Buy Unlimited', 'phpinfo-wp'); ?></a>
+                            <a href="https://phpinfowp.com/pricing" target="_blank" rel="noopener" class="button button-primary"><?php _e('Buy Unlimited', 'phpinfo-wp'); ?></a>
                         </td>
                         <td>
-                            <a href="https://exeebit.com/phpinfo-wp#pricing" target="_blank" rel="noopener" class="button"><?php _e('Buy Lifetime', 'phpinfo-wp'); ?></a>
+                            <a href="https://phpinfowp.com/pricing" target="_blank" rel="noopener" class="button"><?php _e('Buy Lifetime', 'phpinfo-wp'); ?></a>
                         </td>
                     </tr>
                 </tfoot>
@@ -544,7 +544,7 @@ $pillars = [
                     <li><?php _e('1 External API monitor & 3 config snapshots', 'phpinfo-wp'); ?></li>
                     <li><?php _e('1 year of updates & email support', 'phpinfo-wp'); ?></li>
                 </ul>
-                <a href="https://exeebit.com/phpinfo-wp#pricing" target="_blank" rel="noopener" class="button button-primary phpinfowp-pricing-btn"><?php _e('Buy Single Site', 'phpinfo-wp'); ?></a>
+                <a href="https://phpinfowp.com/pricing" target="_blank" rel="noopener" class="button button-primary phpinfowp-pricing-btn"><?php _e('Buy Single Site', 'phpinfo-wp'); ?></a>
             </div>
 
             <!-- Tier 2: Unlimited (Featured) -->
@@ -560,7 +560,7 @@ $pillars = [
                     <li><?php _e('Unlimited snapshots & API monitors', 'phpinfo-wp'); ?></li>
                     <li><?php _e('Priority email support & Multi-site support', 'phpinfo-wp'); ?></li>
                 </ul>
-                <a href="https://exeebit.com/phpinfo-wp#pricing" target="_blank" rel="noopener" class="button button-primary phpinfowp-pricing-btn is-featured-btn"><?php _e('Buy Unlimited', 'phpinfo-wp'); ?></a>
+                <a href="https://phpinfowp.com/pricing" target="_blank" rel="noopener" class="button button-primary phpinfowp-pricing-btn is-featured-btn"><?php _e('Buy Unlimited', 'phpinfo-wp'); ?></a>
             </div>
 
             <!-- Tier 3: Lifetime -->
@@ -575,7 +575,7 @@ $pillars = [
                     <li><?php _e('Weekly digests & Slack/Discord alerts', 'phpinfo-wp'); ?></li>
                     <li><?php _e('Lifetime updates & priority support forever', 'phpinfo-wp'); ?></li>
                 </ul>
-                <a href="https://exeebit.com/phpinfo-wp#pricing" target="_blank" rel="noopener" class="button button-primary phpinfowp-pricing-btn"><?php _e('Buy Lifetime', 'phpinfo-wp'); ?></a>
+                <a href="https://phpinfowp.com/pricing" target="_blank" rel="noopener" class="button button-primary phpinfowp-pricing-btn"><?php _e('Buy Lifetime', 'phpinfo-wp'); ?></a>
             </div>
         </div>
         <p class="phpinfowp-pricing-foot"><?php _e('14-day money-back guarantee · Instant license delivery · Cancel anytime', 'phpinfo-wp'); ?></p>

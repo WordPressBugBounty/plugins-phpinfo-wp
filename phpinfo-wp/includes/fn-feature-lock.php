@@ -12,7 +12,7 @@ function phpinfowp_render_feature_lock(array $args = []): void {
     $icon     = $args['icon']     ?? 'dashicons-lock';
     $tagline  = $args['tagline']  ?? 'Available in phpinfo() WP Pro.';
     $previews = $args['previews'] ?? [];
-    $buy_url  = 'https://exeebit.com/phpinfo-wp#pricing';
+    $buy_url  = 'https://phpinfowp.com/pricing';
     $lic_url  = admin_url('admin.php?page=piwp-license');
     ?>
     <div class="phpinfowp-pro-page">

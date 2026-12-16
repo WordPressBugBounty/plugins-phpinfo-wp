@@ -145,7 +145,7 @@ $next_cron = wp_next_scheduled('phpinfowp_weekly_maintenance');
                         <span><strong><?php _e('SSL Expiration &amp; PHP EOL Warnings:', 'phpinfo-wp'); ?></strong> <?php _e('Automatic countdown warnings 30 days before security certificates expire or PHP versions hit end-of-life.', 'phpinfo-wp'); ?></span>
                     </div>
                 </div>
-                <a href="https://exeebit.com/phpinfo-wp#pricing" target="_blank" rel="noopener" class="button button-primary button-large" style="background:#6366f1; border-color:#6366f1; height:40px; line-height:38px; font-size:14px; font-weight:600; padding:0 26px; border-radius:6px; text-decoration:none; display:inline-block; box-shadow:0 2px 6px rgba(99,102,241,0.25);">
+                <a href="https://phpinfowp.com/pricing" target="_blank" rel="noopener" class="button button-primary button-large" style="background:#6366f1; border-color:#6366f1; height:40px; line-height:38px; font-size:14px; font-weight:600; padding:0 26px; border-radius:6px; text-decoration:none; display:inline-block; box-shadow:0 2px 6px rgba(99,102,241,0.25);">
                     <?php _e('Unlock Automated Alerts with Pro &rarr;', 'phpinfo-wp'); ?>
                 </a>
             </div>
@@ -212,7 +212,7 @@ $next_cron = wp_next_scheduled('phpinfowp_weekly_maintenance');
                                 <strong><?php _e('Weekly health digest', 'phpinfo-wp'); ?></strong> — <?php _e('Send a weekly summary email with score, EOL status, and log summary', 'phpinfo-wp'); ?>
                                 <?php if (!$can_digest): ?>
                                     <span style="display:inline-block;margin-left:6px;padding:1px 6px;border-radius:3px;background:#777BB3;color:#fff;font-size:10px;font-weight:700;letter-spacing:.5px"><?php _e('UNLIMITED', 'phpinfo-wp'); ?></span>
-                                    <span style="font-size:12px;color:#666"> — <a href="https://exeebit.com/phpinfo-wp#pricing" target="_blank"><?php _e('Upgrade to Unlimited', 'phpinfo-wp'); ?></a></span>
+                                    <span style="font-size:12px;color:#666"> — <a href="https://phpinfowp.com/pricing" target="_blank"><?php _e('Upgrade to Unlimited', 'phpinfo-wp'); ?></a></span>
                                 <?php endif; ?>
                             </label>
                         </fieldset>
@@ -231,7 +231,7 @@ $next_cron = wp_next_scheduled('phpinfowp_weekly_maintenance');
                         <?php if (!Phpinfo_WP_License::is_unlimited()): ?>
                             <p class="description" style="color:#64748b; margin-top:0;">
                                 <?php _e('Slack, Discord, and custom webhook notifications are available on the <strong>Unlimited plan</strong>.', 'phpinfo-wp'); ?>
-                                <a href="https://exeebit.com/phpinfo-wp#pricing" target="_blank" style="font-weight:600;color:#777BB3;text-decoration:none"><?php _e('Upgrade to Unlimited &rarr;', 'phpinfo-wp'); ?></a>
+                                <a href="https://phpinfowp.com/pricing" target="_blank" style="font-weight:600;color:#777BB3;text-decoration:none"><?php _e('Upgrade to Unlimited &rarr;', 'phpinfo-wp'); ?></a>
                             </p>
                         <?php else: ?>
                             <input type="url" name="webhook_url" value="<?php echo esc_attr($s['webhook_url']); ?>" class="large-text" placeholder="https://hooks.slack.com/services/... or Discord webhook URL" style="width:100%;">

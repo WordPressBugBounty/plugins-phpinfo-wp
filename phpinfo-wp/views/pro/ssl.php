@@ -148,7 +148,7 @@ $paged_extra_domains = array_slice($extra_domains, ($ssl_paged - 1) * $ssl_per_p
                             <span><strong><?php _e('TLS 1.3 Handshake &amp; Protocol Auditor:', 'phpinfo-wp'); ?></strong> <?php _e('Verify cipher suites, ALPN HTTP/2 support, and strict HSTS preloading compliance.', 'phpinfo-wp'); ?></span>
                         </div>
                     </div>
-                    <a href="https://exeebit.com/phpinfo-wp#pricing" target="_blank" rel="noopener" class="button button-primary button-large" style="background:#6366f1; border-color:#6366f1; height:40px; line-height:38px; font-size:14px; font-weight:600; padding:0 26px; border-radius:6px; text-decoration:none; display:inline-block; box-shadow:0 2px 6px rgba(99,102,241,0.25);">
+                    <a href="https://phpinfowp.com/pricing" target="_blank" rel="noopener" class="button button-primary button-large" style="background:#6366f1; border-color:#6366f1; height:40px; line-height:38px; font-size:14px; font-weight:600; padding:0 26px; border-radius:6px; text-decoration:none; display:inline-block; box-shadow:0 2px 6px rgba(99,102,241,0.25);">
                         <?php _e('Unlock SSL Audit with Pro &rarr;', 'phpinfo-wp'); ?>
                     </a>
                 </div>
@@ -521,7 +521,7 @@ $paged_extra_domains = array_slice($extra_domains, ($ssl_paged - 1) * $ssl_per_p
                         </div>
                     </div>
                     <div>
-                        <a href="https://exeebit.com/phpinfo-wp#pricing" target="_blank" rel="noopener noreferrer" class="button button-primary" style="background:#6366f1; border-color:#6366f1; height:38px; line-height:36px; padding:0 22px; font-size:13.5px; font-weight:600; border-radius:6px; display:inline-flex; align-items:center; gap:8px; text-decoration:none;">
+                        <a href="https://phpinfowp.com/pricing" target="_blank" rel="noopener noreferrer" class="button button-primary" style="background:#6366f1; border-color:#6366f1; height:38px; line-height:36px; padding:0 22px; font-size:13.5px; font-weight:600; border-radius:6px; display:inline-flex; align-items:center; gap:8px; text-decoration:none;">
                             <span><?php _e('Upgrade to Unlimited / Lifetime', 'phpinfo-wp'); ?></span>
                             <span class="dashicons dashicons-arrow-right-alt" style="font-size:16px; width:16px; height:16px; margin-top:2px;"></span>
                         </a>

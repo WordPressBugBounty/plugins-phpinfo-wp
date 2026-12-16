@@ -60,7 +60,7 @@ class Phpinfo_WP_Whats_New_Notice {
                     '<strong>New: Web Server Snippet Library</strong> - optimised Nginx & Apache config blocks for caching, security headers, and blocking bad bots. 1-click injection for Apache.',
                     '<strong>New: External API Monitor</strong> - track response times and uptime of 3rd-party services your site depends on.',
                     '<strong>Improved: Update Guard</strong> - now runs automatically before every core update and scores plugin abandonment risk.',
-                    '<strong>Pro:</strong> all new features + white-label PDF reports, one-click fixes, SSL/security monitors. <a href="https://exeebit.com/phpinfo-wp#pricing" target="_blank" rel="noopener"><strong>Upgrade from $29/year →</strong></a>',
+                    '<strong>Pro:</strong> all new features + white-label PDF reports, one-click fixes, SSL/security monitors. <a href="https://phpinfowp.com/pricing" target="_blank" rel="noopener"><strong>Upgrade from $29/year →</strong></a>',
                 ],
             ],
             '7.2.5' => [
@@ -283,7 +283,7 @@ class Phpinfo_WP_Whats_New_Notice {
                 </p>
             </div>
             <div>
-                <a href="https://exeebit.com/phpinfo-wp#pricing" target="_blank" rel="noopener" class="phpinfowp-btn-upgrade-notice"><?php echo esc_html($cta_label); ?></a>
+                <a href="https://phpinfowp.com/pricing" target="_blank" rel="noopener" class="phpinfowp-btn-upgrade-notice"><?php echo esc_html($cta_label); ?></a>
             </div>
         </div>
 

@@ -490,7 +490,7 @@ $active_plugins = (array) get_option('active_plugins', []);
         </p>
         <div style="display:flex; justify-content:center; gap:12px;">
             <button type="button" class="button phpinfowp-success-modal-close" style="height:40px; line-height:38px; font-size:13.5px; font-weight:600; padding:0 20px; border-radius:6px;"><?php _e('Dismiss', 'phpinfo-wp'); ?></button>
-            <a href="https://exeebit.com/phpinfo-wp#pricing" target="_blank" rel="noopener" class="button button-primary" style="background:#777BB3; border-color:#777BB3; height:40px; line-height:38px; font-size:13.5px; font-weight:600; padding:0 20px; border-radius:6px; text-decoration:none; display:inline-block;"><?php _e('Explore Pro Security', 'phpinfo-wp'); ?></a>
+            <a href="https://phpinfowp.com/pricing" target="_blank" rel="noopener" class="button button-primary" style="background:#777BB3; border-color:#777BB3; height:40px; line-height:38px; font-size:13.5px; font-weight:600; padding:0 20px; border-radius:6px; text-decoration:none; display:inline-block;"><?php _e('Explore Pro Security', 'phpinfo-wp'); ?></a>
         </div>
     </div>
 </div>

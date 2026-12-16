@@ -1,12 +1,12 @@
 <?php
 /*
 Plugin Name: phpinfo() WP
-Plugin URI:  https://exeebit.com/phpinfo-wp
+Plugin URI:  https://phpinfowp.com
 Description: WordPress server health audit — PHP EOL timeline, config grader, security headers, SSL monitor, OPcache, error log, audit reports for clients. Free phpinfo viewer & .htaccess editor included.
-Version:     8.0.8
+Version:     8.0.10
 Requires PHP: 7.3
 Author:      Exeebit
-Author URI:  https://exeebit.com/phpinfo-wp
+Author URI:  https://phpinfowp.com
 License:     GPLv3
 License URI:  https://www.gnu.org/licenses/gpl-3.0.html
 Text Domain: phpinfo-wp
@@ -15,7 +15,7 @@ Domain Path: /languages
 
 defined('ABSPATH') or die('Unauthorized Access');
 
-define('PHPINFOWP_VERSION', '8.0.8');
+define('PHPINFOWP_VERSION', '8.0.10');
 define('PHPINFOWP_DIR',     plugin_dir_path(__FILE__));
 define('PHPINFOWP_URL',     plugin_dir_url(__FILE__));
 define('PHPINFOWP_SLUG_PREFIX', 'piwp');
@@ -369,7 +369,7 @@ class Phpinfo_wp {
     public function view_api_monitor(): void     { require PHPINFOWP_DIR . 'views/pro/api-monitor.php'; }
     public function view_permissions(): void     { require PHPINFOWP_DIR . 'views/pro/permissions.php'; }
     public function view_support(): void         { require PHPINFOWP_DIR . 'views/pro/support.php'; }
-    public function redirect_docs(): void        { wp_redirect('https://exeebit.com/phpinfo-wp/docs'); exit; }
+    public function redirect_docs(): void        { wp_redirect('https://phpinfowp.com/docs'); exit; }
 
     public function admin_bar_indicator(WP_Admin_Bar $bar): void {
         Phpinfo_WP_Admin_Bar::render($bar);
@@ -596,7 +596,7 @@ class Phpinfo_wp {
                     <?php foreach ($upsell_lines as $line): ?>
                         <div style="font-size:12px;color:#555;margin-bottom:6px;line-height:1.5">▸ <?php echo esc_html( $line ); ?></div>
                     <?php endforeach; ?>
-                    <a href="https://exeebit.com/phpinfo-wp#pricing" target="_blank" style="display:inline-block;margin-top:6px;color:#777BB3;font-weight:600;text-decoration:none">
+                    <a href="https://phpinfowp.com/pricing" target="_blank" style="display:inline-block;margin-top:6px;color:#777BB3;font-weight:600;text-decoration:none">
                         Upgrade to Pro &rarr;
                     </a>
                 </div>
@@ -618,9 +618,9 @@ class Phpinfo_wp {
         <?php
     }
 
-    // Custom SVG menu icon: Cyber ElePHPant Mascot with live radar beacon (from phpinfo-frontend)
+    // Custom SVG menu icon: stroke-style ElePHPant matching WordPress 7.2 sidebar icons
     public static function menu_icon(): string {
-        return PHPINFOWP_URL . 'images/icon.svg';
+        return PHPINFOWP_URL . 'images/menu-icon.svg?ver=' . PHPINFOWP_VERSION;
     }
 
 
@@ -783,7 +783,7 @@ FLYOUT;
         if (Phpinfo_WP_License::is_valid()) {
             $links[] = '<span style="color:#00a32a;font-weight:600">&#10003; Pro Active</span>';
         } else {
-            $links[] = '<a href="https://exeebit.com/phpinfo-wp#pricing" target="_blank" style="color:#777BB3;font-weight:600">Upgrade to Pro</a>';
+            $links[] = '<a href="https://phpinfowp.com/pricing" target="_blank" style="color:#777BB3;font-weight:600">Upgrade to Pro</a>';
         }
         return $links;
     }
@@ -793,7 +793,7 @@ FLYOUT;
         // Order: Dashboard | …WP defaults (Deactivate)… | Get Pro
         array_unshift($links, '<a href="' . admin_url('admin.php?page=piwp') . '">Dashboard</a>');
         if (!Phpinfo_WP_License::is_valid()) {
-            $links[] = '<a href="https://exeebit.com/phpinfo-wp#pricing" target="_blank" style="color:#777BB3;font-weight:600">Get Pro</a>';
+            $links[] = '<a href="https://phpinfowp.com/pricing" target="_blank" style="color:#777BB3;font-weight:600">Get Pro</a>';
         }
         return $links;
     }
@@ -855,7 +855,7 @@ FLYOUT;
             var visible = ['piwp','piwp-performance','piwp-audit','piwp-tools','piwp-reports','piwp-license','piwp-support'];
             root.querySelectorAll('.wp-submenu li > a').forEach(function(a) {
                 var href = a.getAttribute('href') || '';
-                if (href.indexOf('exeebit.com/phpinfo-wp/docs') !== -1) {
+                if (href.indexOf('phpinfowp.com/docs') !== -1) {
                     a.setAttribute('target', '_blank');
                     a.setAttribute('rel', 'noopener noreferrer');
                     return;
@@ -1020,7 +1020,7 @@ FLYOUT;
                 <?php if ($is_pro): ?>
                     <span class="phpinfowp-topbar-pro-active">&#10003; Pro active</span>
                 <?php else: ?>
-                    <a href="https://exeebit.com/phpinfo-wp#pricing" target="_blank" rel="noopener"
+                    <a href="https://phpinfowp.com/pricing" target="_blank" rel="noopener"
                        class="phpinfowp-topbar-cta">Unlock Pro &rarr;</a>
                 <?php endif; ?>
             </div>
@@ -1063,11 +1063,11 @@ FLYOUT;
         return sprintf(
             '<span>%s<strong><a href="%s" target="_blank" rel="noopener" style="color:#777BB3;font-weight:700;text-decoration:none;">%s</a></strong> — %s %s <a href="%s" target="_blank" rel="noopener" style="display:inline-block;margin-left:8px;background:#777BB3;color:#fff;padding:3px 10px;border-radius:4px;font-size:11.5px;font-weight:700;text-decoration:none;letter-spacing:0.2px;box-shadow:0 1px 2px rgba(119,123,179,0.25);">%s &rarr;</a></span>',
             $logo_img,
-            'https://exeebit.com/phpinfo-wp#pricing',
+            'https://phpinfowp.com/pricing',
             esc_html__('phpinfo() WP Pro', 'phpinfo-wp'),
             esc_html__('Boost server speed & audit security.', 'phpinfo-wp'),
             esc_html__('Unlock 1-Click Fixes, SSL Monitor & White-Label PDF Reports.', 'phpinfo-wp'),
-            'https://exeebit.com/phpinfo-wp#pricing',
+            'https://phpinfowp.com/pricing',
             esc_html__('Buy Pro License', 'phpinfo-wp')
         );
     }

@@ -86,7 +86,7 @@ $status_labels = [
                     <li><strong><?php _e('Audit Report', 'phpinfo-wp'); ?></strong> — <?php _e('single-page PDF for clients or your records', 'phpinfo-wp'); ?></li>
                     <li><strong><?php _e('Email Alerts', 'phpinfo-wp'); ?></strong> — <?php _e('get warned 90/30/7 days before any PHP EOL', 'phpinfo-wp'); ?></li>
                 </ul>
-                <a href="https://exeebit.com/phpinfo-wp#pricing" target="_blank" class="phpinfowp-upgrade-cta">
+                <a href="https://phpinfowp.com/pricing" target="_blank" class="phpinfowp-upgrade-cta">
                     <?php _e('Upgrade safely — Get Pro &rarr;', 'phpinfo-wp'); ?>
                 </a>
             </div>

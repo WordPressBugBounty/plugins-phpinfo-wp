@@ -136,7 +136,7 @@ $inplace_verdict_meta = [
                     <strong><?php _e('Pro:', 'phpinfo-wp'); ?></strong> <?php _e('Adds changelog risk analysis, abandonment scoring, cross-dependency validation, 200-entry history, and AI explanations.', 'phpinfo-wp'); ?>
                 </div>
             </div>
-            <a href="https://exeebit.com/phpinfo-wp#pricing" target="_blank" rel="noopener" class="button button-primary" style="background:#6366f1; border-color:#6366f1; height:36px; line-height:34px; font-weight:600; font-size:13px; padding:0 18px; border-radius:6px; white-space:nowrap; flex-shrink:0; text-decoration:none; box-shadow:0 2px 6px rgba(99,102,241,0.25); display:inline-flex; align-items:center; justify-content:center; align-self:center; margin:0;">
+            <a href="https://phpinfowp.com/pricing" target="_blank" rel="noopener" class="button button-primary" style="background:#6366f1; border-color:#6366f1; height:36px; line-height:34px; font-weight:600; font-size:13px; padding:0 18px; border-radius:6px; white-space:nowrap; flex-shrink:0; text-decoration:none; box-shadow:0 2px 6px rgba(99,102,241,0.25); display:inline-flex; align-items:center; justify-content:center; align-self:center; margin:0;">
                 <?php _e('Get Pro &rarr;', 'phpinfo-wp'); ?>
             </a>
         </div>
@@ -240,7 +240,7 @@ $inplace_verdict_meta = [
                     </p>
                 </div>
                 <div>
-                    <a href="https://exeebit.com/phpinfo-wp#pricing" target="_blank" rel="noopener" class="button button-primary" style="background:#6366f1; border-color:#6366f1; font-weight:600; font-size:13px; display:inline-flex; align-items:center; gap:6px; height:36px; line-height:34px; border-radius:6px; padding:0 16px;">
+                    <a href="https://phpinfowp.com/pricing" target="_blank" rel="noopener" class="button button-primary" style="background:#6366f1; border-color:#6366f1; font-weight:600; font-size:13px; display:inline-flex; align-items:center; gap:6px; height:36px; line-height:34px; border-radius:6px; padding:0 16px;">
                         <span class="dashicons dashicons-lock" style="font-size:15px; width:15px; height:15px; margin-top:2px;"></span>
                         <span><?php _e('Unlock Update Guard →', 'phpinfo-wp'); ?></span>
                     </a>
@@ -304,7 +304,7 @@ $inplace_verdict_meta = [
                                 <span><strong><?php _e('1-Click AI Fix & Risk Explanations:', 'phpinfo-wp'); ?></strong> <?php _e('Plain-English breakdown of update risks with suggested workarounds.', 'phpinfo-wp'); ?></span>
                             </div>
                         </div>
-                        <a href="https://exeebit.com/phpinfo-wp#pricing" target="_blank" rel="noopener" class="button button-primary button-large" style="background:#6366f1; border-color:#6366f1; height:40px; line-height:38px; font-size:14px; font-weight:600; padding:0 26px; border-radius:6px; text-decoration:none; display:inline-block; box-shadow:0 2px 6px rgba(99,102,241,0.25);">
+                        <a href="https://phpinfowp.com/pricing" target="_blank" rel="noopener" class="button button-primary button-large" style="background:#6366f1; border-color:#6366f1; height:40px; line-height:38px; font-size:14px; font-weight:600; padding:0 26px; border-radius:6px; text-decoration:none; display:inline-block; box-shadow:0 2px 6px rgba(99,102,241,0.25);">
                             <?php _e('Unlock Update Guard with Pro &rarr;', 'phpinfo-wp'); ?>
                         </a>
                     </div>
@@ -687,6 +687,53 @@ $inplace_verdict_meta = [
                     <button type="button" id="phpinfowp-uh-clear-btn-main" name="phpinfowp_uh_clear" value="1" class="button button-secondary"><?php _e('Clear History', 'phpinfo-wp'); ?></button>
                 <?php endif; ?>
             </form>
+        </div>
+
+        <?php
+        $snap_retention = class_exists('Phpinfo_WP_Update_History') ? Phpinfo_WP_Update_History::get_snapshot_retention() : 1;
+        $snap_stats     = class_exists('Phpinfo_WP_Update_History') ? Phpinfo_WP_Update_History::get_backup_stats() : ['count' => 0, 'bytes' => 0, 'orphaned_count' => 0, 'orphaned_bytes' => 0];
+        ?>
+        <div id="phpinfowp-ug-snapshot-bar" style="margin:14px 0 18px;background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:12px 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 1px 2px rgba(0,0,0,0.03);">
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                <span class="dashicons dashicons-archive" style="color:#475569;"></span>
+                <div>
+                    <strong style="font-size:13px;color:#0f172a;"><?php _e('Pre-Update Rollback Snapshots', 'phpinfo-wp'); ?></strong>
+                    <div id="phpinfowp-ug-snap-stats" style="font-size:12px;color:#64748b;margin-top:2px;">
+                        <?php
+                        echo esc_html(sprintf(
+                            __('Storage: %1$s across %2$d zip(s)', 'phpinfo-wp'),
+                            $snap_stats['bytes'] > 0 ? size_format($snap_stats['bytes']) : '0 B',
+                            (int) $snap_stats['count']
+                        ));
+                        if ($snap_retention <= 1 && (int) $snap_stats['orphaned_count'] > 0):
+                        ?>
+                            <span style="margin-left:6px;padding:1px 6px;border-radius:4px;background:#fef3c7;color:#92400e;font-weight:600;">
+                                <?php echo esc_html(sprintf(__('%d orphaned (%s)', 'phpinfo-wp'), (int) $snap_stats['orphaned_count'], size_format($snap_stats['orphaned_bytes']))); ?>
+                            </span>
+                        <?php endif; ?>
+                    </div>
+                </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <label for="phpinfowp-ug-snap-retention" style="font-size:12px;font-weight:600;color:#334155;"><?php _e('Keep per plugin:', 'phpinfo-wp'); ?></label>
+                <select id="phpinfowp-ug-snap-retention" style="font-size:12px;height:30px;min-width:170px;">
+                    <option value="0" <?php selected($snap_retention, 0); ?>><?php _e('Off (No snapshots)', 'phpinfo-wp'); ?></option>
+                    <option value="1" <?php selected($snap_retention, 1); ?>><?php _e('Latest 1 (Recommended)', 'phpinfo-wp'); ?></option>
+                    <option value="2" <?php selected($snap_retention, 2); ?>><?php _e('Last 2 snapshots', 'phpinfo-wp'); ?></option>
+                    <option value="3" <?php selected($snap_retention, 3); ?>><?php _e('Last 3 snapshots', 'phpinfo-wp'); ?></option>
+                </select>
+                <span id="phpinfowp-ug-snap-saved" style="display:none;font-size:12px;color:#16a34a;font-weight:600;"><?php _e('Saved', 'phpinfo-wp'); ?></span>
+                <?php if ($snap_retention <= 1 && (int) $snap_stats['orphaned_count'] > 0): ?>
+                    <button type="button" id="phpinfowp-ug-purge-orphans-btn" class="button button-secondary button-small">
+                        <?php _e('Purge Orphaned', 'phpinfo-wp'); ?>
+                    </button>
+                <?php endif; ?>
+                <?php if ((int) $snap_stats['count'] > 0): ?>
+                    <button type="button" id="phpinfowp-ug-purge-all-btn" class="button button-secondary button-small" style="color:#b91c1c;border-color:#fca5a5;">
+                        <?php _e('Purge All', 'phpinfo-wp'); ?>
+                    </button>
+                <?php endif; ?>
+            </div>
         </div>
 
         <div id="phpinfowp-uh-result-area">
@@ -1332,6 +1379,80 @@ document.addEventListener('DOMContentLoaded', function() {
             handleUhClear(uhClearBtnMain);
         });
     }
+
+    // Snapshot Retention Setting Handler
+    var snapRetentionEl = document.getElementById('phpinfowp-ug-snap-retention');
+    var snapSavedEl = document.getElementById('phpinfowp-ug-snap-saved');
+    if (snapRetentionEl) {
+        snapRetentionEl.addEventListener('change', function() {
+            var fd = new FormData();
+            fd.append('action', 'phpinfowp_uh_snapshot_settings');
+            fd.append('nonce', uhNonce);
+            fd.append('retention', snapRetentionEl.value);
+            snapRetentionEl.disabled = true;
+
+            fetch(ajaxurl, { method: 'POST', body: fd })
+                .then(function(r) { return r.json(); })
+                .then(function(res) {
+                    snapRetentionEl.disabled = false;
+                    if (res.success && snapSavedEl) {
+                        snapSavedEl.style.display = 'inline';
+                        setTimeout(function() { snapSavedEl.style.display = 'none'; }, 2000);
+                    }
+                })
+                .catch(function() {
+                    snapRetentionEl.disabled = false;
+                });
+        });
+    }
+
+    // Snapshot Purge Handlers
+    function handleSnapshotPurge(btn, mode, title, message, confirmText) {
+        if (!btn) return;
+        btn.addEventListener('click', function(e) {
+            e.preventDefault();
+            window.phpinfowpConfirm({
+                title: title,
+                message: message,
+                confirmText: confirmText,
+                isDanger: mode === 'all'
+            }).then(function(confirmed) {
+                if (!confirmed) return;
+                btn.disabled = true;
+                var fd = new FormData();
+                fd.append('action', 'phpinfowp_uh_purge_snapshots');
+                fd.append('nonce', uhNonce);
+                fd.append('mode', mode);
+
+                fetch(ajaxurl, { method: 'POST', body: fd })
+                    .then(function(r) { return r.json(); })
+                    .then(function() {
+                        var url = new URL(window.location.href);
+                        url.searchParams.set('tab', 'history');
+                        window.location.href = url.toString();
+                    })
+                    .catch(function() {
+                        window.location.reload();
+                    });
+            });
+        });
+    }
+
+    handleSnapshotPurge(
+        document.getElementById('phpinfowp-ug-purge-orphans-btn'),
+        'orphaned',
+        '<?php echo esc_js(__('Purge Orphaned Snapshots', 'phpinfo-wp')); ?>',
+        '<?php echo esc_js(__('Delete old orphaned zip archives while keeping the latest rollback snapshot for each plugin?', 'phpinfo-wp')); ?>',
+        '<?php echo esc_js(__('Purge Orphaned', 'phpinfo-wp')); ?>'
+    );
+
+    handleSnapshotPurge(
+        document.getElementById('phpinfowp-ug-purge-all-btn'),
+        'all',
+        '<?php echo esc_js(__('Purge All Snapshots', 'phpinfo-wp')); ?>',
+        '<?php echo esc_js(__('Delete all pre-update rollback zip archives? 1-click rollback will be unavailable until plugins are updated again.', 'phpinfo-wp')); ?>',
+        '<?php echo esc_js(__('Purge All', 'phpinfo-wp')); ?>'
+    );
 
     // 1-Click Rollback Handler
     document.querySelectorAll('.phpinfowp-ug-rollback-btn').forEach(function(btn) {

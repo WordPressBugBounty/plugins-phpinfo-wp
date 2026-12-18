@@ -2,7 +2,7 @@
 defined('ABSPATH') or die('Unauthorized Access');
 if (!current_user_can('manage_options')) wp_die(__('Unauthorized.', 'phpinfo-wp'));
 
-// Update Guard — Unified Pre-Update & Post-Update Health Suite
+// Update Guard - Unified Pre-Update & Post-Update Health Suite
 // 1. Plugins & Themes Update Guard: Pre-update compatibility checks (PHP/WP floor, changelog risk, abandonment)
 // 2. Core Readiness Audit: Code scan against target WordPress core
 // 3. Update History & Health: Automated post-update diagnostics (loopback, error log, cron) + stability scoring
@@ -80,7 +80,7 @@ $verdict_meta = [
     'safe'        => ['label' => __('Safe to update', 'phpinfo-wp'),       'grade' => 'grade-a', 'icon' => '✓', 'color' => '#00a32a'],
     'likely_safe' => ['label' => __('Likely safe to update', 'phpinfo-wp'),'grade' => 'grade-a', 'icon' => '✓', 'color' => '#00a32a'],
     'caution'     => ['label' => __('Update with caution', 'phpinfo-wp'),   'grade' => 'grade-c', 'icon' => '!', 'color' => '#dba617'],
-    'risky'       => ['label' => __('Risky — review first', 'phpinfo-wp'), 'grade' => 'grade-f', 'icon' => '✕', 'color' => '#d63638'],
+    'risky'       => ['label' => __('Risky - review first', 'phpinfo-wp'), 'grade' => 'grade-f', 'icon' => '✕', 'color' => '#d63638'],
 ];
 
 $inplace_verdict_meta = [
@@ -99,7 +99,7 @@ $inplace_verdict_meta = [
         <div>
             <h1>
                 <?php _e('Update Guard', 'phpinfo-wp'); ?>
-                <span class="piwp-page-info" data-tooltip="<?php esc_attr_e('Pre &amp; Post Update Security Suite — safely test plugin, theme, and core updates before applying.', 'phpinfo-wp'); ?>" tabindex="0" aria-label="<?php esc_attr_e('About this page', 'phpinfo-wp'); ?>"><span class="dashicons dashicons-info-outline"></span></span>
+                <span class="piwp-page-info" data-tooltip="<?php esc_attr_e('Pre &amp; Post Update Security Suite - safely test plugin, theme, and core updates before applying.', 'phpinfo-wp'); ?>" tabindex="0" aria-label="<?php esc_attr_e('About this page', 'phpinfo-wp'); ?>"><span class="dashicons dashicons-info-outline"></span></span>
             </h1>
         </div>
     </div>
@@ -166,7 +166,7 @@ $inplace_verdict_meta = [
                         'stability' => count($preview_items) === 0 ? 74 : 98,
                         'signals'   => count($preview_items) === 0 ? [
                             ['sev' => 'risky',   'icon' => 'dashicons-dismiss', 'color' => '#d63638', 'text' => sprintf(__('Major Version Jump: %s → %s contains potential backwards-incompatible API changes.', 'phpinfo-wp'), esc_html($from), esc_html($to))],
-                            ['sev' => 'caution', 'icon' => 'dashicons-warning', 'color' => '#dba617', 'text' => __('Changelog Risk: Database schema migration required — backup recommended before update.', 'phpinfo-wp')]
+                            ['sev' => 'caution', 'icon' => 'dashicons-warning', 'color' => '#dba617', 'text' => __('Changelog Risk: Database schema migration required - backup recommended before update.', 'phpinfo-wp')]
                         ] : [
                             ['sev' => 'safe',    'icon' => 'dashicons-yes',     'color' => '#00a32a', 'text' => sprintf(__('Full PHP %s & WordPress %s compatibility verified.', 'phpinfo-wp'), esc_html(PHP_VERSION), esc_html(get_bloginfo('version')))]
                         ]
@@ -213,7 +213,7 @@ $inplace_verdict_meta = [
                         'stability' => 74,
                         'signals'   => [
                             ['sev' => 'risky',   'icon' => 'dashicons-dismiss', 'color' => '#d63638', 'text' => __('Major Version Jump: 8.x → 9.x contains potential backwards-incompatible API changes.', 'phpinfo-wp')],
-                            ['sev' => 'caution', 'icon' => 'dashicons-warning', 'color' => '#dba617', 'text' => __('Changelog Risk: Database schema migration required — backup recommended before update.', 'phpinfo-wp')]
+                            ['sev' => 'caution', 'icon' => 'dashicons-warning', 'color' => '#dba617', 'text' => __('Changelog Risk: Database schema migration required - backup recommended before update.', 'phpinfo-wp')]
                         ]
                     ],
                     [
@@ -316,7 +316,7 @@ $inplace_verdict_meta = [
                 <div style="flex:1;min-width:280px">
                     <h2 style="margin:0 0 4px;font-size:16px;font-weight:600"><?php _e('Pending Updates Compatibility Scan', 'phpinfo-wp'); ?></h2>
                     <p style="margin:0;font-size:13px;color:#666;line-height:1.4">
-                        <?php printf(__('Scans %d pending plugin and theme update(s) before you apply them. Runs in the background — you can safely leave anytime.', 'phpinfo-wp'), (int) $pending_count); ?>
+                        <?php printf(__('Scans %d pending plugin and theme update(s) before you apply them. Runs in the background - you can safely leave anytime.', 'phpinfo-wp'), (int) $pending_count); ?>
                     </p>
                 </div>
                 <form id="phpinfowp-ug-form" method="post" style="display:flex; align-items:center; gap:8px; margin:0;">
@@ -360,7 +360,7 @@ $inplace_verdict_meta = [
                     <div style="background:#fff; border:1px solid #e2e8f0; border-radius:8px; padding:36px 24px; text-align:center; margin-top:20px; box-shadow:0 1px 3px rgba(0,0,0,0.03);">
                         <span class="dashicons dashicons-shield-alt" style="font-size:36px; width:36px; height:36px; color:#2271b1; display:inline-block; margin-bottom:14px;"></span>
                         <h3 style="margin:0 0 6px; font-size:16px; font-weight:700; color:#0f172a;"><?php _e('Ready to scan pending updates', 'phpinfo-wp'); ?></h3>
-                        <p style="margin:0; font-size:13px; color:#64748b;"><?php printf(__('You have %d pending update(s). Click "Scan Pending Updates" to evaluate PHP/WP compatibility, changelog risks, and stability scores. Runs in the background — you can safely leave anytime.', 'phpinfo-wp'), (int) $pending_count); ?></p>
+                        <p style="margin:0; font-size:13px; color:#64748b;"><?php printf(__('You have %d pending update(s). Click "Scan Pending Updates" to evaluate PHP/WP compatibility, changelog risks, and stability scores. Runs in the background - you can safely leave anytime.', 'phpinfo-wp'), (int) $pending_count); ?></p>
                     </div>
 
                 <?php else:
@@ -461,12 +461,12 @@ $inplace_verdict_meta = [
                 <?php if ($mode === 'in_place_audit'): ?>
                     <h2 style="margin:0 0 4px;font-size:16px;font-weight:600"><?php printf(__('WordPress %s Site Health Audit', 'phpinfo-wp'), esc_html($current_wp)); ?></h2>
                     <p style="margin:0;font-size:13px;color:#666;line-height:1.4">
-                        <?php printf(__('In-Place Audit: Auditing active plugins &amp; themes on your current WordPress %s for active runtime issues and latent technical debt. Runs in the background — you can safely leave anytime.', 'phpinfo-wp'), esc_html($current_wp)); ?>
+                        <?php printf(__('In-Place Audit: Auditing active plugins &amp; themes on your current WordPress %s for active runtime issues and latent technical debt. Runs in the background - you can safely leave anytime.', 'phpinfo-wp'), esc_html($current_wp)); ?>
                     </p>
                 <?php else: ?>
                     <h2 style="margin:0 0 4px;font-size:16px;font-weight:600"><?php printf(__('WordPress %s Upgrade Readiness (Forward Dry Run)', 'phpinfo-wp'), esc_html($target)); ?></h2>
                     <p style="margin:0;font-size:13px;color:#666;line-height:1.4">
-                        <?php printf(__('Forward Dry Run: Scans all active plugins &amp; themes for breaking changes and deprecated APIs before upgrading to WordPress %s. Runs in the background — you can safely leave anytime.', 'phpinfo-wp'), esc_html($target)); ?>
+                        <?php printf(__('Forward Dry Run: Scans all active plugins &amp; themes for breaking changes and deprecated APIs before upgrading to WordPress %s. Runs in the background - you can safely leave anytime.', 'phpinfo-wp'), esc_html($target)); ?>
                     </p>
                 <?php endif; ?>
             </div>
@@ -519,7 +519,7 @@ $inplace_verdict_meta = [
                     <span class="dashicons dashicons-shield" style="font-size:36px; width:36px; height:36px; color:#64748b; display:inline-block; margin-bottom:14px;"></span>
                     <h3 style="margin:0 0 6px; font-size:16px; font-weight:700; color:#0f172a;"><?php _e('No core audit yet', 'phpinfo-wp'); ?></h3>
                     <p style="margin:0 0 6px; font-size:13px; color:#64748b;"><?php _e('Set the target WordPress version and click "Run Core Audit".', 'phpinfo-wp'); ?></p>
-                    <p style="margin:0; font-size:12px; color:#94a3b8;"><?php _e('Scans all PHP and JS files across your plugins & themes without any file limits. Runs in the background — you can safely leave anytime.', 'phpinfo-wp'); ?></p>
+                    <p style="margin:0; font-size:12px; color:#94a3b8;"><?php _e('Scans all PHP and JS files across your plugins & themes without any file limits. Runs in the background - you can safely leave anytime.', 'phpinfo-wp'); ?></p>
                 </div>
             <?php else:
                 $cv     = $core_result['verdict'] ?? 'safe';
@@ -571,7 +571,7 @@ $inplace_verdict_meta = [
                             <div style="display:flex; align-items:flex-start; gap:14px;">
                                 <span class="dashicons dashicons-info" style="font-size:32px; width:32px; height:32px; color:#dba617; line-height:1; flex-shrink:0;"></span>
                                 <div>
-                                    <h3 style="margin:0 0 4px; font-size:16px; font-weight:700; color:#0f172a;"><?php printf(__('Running cleanly on WordPress %s — technical debt noted', 'phpinfo-wp'), esc_html($core_result['target'] ?? $current_wp)); ?></h3>
+                                    <h3 style="margin:0 0 4px; font-size:16px; font-weight:700; color:#0f172a;"><?php printf(__('Running cleanly on WordPress %s - technical debt noted', 'phpinfo-wp'), esc_html($core_result['target'] ?? $current_wp)); ?></h3>
                                     <p style="margin:0; font-size:13px; color:#475569; line-height:1.5;">
                                         <?php printf(__('No active issues or breakages detected on your current WordPress %s. Some plugins contain legacy code patterns that may need attention on a future major WordPress release.', 'phpinfo-wp'), esc_html($core_result['target'] ?? $current_wp)); ?>
                                     </p>
@@ -633,7 +633,7 @@ $inplace_verdict_meta = [
                             <div style="display:flex; align-items:flex-start; gap:14px;">
                                 <span class="dashicons dashicons-dismiss" style="font-size:32px; width:32px; height:32px; color:#d63638; line-height:1; flex-shrink:0;"></span>
                                 <div>
-                                    <h3 style="margin:0 0 4px; font-size:16px; font-weight:700; color:#0f172a;"><?php printf(__('Risky — review first before updating to WordPress %s', 'phpinfo-wp'), esc_html($core_result['target'])); ?></h3>
+                                    <h3 style="margin:0 0 4px; font-size:16px; font-weight:700; color:#0f172a;"><?php printf(__('Risky - review first before updating to WordPress %s', 'phpinfo-wp'), esc_html($core_result['target'])); ?></h3>
                                     <p style="margin:0; font-size:13px; color:#475569; line-height:1.5;">
                                         <?php _e('Hard-removed APIs, abandoned plugins, or blocking PHP floor requirements were detected. Review the items below before updating.', 'phpinfo-wp'); ?>
                                     </p>
@@ -649,7 +649,7 @@ $inplace_verdict_meta = [
                         <div style="display:flex; align-items:flex-start; gap:12px; flex:1;">
                             <span class="dashicons dashicons-info-outline"></span>
                             <div class="phpinfowp-custom-alert-body">
-                                <p><strong><?php _e('jQuery Migrate is loaded on this site', 'phpinfo-wp'); ?></strong> — <?php _e('Deprecated jQuery APIs are actively shimmed and mitigated.', 'phpinfo-wp'); ?></p>
+                                <p><strong><?php _e('jQuery Migrate is loaded on this site', 'phpinfo-wp'); ?></strong> - <?php _e('Deprecated jQuery APIs are actively shimmed and mitigated.', 'phpinfo-wp'); ?></p>
                             </div>
                         </div>
                     </div>
@@ -658,7 +658,7 @@ $inplace_verdict_meta = [
                         <div style="display:flex; align-items:flex-start; gap:12px; flex:1;">
                             <span class="dashicons dashicons-warning"></span>
                             <div class="phpinfowp-custom-alert-body">
-                                <p><strong><?php _e('jQuery Migrate is not loaded', 'phpinfo-wp'); ?></strong> — <?php _e('Calls to removed jQuery APIs will fail on WordPress 5.7+.', 'phpinfo-wp'); ?></p>
+                                <p><strong><?php _e('jQuery Migrate is not loaded', 'phpinfo-wp'); ?></strong> - <?php _e('Calls to removed jQuery APIs will fail on WordPress 5.7+.', 'phpinfo-wp'); ?></p>
                             </div>
                         </div>
                     </div>
@@ -874,7 +874,7 @@ $inplace_verdict_meta = [
                                             <?php _e('Rollback', 'phpinfo-wp'); ?>
                                         </button>
                                     <?php else: ?>
-                                        <span style="color:#94a3b8;font-size:12px;">—</span>
+                                        <span style="color:#94a3b8;font-size:12px;">-</span>
                                     <?php endif; ?>
                                 </td>
                             </tr>

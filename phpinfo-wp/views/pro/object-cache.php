@@ -191,7 +191,7 @@ $s = Phpinfo_WP_Object_Cache::status();
                     <?php if ($s['evictions'] > 0): ?>
                         <div class="phpinfowp-opcache-warn-banner">
                             <span class="dashicons dashicons-warning" style="font-size:16px; width:16px; height:16px;"></span>
-                            <span><?php _e('Keys are being evicted — consider increasing maxmemory.', 'phpinfo-wp'); ?></span>
+                            <span><?php _e('Keys are being evicted - consider increasing maxmemory.', 'phpinfo-wp'); ?></span>
                         </div>
                     <?php endif; ?>
                 </div>

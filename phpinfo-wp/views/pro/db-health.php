@@ -132,7 +132,7 @@ $status_label = ['ok' => __('HEALTHY', 'phpinfo-wp'), 'warning' => __('WARNING',
                 </p>
                 <div style="display:inline-flex; align-items:center; gap:8px; font-size:12px; color:#94a3b8;">
                     <span class="dashicons dashicons-yes-alt" style="color:#10b981; font-size:16px; width:16px; height:16px;"></span>
-                    <?php _e('Zero Page Lag — Runs via non-blocking asynchronous AJAX worker.', 'phpinfo-wp'); ?>
+                    <?php _e('Zero Page Lag - Runs via non-blocking asynchronous AJAX worker.', 'phpinfo-wp'); ?>
                 </div>
             </div>
 
@@ -336,7 +336,7 @@ $status_label = ['ok' => __('HEALTHY', 'phpinfo-wp'), 'warning' => __('WARNING',
                                         <?php if ($t['free'] > 0): ?>
                                             <?php echo size_format((int)$t['free']); ?> <span style="font-size:11px; font-weight:400;">(<?php echo esc_html($t['overhead_pct']); ?>%)</span>
                                         <?php else: ?>
-                                            <span style="color:#94a3b8;">—</span>
+                                            <span style="color:#94a3b8;">-</span>
                                         <?php endif; ?>
                                     </td>
                                     <td style="padding:10px 14px; vertical-align:middle; font-size:12px; color:#64748b;"><?php echo esc_html($t['engine']); ?></td>

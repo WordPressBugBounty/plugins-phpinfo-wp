@@ -54,7 +54,7 @@ class Phpinfo_WP_Report {
         if ($logo_id > 0) {
             $resolved = wp_get_attachment_image_url($logo_id, 'medium');
             if ($resolved) $logo_url = $resolved;
-            else $logo_id = 0; // attachment got deleted — drop the stale id
+            else $logo_id = 0; // attachment got deleted - drop the stale id
         }
 
         update_option(self::OPT_BRANDING, [
@@ -70,7 +70,7 @@ class Phpinfo_WP_Report {
     }
 
     // ─────────────────────────────────────────────────────────────────
-    //  Main report build — aggregates every subsystem + scores + priorities
+    //  Main report build - aggregates every subsystem + scores + priorities
     // ─────────────────────────────────────────────────────────────────
 
     public static function build(bool $force_refresh = false): array {
@@ -135,7 +135,7 @@ class Phpinfo_WP_Report {
             'permissions' => self::permission_state(),
         ];
 
-        // Compute issues — anything ≥ critical surfaces in the banner;
+        // Compute issues - anything ≥ critical surfaces in the banner;
         // critical + warning together feed the "Top 3 Actions" picker.
         $issues = self::collect_issues($eol, $grader, $headers, $ssl, $opcache, $db, $autoload, $cron, $extras);
         $criticals  = array_values(array_filter($issues, function ($i) {
@@ -330,7 +330,7 @@ class Phpinfo_WP_Report {
     }
 
     private static function updates_state(): array {
-        // wp_get_update_data is in WP 3.5+ — safe to call directly
+        // wp_get_update_data is in WP 3.5+ - safe to call directly
         $data = function_exists('wp_get_update_data') ? wp_get_update_data() : ['counts' => []];
         $c    = $data['counts'] ?? [];
         return [
@@ -390,7 +390,7 @@ class Phpinfo_WP_Report {
     }
 
     // ─────────────────────────────────────────────────────────────────
-    //  Issue collection — produces the criticals banner + priority cards
+    //  Issue collection - produces the criticals banner + priority cards
     // ─────────────────────────────────────────────────────────────────
 
     /**
@@ -424,13 +424,13 @@ class Phpinfo_WP_Report {
         } elseif (($eol['status'] ?? '') === 'warning' && ($eol['days'] ?? 9999) < 90) {
             $out[] = self::issue('critical', 'Compatibility',
                 sprintf('PHP nears end-of-life in %d days', (int) $eol['days']),
-                sprintf('PHP %s loses official security support on %s.', $eol['minor'] ?? PHP_VERSION, $eol['eol'] ?? '—'),
+                sprintf('PHP %s loses official security support on %s.', $eol['minor'] ?? PHP_VERSION, $eol['eol'] ?? '-'),
                 'Plan a PHP upgrade with your host this month. Run the Compatibility Scanner first to catch plugins that need PHP 8.x.'
             );
         } elseif (($eol['status'] ?? '') === 'warning') {
             $out[] = self::issue('warning', 'Compatibility',
                 sprintf('PHP loses support in %d days', (int) $eol['days']),
-                sprintf('PHP %s EOL date is %s. After that, no more security fixes.', $eol['minor'] ?? PHP_VERSION, $eol['eol'] ?? '—'),
+                sprintf('PHP %s EOL date is %s. After that, no more security fixes.', $eol['minor'] ?? PHP_VERSION, $eol['eol'] ?? '-'),
                 'Schedule a PHP upgrade in your maintenance window before that date.'
             );
         }
@@ -449,7 +449,7 @@ class Phpinfo_WP_Report {
                 } elseif ($days < 90) {
                     $out[] = self::issue('critical', 'Database',
                         sprintf('%s %s EOL in %d days', $db['engine'], $db['version'], $days),
-                        sprintf('Your database loses official support on %s — that\'s within the next 90 days.', $db['eol']),
+                        sprintf('Your database loses official support on %s - that\'s within the next 90 days.', $db['eol']),
                         sprintf('Coordinate a %s upgrade with your host this month. Test a staging copy first.', $db['engine'])
                     );
                 } elseif ($days < 365) {
@@ -474,13 +474,13 @@ class Phpinfo_WP_Report {
             } elseif (!empty($opcache['full'])) {
                 $out[] = self::issue('critical', 'Performance',
                     'OPcache memory is full',
-                    'The bytecode cache filled up — new scripts can\'t be cached, so they recompile on every hit.',
+                    'The bytecode cache filled up - new scripts can\'t be cached, so they recompile on every hit.',
                     'Increase <code>opcache.memory_consumption</code> (try 256MB) and <code>opcache.max_accelerated_files</code> (try 20000) in php.ini.'
                 );
             } elseif ($rate > 0 && $rate < 50) {
                 $out[] = self::issue('critical', 'Performance',
                     sprintf('OPcache hit rate is %.1f%%', $rate),
-                    sprintf('A healthy site sits at 95%%+. Yours is at %.1f%% — meaning %d%% of PHP requests recompile from scratch.', $rate, 100 - (int) $rate),
+                    sprintf('A healthy site sits at 95%%+. Yours is at %.1f%% - meaning %d%% of PHP requests recompile from scratch.', $rate, 100 - (int) $rate),
                     'Usually means the cache is too small or being reset constantly. Raise <code>opcache.memory_consumption</code>, check <code>opcache.validate_timestamps</code>, and stop any plugin that calls opcache_reset() on schedule.'
                 );
             } elseif ($rate > 0 && $rate < 90) {
@@ -499,12 +499,12 @@ class Phpinfo_WP_Report {
                 $out[] = self::issue('critical', 'Configuration',
                     sprintf('PHP config grade is %s', $grader['grade'] ?? 'F'),
                     sprintf('Several PHP directives are misconfigured (score %d/100). This usually means slow page loads or weakened security.', $s),
-                    'Open <strong>Config Grader</strong> and click <em>Fix it</em> on each failing row — auto-fix writes the recommended value to .htaccess with rollback if anything breaks.'
+                    'Open <strong>Config Grader</strong> and click <em>Fix it</em> on each failing row - auto-fix writes the recommended value to .htaccess with rollback if anything breaks.'
                 );
             } elseif ($s < 80) {
                 $out[] = self::issue('warning', 'Configuration',
                     sprintf('PHP config grade is %s', $grader['grade'] ?? 'C'),
-                    sprintf('%d/100 — a handful of directives are not at recommended values.', $s),
+                    sprintf('%d/100 - a handful of directives are not at recommended values.', $s),
                     'Open Config Grader and apply auto-fixes for the failing rows.'
                 );
             }
@@ -541,7 +541,7 @@ class Phpinfo_WP_Report {
                 $out[] = self::issue('critical', 'Security',
                     sprintf('SSL certificate for %s has expired', $host),
                     sprintf('Expired %d day(s) ago. Browsers now show a full-page warning before letting visitors continue.', abs($days)),
-                    'Renew the certificate via your host\'s SSL panel or Let\'s Encrypt. Most managed hosts auto-renew — check the SSL settings page.'
+                    'Renew the certificate via your host\'s SSL panel or Let\'s Encrypt. Most managed hosts auto-renew - check the SSL settings page.'
                 );
             } elseif ($days < 14) {
                 $out[] = self::issue('critical', 'Security',
@@ -582,7 +582,7 @@ class Phpinfo_WP_Report {
             $out[] = self::issue('warning', 'Performance',
                 sprintf('Autoload data is %s', $size),
                 sprintf('WordPress loads %s of options on every page request. Anything above ~1 MB starts to slow down each page load measurably.', $size),
-                'Open <strong>Database Health</strong> and prune the largest autoloaded options — they\'re usually leftover from removed plugins.'
+                'Open <strong>Database Health</strong> and prune the largest autoloaded options - they\'re usually leftover from removed plugins.'
             );
         }
 
@@ -593,7 +593,7 @@ class Phpinfo_WP_Report {
                 $out[] = self::issue('warning', 'Maintenance',
                     'WordPress core has an update available',
                     'Running an outdated WP version means missing security patches and bug fixes.',
-                    'Open <strong>Dashboard → Updates</strong> and update WordPress. Back up first — your backup plugin (if installed) can do this in one click.'
+                    'Open <strong>Dashboard → Updates</strong> and update WordPress. Back up first - your backup plugin (if installed) can do this in one click.'
                 );
             }
             $pt = $u['plugins'] + $u['themes'];
@@ -611,7 +611,7 @@ class Phpinfo_WP_Report {
             $out[] = self::issue('warning', 'Maintenance',
                 'No backup plugin detected',
                 'We couldn\'t find UpdraftPlus, BackWPup, Duplicator, BlogVault, or any other major backup plugin running on this site.',
-                'Install a backup plugin and schedule daily off-site backups. Without one, a single bad update can mean a manual restore from your host\'s nightly snapshot — if they keep one.'
+                'Install a backup plugin and schedule daily off-site backups. Without one, a single bad update can mean a manual restore from your host\'s nightly snapshot - if they keep one.'
             );
         }
 
@@ -640,20 +640,20 @@ class Phpinfo_WP_Report {
             if ($overdue >= 10) {
                 $out[] = self::issue('critical', 'Maintenance',
                     sprintf('%d overdue cron events', $overdue),
-                    'Scheduled tasks aren\'t running. Backups, email digests, transient cleanup, plugin-defined jobs — all stalled.',
+                    'Scheduled tasks aren\'t running. Backups, email digests, transient cleanup, plugin-defined jobs - all stalled.',
                     'WP-Cron usually fires when someone visits the site. If traffic is low, set up a real system cron calling <code>wp-cron.php</code> every 5 min, or set <code>DISABLE_WP_CRON</code> and call it from your host\'s scheduler.'
                 );
             } elseif ($overdue > 0) {
                 $out[] = self::issue('warning', 'Maintenance',
                     sprintf('%d cron event(s) overdue', $overdue),
-                    'Some scheduled tasks didn\'t fire on time. Usually fine on busy sites — just means cron processed the queue slowly.',
+                    'Some scheduled tasks didn\'t fire on time. Usually fine on busy sites - just means cron processed the queue slowly.',
                     'If this persists, switch to a system cron triggering wp-cron.php on a fixed interval.'
                 );
             }
             if ($orphan > 0) {
                 $out[] = self::issue('warning', 'Maintenance',
                     sprintf('%d orphan cron hook(s)', $orphan),
-                    'These cron events have no callback registered — usually leftovers from plugins you removed. They fire forever doing nothing.',
+                    'These cron events have no callback registered - usually leftovers from plugins you removed. They fire forever doing nothing.',
                     'Open <strong>WP Cron Monitor</strong> → click <em>Purge hook</em> on orphan rows.'
                 );
             }
@@ -692,13 +692,13 @@ class Phpinfo_WP_Report {
             'wp_version'       => 'WordPress core version. Older versions miss security patches.',
             'config_grade'     => 'A–F grade of your PHP config against best practices.',
             'headers'          => 'HTTP response headers that tell browsers how to protect users.',
-            'opcache'          => "PHP's bytecode cache — speeds up every page load.",
+            'opcache'          => "PHP's bytecode cache - speeds up every page load.",
             'opcache_hit'      => '% of requests that found pre-compiled code in cache. Target: 95%+.',
             'autoload'         => 'Data WordPress loads on every page request. Big = slow.',
             'db_engine'        => 'Database server. Each version has a security support window.',
             'overdue_cron'     => 'Scheduled tasks that should have run but didn\'t.',
-            'orphan_cron'      => 'Scheduled tasks whose plugin is gone — they run forever doing nothing.',
-            'mixed_content'    => 'HTTPS pages loading HTTP resources — browser blocks them.',
+            'orphan_cron'      => 'Scheduled tasks whose plugin is gone - they run forever doing nothing.',
+            'mixed_content'    => 'HTTPS pages loading HTTP resources - browser blocks them.',
             'wp_debug_display' => 'Whether PHP errors are printed to visitors (should be off in production).',
             'memory_peak'      => 'Highest RAM PHP used today. If it nears the limit, raise memory_limit.',
         ];
@@ -715,7 +715,7 @@ class Phpinfo_WP_Report {
         $circ   = 2 * M_PI * $r;
         $dash   = $circ * (100 - $score) / 100;
         $half   = $size / 2;
-        // Slightly bigger if score < 50 — emphasises the gap visually.
+        // Slightly bigger if score < 50 - emphasises the gap visually.
         ob_start();
         ?>
         <svg width="<?php echo (int) $size; ?>" height="<?php echo (int) $size; ?>" viewBox="0 0 <?php echo (int) $size; ?> <?php echo (int) $size; ?>" class="phpinfowp-donut" role="img" aria-label="Score <?php echo (int) $score; ?> out of 100">
@@ -998,15 +998,15 @@ class Phpinfo_WP_Report {
         $mem_bytes        = function_exists('wp_convert_hr_to_bytes') ? wp_convert_hr_to_bytes($mem_limit) : 0;
 
         if ($mem_bytes > 0 && $mem_bytes < 128 * 1024 * 1024) {
-            $downtime_drivers[] = sprintf(__('PHP memory limit is critically low (%s) — risk of fatal OOM crashes under load.', 'phpinfo-wp'), $mem_limit);
+            $downtime_drivers[] = sprintf(__('PHP memory limit is critically low (%s) - risk of fatal OOM crashes under load.', 'phpinfo-wp'), $mem_limit);
         }
         if ($cron_diag['severe_count'] > 0) {
             $downtime_drivers[] = sprintf(__('%d background jobs are overdue by > 1 hour; scheduled maintenance is stalling.', 'phpinfo-wp'), $cron_diag['severe_count']);
         }
         if (!$opcache || empty($opcache['enabled'])) {
-            $downtime_drivers[] = __('OPcache is disabled — PHP recompiles code on every request, spiking server load.', 'phpinfo-wp');
+            $downtime_drivers[] = __('OPcache is disabled - PHP recompiles code on every request, spiking server load.', 'phpinfo-wp');
         } elseif (isset($opcache['hit_rate']) && $opcache['hit_rate'] < 80) {
-            $downtime_drivers[] = sprintf(__('OPcache hit rate is low (%.1f%%) — bytecode memory buffer may be full.', 'phpinfo-wp'), (float) $opcache['hit_rate']);
+            $downtime_drivers[] = sprintf(__('OPcache hit rate is low (%.1f%%) - bytecode memory buffer may be full.', 'phpinfo-wp'), (float) $opcache['hit_rate']);
         }
         if (($eol['status'] ?? '') === 'eol') {
             $downtime_drivers[] = sprintf(__('PHP %s has reached End-of-Life and is susceptible to unpatched stability bugs.', 'phpinfo-wp'), PHP_VERSION);
@@ -1032,7 +1032,7 @@ class Phpinfo_WP_Report {
             $security_drivers[] = sprintf(__('%d custom REST endpoints are accessible without explicit capability authentication.', 'phpinfo-wp'), count($rest_api['public_custom']));
         }
         if (!empty($extras['wp_debug']['display'])) {
-            $security_drivers[] = __('WP_DEBUG_DISPLAY is enabled — PHP error traces and database structure may leak to visitors.', 'phpinfo-wp');
+            $security_drivers[] = __('WP_DEBUG_DISPLAY is enabled - PHP error traces and database structure may leak to visitors.', 'phpinfo-wp');
         }
         if (!empty($extras['permissions']) && !empty($extras['permissions']['config_writable'])) {
             $security_drivers[] = __('wp-config.php is writable by the web server process.', 'phpinfo-wp');

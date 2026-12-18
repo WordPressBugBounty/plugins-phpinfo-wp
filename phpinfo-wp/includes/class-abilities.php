@@ -7,7 +7,7 @@ defined('ABSPATH') or die('Unauthorized Access');
 // can introspect server health through a standard interface instead of
 // scraping the phpinfo screen.
 //
-// All abilities require manage_options because they expose server config —
+// All abilities require manage_options because they expose server config -
 // the same gate every visible page of this plugin uses.
 
 class Phpinfo_WP_Abilities {
@@ -71,7 +71,7 @@ class Phpinfo_WP_Abilities {
 
         wp_register_ability('phpinfowp/get-config-issues', [
             'label'               => __('List Failing Config Checks', 'phpinfo-wp'),
-            'description'         => __('Returns each failing or warning config check with its directive key, current value, recommended value, and severity. Pro-only — free tier returns an empty list.', 'phpinfo-wp'),
+            'description'         => __('Returns each failing or warning config check with its directive key, current value, recommended value, and severity. Pro-only - free tier returns an empty list.', 'phpinfo-wp'),
             'category'            => 'phpinfowp/audit',
             'input_schema'        => ['type' => 'object', 'properties' => new stdClass()],
             'output_schema'       => [

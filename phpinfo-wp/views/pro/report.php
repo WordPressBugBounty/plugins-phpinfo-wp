@@ -59,7 +59,7 @@ $brand_tag  = $is_unlimited && $b['enabled'] && $b['tagline'] ? esc_html($b['tag
             <h1 style="display:flex; align-items:center; gap:10px; margin:0; font-size:24px; font-weight:800; color:#0f172a; letter-spacing:-0.02em;">
                 <?php _e('Audit Report', 'phpinfo-wp'); ?>
                 <span class="phpinfowp-pro-badge"><?php _e('PRO', 'phpinfo-wp'); ?></span>
-                <span class="piwp-page-info" data-tooltip="<?php esc_attr_e('A single-page comprehensive server health audit report — print to PDF or export for clients.', 'phpinfo-wp'); ?>" tabindex="0" aria-label="<?php esc_attr_e('About this page', 'phpinfo-wp'); ?>"><span class="dashicons dashicons-info-outline"></span></span>
+                <span class="piwp-page-info" data-tooltip="<?php esc_attr_e('A single-page comprehensive server health audit report - print to PDF or export for clients.', 'phpinfo-wp'); ?>" tabindex="0" aria-label="<?php esc_attr_e('About this page', 'phpinfo-wp'); ?>"><span class="dashicons dashicons-info-outline"></span></span>
             </h1>
         </div>
         <div style="display:flex; align-items:center; gap:8px;">
@@ -86,7 +86,7 @@ $brand_tag  = $is_unlimited && $b['enabled'] && $b['tagline'] ? esc_html($b['tag
 
     <!-- White-label branding form. Always hidden on initial render; the
          "White-label" button in the page header toggles it open. The form
-         stays hidden after save so it doesn't crowd the report — the
+         stays hidden after save so it doesn't crowd the report - the
          success notice above confirms the change was applied. -->
     <div id="phpinfowp-report-branding" class="phpinfowp-report-branding-form no-print" style="display:none">
         <?php if (!Phpinfo_WP_License::is_unlimited()): ?>
@@ -197,7 +197,7 @@ $brand_tag  = $is_unlimited && $b['enabled'] && $b['tagline'] ? esc_html($b['tag
     <script>
     /* Logo picker wiring.
        Previous version bailed out at script-parse time if `wp.media` wasn't
-       defined yet — but wp_enqueue_media() prints its JS in the admin footer,
+       defined yet - but wp_enqueue_media() prints its JS in the admin footer,
        so wp.media is undefined while this script is being parsed and the
        guard silently disabled the entire feature. Fix: always attach the
        click handler; check wp.media at click time (footer has loaded by then). */
@@ -358,7 +358,7 @@ $brand_tag  = $is_unlimited && $b['enabled'] && $b['tagline'] ? esc_html($b['tag
             <div class="phpinfowp-report-diff-bar" style="background:#f1f5f9; border-color:#e2e8f0; color:#64748b; font-size:12px;">
                 <div class="phpinfowp-report-diff-title" style="color:#475569; font-weight:500;">
                     <span class="dashicons dashicons-flag" style="font-size:16px;width:16px;height:16px;color:#94a3b8;"></span>
-                    <span><strong><?php _e('Baseline Audit Recorded', 'phpinfo-wp'); ?></strong> &mdash; <?php _e('Subsequent audits will automatically calculate score progression, resolved issues, and data footprint changes.', 'phpinfo-wp'); ?></span>
+                    <span><strong><?php _e('Baseline Audit Recorded', 'phpinfo-wp'); ?></strong> - <?php _e('Subsequent audits will automatically calculate score progression, resolved issues, and data footprint changes.', 'phpinfo-wp'); ?></span>
                 </div>
             </div>
         <?php endif; ?>
@@ -658,7 +658,7 @@ $brand_tag  = $is_unlimited && $b['enabled'] && $b['tagline'] ? esc_html($b['tag
             <?php if ($r['opcache']): ?>
             <div class="phpinfowp-report-stat">
                 <div class="phpinfowp-report-stat-label">OPcache hit rate <?php echo $verdict_pill($verdict_hit($r['opcache']['hit_rate'] ?? 0)); ?></div>
-                <div class="phpinfowp-report-stat-value"><?php echo $r['opcache']['hit_rate'] !== null ? esc_html($r['opcache']['hit_rate']) . '%' : '—'; ?></div>
+                <div class="phpinfowp-report-stat-value"><?php echo $r['opcache']['hit_rate'] !== null ? esc_html($r['opcache']['hit_rate']) . '%' : '-'; ?></div>
                 <div class="phpinfowp-report-stat-sub"><?php _e('Target 95% +', 'phpinfo-wp'); ?></div>
                 <div class="phpinfowp-report-stat-cap"><?php echo esc_html(Phpinfo_WP_Report::plain_english('opcache_hit')); ?></div>
             </div>
@@ -680,7 +680,7 @@ $brand_tag  = $is_unlimited && $b['enabled'] && $b['tagline'] ? esc_html($b['tag
                     <td>WP_DEBUG_DISPLAY <span class="phpinfowp-report-inline-cap">(<?php echo esc_html(Phpinfo_WP_Report::plain_english('wp_debug_display')); ?>)</span></td>
                     <td>
                         <?php if ($ex['wp_debug']['debug_display']): ?>
-                            <?php echo $verdict_pill('critical', 'On — errors visible to visitors'); ?>
+                            <?php echo $verdict_pill('critical', 'On - errors visible to visitors'); ?>
                         <?php else: ?>
                             <?php echo $verdict_pill('ok', 'Off (safe)'); ?>
                         <?php endif; ?>
@@ -721,7 +721,7 @@ $brand_tag  = $is_unlimited && $b['enabled'] && $b['tagline'] ? esc_html($b['tag
                         <td>
                             <?php echo $verdict_pill($info['verdict'], $info['perms']); ?>
                             <?php if ($info['verdict'] !== 'ok'): ?>
-                                <span class="phpinfowp-report-inline-cap">— consider <code>chmod <?php echo $name === 'wp-config.php' ? '600' : '644'; ?> <?php echo esc_html($name); ?></code></span>
+                                <span class="phpinfowp-report-inline-cap">- consider <code>chmod <?php echo $name === 'wp-config.php' ? '600' : '644'; ?> <?php echo esc_html($name); ?></code></span>
                             <?php endif; ?>
                         </td>
                     </tr>
@@ -762,7 +762,7 @@ $brand_tag  = $is_unlimited && $b['enabled'] && $b['tagline'] ? esc_html($b['tag
                     <?php foreach ($missing as $h): ?>
                         <li>
                             <?php echo $verdict_pill('warn', 'Missing'); ?>
-                            <strong><?php echo esc_html($h['label']); ?></strong> &mdash; <?php echo esc_html($h['desc']); ?>
+                            <strong><?php echo esc_html($h['label']); ?></strong> - <?php echo esc_html($h['desc']); ?>
                         </li>
                     <?php endforeach; ?>
                 </ul>
@@ -796,7 +796,7 @@ $brand_tag  = $is_unlimited && $b['enabled'] && $b['tagline'] ? esc_html($b['tag
             <table class="phpinfowp-report-table">
                 <tbody>
                     <tr><td style="width:40%"><?php _e('Engine', 'phpinfo-wp'); ?></td><td><?php echo esc_html($r['db']['engine'] . ' ' . $r['db']['version']); ?></td></tr>
-                    <tr><td><?php _e('End-of-life', 'phpinfo-wp'); ?></td><td><?php echo esc_html($r['db']['eol'] ?? '—'); ?></td></tr>
+                    <tr><td><?php _e('End-of-life', 'phpinfo-wp'); ?></td><td><?php echo esc_html($r['db']['eol'] ?? '-'); ?></td></tr>
                     <tr><td><?php _e('Total size', 'phpinfo-wp'); ?></td><td><?php echo size_format($r['db_size']['total']); ?> across <?php echo (int) $r['db_size']['tables']; ?> tables</td></tr>
                     <tr>
                         <td><?php _e('Autoload data', 'phpinfo-wp'); ?></td>
@@ -1218,7 +1218,7 @@ $brand_tag  = $is_unlimited && $b['enabled'] && $b['tagline'] ? esc_html($b['tag
             rebuildBtn.innerHTML = '<span class="dashicons dashicons-update phpinfowp-spin" style="vertical-align:middle; font-size:15px; width:15px; height:15px; margin-top:-1px;"></span> <?php echo esc_js(__('Re-generating...', 'phpinfo-wp')); ?>';
 
             if (window.phpinfowpShowScanBanner) {
-                window.phpinfowpShowScanBanner('<?php echo esc_js(__('Compiling Executive Report...', 'phpinfo-wp')); ?>', '<?php echo esc_js(__('Compiling diagnostics across all subsystems — you can leave anytime', 'phpinfo-wp')); ?>');
+                window.phpinfowpShowScanBanner('<?php echo esc_js(__('Compiling Executive Report...', 'phpinfo-wp')); ?>', '<?php echo esc_js(__('Compiling diagnostics across all subsystems - you can leave anytime', 'phpinfo-wp')); ?>');
             }
 
             var data = new FormData();

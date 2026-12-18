@@ -52,7 +52,7 @@ $search         = sanitize_text_field($_GET['log_search'] ?? '');
             <h1 style="display:flex; align-items:center; gap:10px; margin:0; font-size:24px; font-weight:800; color:#0f172a; letter-spacing:-0.02em;">
                 <?php _e('PHP Error Log', 'phpinfo-wp'); ?>
                 <span class="phpinfowp-pro-badge"><?php _e('PRO', 'phpinfo-wp'); ?></span>
-                <span class="piwp-page-info" data-tooltip="<?php esc_attr_e('Browse, live stream, filter, and clear your PHP error log — without FTP, SSH, or host cPanels.', 'phpinfo-wp'); ?>" tabindex="0" aria-label="<?php esc_attr_e('About this page', 'phpinfo-wp'); ?>"><span class="dashicons dashicons-info-outline"></span></span>
+                <span class="piwp-page-info" data-tooltip="<?php esc_attr_e('Browse, live stream, filter, and clear your PHP error log - without FTP, SSH, or host cPanels.', 'phpinfo-wp'); ?>" tabindex="0" aria-label="<?php esc_attr_e('About this page', 'phpinfo-wp'); ?>"><span class="dashicons dashicons-info-outline"></span></span>
             </h1>
 
             <?php if ($path && $is_pro): ?>
@@ -172,7 +172,7 @@ $search         = sanitize_text_field($_GET['log_search'] ?? '');
         $diag = Phpinfo_WP_Error_Log::diagnose();
         $verdict_color = $diag['verdict'] === 'empty' ? '#00a32a' : ($diag['verdict'] === 'disabled' ? '#dba617' : '#d63638');
         $verdict_label = $diag['verdict'] === 'empty' ? 'No errors yet' : ($diag['verdict'] === 'disabled' ? 'Logging disabled' : 'Not found');
-        $card_title    = ($diag['verdict'] === 'empty' || $is_logging_on) ? __('Logging Active — No Errors Recorded Yet', 'phpinfo-wp') : __('No Log File Discovered', 'phpinfo-wp');
+        $card_title    = ($diag['verdict'] === 'empty' || $is_logging_on) ? __('Logging Active - No Errors Recorded Yet', 'phpinfo-wp') : __('No Log File Discovered', 'phpinfo-wp');
     ?>
         <div class="phpinfowp-errlog-diag">
             <div class="phpinfowp-errlog-diag-head" style="display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap;">
@@ -216,7 +216,7 @@ $search         = sanitize_text_field($_GET['log_search'] ?? '');
                 <tr>
                     <td><code>WP_DEBUG</code></td>
                     <td><?php echo $diag['constants']['WP_DEBUG'] ? '<span style="color:#00a32a">✓ on</span>' : '<span style="color:#d63638">✗ off</span>'; ?></td>
-                    <td>Master switch — must be on for WP_DEBUG_LOG to work.</td>
+                    <td>Master switch - must be on for WP_DEBUG_LOG to work.</td>
                 </tr>
                 <tr>
                     <td><code>WP_DEBUG_LOG</code></td>
@@ -340,7 +340,7 @@ $search         = sanitize_text_field($_GET['log_search'] ?? '');
                         <div style="width:52px; height:52px; border-radius:50%; background:#f0fdf4; color:#16a34a; display:inline-flex; align-items:center; justify-content:center; margin-bottom:14px;">
                             <span class="dashicons dashicons-yes-alt" style="font-size:28px; width:28px; height:28px;"></span>
                         </div>
-                        <h3 style="margin:0 0 6px; font-size:16px; font-weight:700; color:#0f172a;"><?php _e('Log File Active — No Errors Recorded', 'phpinfo-wp'); ?></h3>
+                        <h3 style="margin:0 0 6px; font-size:16px; font-weight:700; color:#0f172a;"><?php _e('Log File Active - No Errors Recorded', 'phpinfo-wp'); ?></h3>
                         <p style="margin:0; color:#64748b; font-size:13px; max-width:440px; margin-left:auto; margin-right:auto; line-height:1.5;">
                             <?php printf(__('Monitoring %s. Your site is running cleanly with zero logged PHP warnings or errors.', 'phpinfo-wp'), '<code>' . esc_html(basename($path)) . '</code>'); ?>
                         </p>

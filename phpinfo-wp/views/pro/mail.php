@@ -179,7 +179,7 @@ $row = function($title, $ok, $value, $warning = null) {
                 </p>
                 <div style="display:inline-flex; align-items:center; gap:8px; font-size:12px; color:#94a3b8;">
                     <span class="dashicons dashicons-yes-alt" style="color:#10b981; font-size:16px; width:16px; height:16px;"></span>
-                    <?php _e('Zero Page Lag — Runs via non-blocking asynchronous DNS probe.', 'phpinfo-wp'); ?>
+                    <?php _e('Zero Page Lag - Runs via non-blocking asynchronous DNS probe.', 'phpinfo-wp'); ?>
                 </div>
             </div>
 
@@ -289,7 +289,7 @@ $row = function($title, $ok, $value, $warning = null) {
                                 <strong style="color:#0f172a; font-size:14px;"><?php _e('DKIM (DomainKeys Identified Mail)', 'phpinfo-wp'); ?></strong>
                             </div>
                             <div class="phpinfowp-sec-row-note" style="color:#64748b; font-size:12.5px; margin-top:4px; line-height:1.5;">
-                                <?php printf(__('DKIM uses selector-specific subdomains (e.g. <code>default._domainkey.%s</code>). Verify with your SMTP provider — selectors are not auto-discoverable via public DNS without selector names.', 'phpinfo-wp'), esc_html($audit['domain'])); ?>
+                                <?php printf(__('DKIM uses selector-specific subdomains (e.g. <code>default._domainkey.%s</code>). Verify with your SMTP provider - selectors are not auto-discoverable via public DNS without selector names.', 'phpinfo-wp'), esc_html($audit['domain'])); ?>
                             </div>
                         </div>
                     </div>

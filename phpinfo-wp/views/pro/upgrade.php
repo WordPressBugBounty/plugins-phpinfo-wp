@@ -57,7 +57,7 @@ $pillars = [
 
         <div class="phpinfowp-upgrade-plans-header">
             <h3 class="phpinfowp-upgrade-plans-title"><?php _e('Choose your plan', 'phpinfo-wp'); ?></h3>
-            <p class="phpinfowp-upgrade-plans-note"><?php _e('Every plan unlocks <strong>every feature above</strong> — the only difference is the number of sites and update window.', 'phpinfo-wp'); ?></p>
+            <p class="phpinfowp-upgrade-plans-note"><?php _e('Every plan unlocks <strong>every feature above</strong> - the only difference is the number of sites and update window.', 'phpinfo-wp'); ?></p>
         </div>
 
         <div class="phpinfowp-upgrade-pricing">

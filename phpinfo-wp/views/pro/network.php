@@ -99,7 +99,7 @@ $db       = $is_pro ? Phpinfo_WP_DB_Health::server_info() : null;
                                 <?php echo size_format((int)$site['autoload']); ?>
                             </span>
                         <?php else: ?>
-                            <span style="color:#aaa">—</span>
+                            <span style="color:#aaa">-</span>
                         <?php endif; ?>
                     </td>
                 </tr>

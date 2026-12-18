@@ -73,7 +73,7 @@ class Phpinfo_WP_Deactivate_Modal {
                 <div class="phpinfowp-dm-warn">
                     <span class="dashicons dashicons-warning"></span>
                     <div>
-                        Deactivating <strong><?php _e('doesn\'t delete', 'phpinfo-wp'); ?></strong> your settings or logs — you can re-activate any time.
+                        Deactivating <strong><?php _e('doesn\'t delete', 'phpinfo-wp'); ?></strong> your settings or logs - you can re-activate any time.
                         <?php if ($is_pro): ?>
                             Your license stays on this site; Pro features simply pause while the plugin is off.
                         <?php else: ?>

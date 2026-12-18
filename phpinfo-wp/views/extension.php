@@ -48,7 +48,7 @@ sort($missing);
   <div class="phpinfowp-ext-section" id="phpinfowp-missing-section">
     <h3 class="phpinfowp-ext-heading phpinfowp-ext-heading-missing">
       <span class="dashicons dashicons-warning" style="color:#d63638;vertical-align:middle;margin-right:4px"></span>
-      <?php _e('Recommended — Not Loaded', 'phpinfo-wp'); ?> <span class="phpinfowp-ext-heading-count"><?php echo count($missing); ?></span>
+      <?php _e('Recommended - Not Loaded', 'phpinfo-wp'); ?> <span class="phpinfowp-ext-heading-count"><?php echo count($missing); ?></span>
     </h3>
     <div class="phpinfowp-ext-grid" id="phpinfowp-missing-grid">
       <?php foreach ($missing as $ext): ?>

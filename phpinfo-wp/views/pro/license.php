@@ -252,7 +252,7 @@ $pillars = [
                     <div class="phpinfowp-dm-warn">
                         <span class="dashicons dashicons-info-outline" style="color:#0073aa"></span>
                         <div>
-                            <strong><?php _e('Nothing is deleted.', 'phpinfo-wp'); ?></strong> Your license key, white-label branding, snapshots, and alert settings stay on this site. Paste your key back in to restore Pro instantly — your license remains valid on Exeebit's servers.
+                            <strong><?php _e('Nothing is deleted.', 'phpinfo-wp'); ?></strong> Your license key, white-label branding, snapshots, and alert settings stay on this site. Paste your key back in to restore Pro instantly - your license remains valid on Exeebit's servers.
                         </div>
                     </div>
 
@@ -461,7 +461,7 @@ $pillars = [
         };
         ?>
         <h2 class="phpinfowp-section-heading" style="margin-top:36px"><?php _e('Compare plans', 'phpinfo-wp'); ?></h2>
-        <p style="color:#646970;margin:0 0 14px;max-width:560px"><?php _e('Everything in Free, plus the Pro depth — see exactly what you get at each tier.', 'phpinfo-wp'); ?></p>
+        <p style="color:#646970;margin:0 0 14px;max-width:560px"><?php _e('Everything in Free, plus the Pro depth - see exactly what you get at each tier.', 'phpinfo-wp'); ?></p>
         <div class="phpinfowp-compare-wrap">
             <table class="phpinfowp-compare">
                 <thead>

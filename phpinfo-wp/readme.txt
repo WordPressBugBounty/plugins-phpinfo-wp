@@ -3,7 +3,7 @@ Contributors: exeebit
 Tags: site health, health check, php compatibility, troubleshooting, phpinfo
 Requires at least: 5.9
 Tested up to: 7.2
-Stable tag: 8.0.10
+Stable tag: 8.0.11
 Requires PHP: 7.3
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -158,13 +158,17 @@ Yes. Unlike scanners that rely on PHP_CodeSniffer or the `exec()` function, our 
 2. Update Guard Suite: Pre-update risk analysis across plugins and themes, plus automated 60-second post-update health diagnostics to stop silent site crashes.
 3. PHP Compatibility Scanner (PHP 7.4–8.4): Host-friendly static scanner checking plugins and themes for compatibility before you upgrade, built for strict managed hosts.
 4. Zero-Downtime Troubleshooting Mode: Isolate plugin conflicts in a private, per-user admin session while live visitors and customers browse normally without downtime.
-5. phpinfo() Viewer & Server Info: Full phpinfo() output inside wp-admin — searchable, colour-coded, and safe. Includes .htaccess editor and raw server variable browser.
+5. phpinfo() Viewer & Server Info: Full phpinfo() output inside wp-admin - searchable, colour-coded, and safe. Includes .htaccess editor and raw server variable browser.
 6. In-Admin PHP Multi-File Error Log (Pro): Real-time filterable error log viewer with stack traces and instant plain-English explanations of failing code.
 7. Config Grader & 1-Click Auto-Fix (Pro): A-F configuration scoring with instant directive optimization and automated rollback if the server triggers a 500 error.
 8. Database Health & Autoload Bloat Scanner (Pro): Detect TTFB-killing autoload data bloat in wp_options, identify missing MySQL indexes, and clean expired transients.
 9. Executive White-Label PDF Audit Report (Pro): Generate client-ready site audit reports with your agency logo, custom accent branding, and server health breakdown.
 
 == Changelog ==
+
+= 8.0.11 =
+* Improved: Updated PHP security patch checks for the latest PHP 8.2, 8.3, 8.4, 8.5, and 8.6 releases.
+* Improved: General stability improvements and polish across the admin interface.
 
 = 8.0.10 =
 * Compatibility: Confirmed full compatibility with WordPress 7.2.
@@ -182,7 +186,7 @@ Yes. Unlike scanners that rely on PHP_CodeSniffer or the `exec()` function, our 
 * Improved: General performance, stability improvements, and bug fixes.
 
 = 8.0.6 =
-* New: Server Security & Vulnerability Scanner — Automatically detects critical server vulnerabilities and provides easy fixes and hosting support guides.
+* New: Server Security & Vulnerability Scanner - Automatically detects critical server vulnerabilities and provides easy fixes and hosting support guides.
 * Compatibility: Confirmed full compatibility with WordPress 7.1.3.
 * Improved: Faster search and navigation across server tools and logs.
 * Improved: Cleaner design and refined styling across all screens.
@@ -212,11 +216,11 @@ Yes. Unlike scanners that rely on PHP_CodeSniffer or the `exec()` function, our 
 * Improved: General stability and safety improvements.
 
 = 8.0.0 =
-* New: Server Overview Dashboard — See key server metrics and health at a glance.
-* New: Activity Log — Keep track of important admin actions and site updates.
-* New: Compatibility Scanner — Check plugins and themes for compatibility before updating.
-* New: Database Health — Identify performance bottlenecks and keep your database clean.
-* New: Plain-English Guidance — Helpful, easy-to-understand explanations for server recommendations.
+* New: Server Overview Dashboard - See key server metrics and health at a glance.
+* New: Activity Log - Keep track of important admin actions and site updates.
+* New: Compatibility Scanner - Check plugins and themes for compatibility before updating.
+* New: Database Health - Identify performance bottlenecks and keep your database clean.
+* New: Plain-English Guidance - Helpful, easy-to-understand explanations for server recommendations.
 * Improved: Server optimizations are now safer and more reliable.
 * Improved: Cleaner administrative screens with fewer distractions.
 * Improved: Enhanced security checks and recommendations.

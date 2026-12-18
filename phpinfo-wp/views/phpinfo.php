@@ -31,7 +31,7 @@ if (!current_user_can('manage_options')) wp_die(__('Unauthorized.', 'phpinfo-wp'
     // Extract body content
     $phpinfo_body = preg_replace('%^.*<body>(.*)</body>.*$%ms', '$1', $phpinfo_raw);
 
-    // Strip phpinfo's own <style> block — we replace it with our own
+    // Strip phpinfo's own <style> block - we replace it with our own
     $phpinfo_body = preg_replace('/<style[^>]*>.*?<\/style>/si', '', $phpinfo_body);
 
     // Fix Zend optimizer module name

@@ -2,7 +2,7 @@
 defined('ABSPATH') or die('Unauthorized Access');
 
 /**
- * Update Guard — pre-update WordPress core readiness audit.
+ * Update Guard - pre-update WordPress core readiness audit.
  */
 class Phpinfo_WP_Update_Audit {
 
@@ -10,7 +10,7 @@ class Phpinfo_WP_Update_Audit {
     const TRANSIENT_META = 'phpinfowp_ua_meta_';        // + md5(slug)
     const TRANSIENT_RULESET = 'phpinfowp_ua_ruleset';   // cloud ruleset cache (Pro)
     const RULESET_URL    = 'https://exeebit.com/api/update-guard/ruleset';
-    const MAX_FILE_SIZE  = 1048576;                     // 1 MB — skip bigger files
+    const MAX_FILE_SIZE  = 1048576;                     // 1 MB - skip bigger files
     const META_TTL       = 12 * HOUR_IN_SECONDS;
     const META_MAX_LOOKUPS = 40;                        // cap WP.org calls per run
 
@@ -110,7 +110,7 @@ class Phpinfo_WP_Update_Audit {
     /**
      * WordPress core functions deprecated by a given core version. `since` is
      * the core version that deprecated them. WordPress almost never *removes*
-     * functions, so these are notice-level by default — but a deprecated call
+     * functions, so these are notice-level by default - but a deprecated call
      * is the clearest static signal that a plugin is no longer maintained
      * against current core, and core has removed deprecated APIs before.
      */
@@ -120,7 +120,7 @@ class Phpinfo_WP_Update_Audit {
             ['re' => '/(?<![\w>$])get_userdatabylogin\s*\(/',        'name' => 'get_userdatabylogin()',        'since' => '3.3', 'fix' => "Use get_user_by('login', …)"],
             ['re' => '/(?<![\w>$])get_user_by_email\s*\(/',          'name' => 'get_user_by_email()',          'since' => '3.3', 'fix' => "Use get_user_by('email', …)"],
             ['re' => '/(?<![\w>$])wp_get_http\s*\(/',                'name' => 'wp_get_http()',                'since' => '4.4', 'fix' => 'Use wp_remote_get()'],
-            ['re' => '/(?<![\w>$])screen_icon\s*\(/',                'name' => 'screen_icon()',                'since' => '3.8', 'fix' => 'No replacement — remove the call'],
+            ['re' => '/(?<![\w>$])screen_icon\s*\(/',                'name' => 'screen_icon()',                'since' => '3.8', 'fix' => 'No replacement - remove the call'],
             ['re' => '/(?<![\w>$])get_settings\s*\(/',               'name' => 'get_settings()',               'since' => '2.1', 'fix' => 'Use get_option()'],
             ['re' => '/(?<![\w>$])attribute_escape\s*\(/',           'name' => 'attribute_escape()',           'since' => '2.8', 'fix' => 'Use esc_attr()'],
             ['re' => '/(?<![\w>$])clean_url\s*\(/',                  'name' => 'clean_url()',                  'since' => '3.0', 'fix' => 'Use esc_url()'],
@@ -156,7 +156,7 @@ class Phpinfo_WP_Update_Audit {
             ['re' => '/\$\.browser\b/',                                          'name' => '$.browser',                        'since' => '5.7', 'fix' => 'Feature-detect instead'],
             ['re' => '/(?:\$|jQuery)\s*\([^)]*\)[^;]*\.andSelf\s*\(/',           'name' => 'jQuery(...).andSelf()',           'since' => '5.7', 'fix' => 'Use .addBack()'],
             ['re' => '/(?:\$|jQuery)\s*\([^)]*\)[^;]*\.toggle\s*\(\s*function/', 'name' => 'jQuery(...).toggle(fn, fn)',      'since' => '5.7', 'fix' => 'Bind click handlers manually'],
-            ['re' => '/\bjQuery\.sub\s*\(/',                                     'name' => 'jQuery.sub()',                     'since' => '5.7', 'fix' => 'No replacement — refactor'],
+            ['re' => '/\bjQuery\.sub\s*\(/',                                     'name' => 'jQuery.sub()',                     'since' => '5.7', 'fix' => 'No replacement - refactor'],
             ['re' => '/\bjQuery\.fn\.error\s*\(/',                               'name' => '.error() event',                   'since' => '5.7', 'fix' => "Use .on('error', …)"],
             ['re' => '/\bjQuery\.parseJSON\s*\(/',                               'name' => 'jQuery.parseJSON()',               'since' => '5.7', 'fix' => 'Use JSON.parse()'],
             ['re' => '/\b\$\.parseJSON\s*\(/',                                   'name' => '$.parseJSON()',                    'since' => '5.7', 'fix' => 'Use JSON.parse()'],
@@ -166,7 +166,7 @@ class Phpinfo_WP_Update_Audit {
     }
 
     // -------------------------------------------------------------------------
-    // Cloud ruleset (Tier 1) — Pro pulls the latest rules from exeebit so new
+    // Cloud ruleset (Tier 1) - Pro pulls the latest rules from exeebit so new
     // WordPress deprecations ship without a plugin update. Falls back to the
     // baked-in sets above when free, offline, or the payload looks wrong.
     // -------------------------------------------------------------------------
@@ -181,7 +181,7 @@ class Phpinfo_WP_Update_Audit {
         return ($r && !empty($r['js_rules'])) ? $r['js_rules'] : self::baked_js_rules();
     }
 
-    /** Where the active ruleset came from — drives a small UI badge. */
+    /** Where the active ruleset came from - drives a small UI badge. */
     public static function ruleset_source(): array {
         $r = self::remote_ruleset();
         if ($r && (!empty($r['php_rules']) || !empty($r['js_rules']))) {
@@ -531,8 +531,8 @@ class Phpinfo_WP_Update_Audit {
         $first = $parts[0];
         if ($first === '' || strncmp($first, '.', 1) === 0) return null;
         // Themes always live in their own directory (style.css inside). A loose
-        // file in the themes root — like WordPress's "silence is golden"
-        // index.php — is not a theme.
+        // file in the themes root - like WordPress's "silence is golden"
+        // index.php - is not a theme.
         if ($type === 'theme') {
             return count($parts) >= 2 ? 'theme/' . $first : null;
         }
@@ -547,7 +547,7 @@ class Phpinfo_WP_Update_Audit {
     /**
      * Is jQuery Migrate actually loaded on the front end? One cached loopback
      * request, parsed for the migrate script handle. 'present' | 'absent' |
-     * 'unknown' (couldn't fetch — we then avoid the alarmist "breaks" label).
+     * 'unknown' (couldn't fetch - we then avoid the alarmist "breaks" label).
      */
     public static function jquery_migrate_status(): string {
         $cached = get_transient('phpinfowp_ua_jqm');
@@ -627,7 +627,7 @@ class Phpinfo_WP_Update_Audit {
     }
 
     // -------------------------------------------------------------------------
-    // Metadata layer (Pro) — WP.org plugin/theme directory
+    // Metadata layer (Pro) - WP.org plugin/theme directory
     // -------------------------------------------------------------------------
 
     private static function collect_metadata(string $target): array {
@@ -659,7 +659,7 @@ class Phpinfo_WP_Update_Audit {
             $out[$owner] = self::score_meta($info, $target, $php_need, $data);
         }
 
-        // Active theme (and parent) — themes break visibly, so always worth a look.
+        // Active theme (and parent) - themes break visibly, so always worth a look.
         if (function_exists('wp_get_theme')) {
             $theme = wp_get_theme();
             foreach (array_filter([$theme, $theme->parent() ?: null]) as $t) {
@@ -723,7 +723,7 @@ class Phpinfo_WP_Update_Audit {
         $stale_days = $updated ? (int) floor((time() - strtotime($updated)) / DAY_IN_SECONDS) : null;
         $abandoned  = $closed || ($stale_days !== null && $stale_days > 730); // 2 years
 
-        // The plugin requires a PHP newer than this site currently runs — so it
+        // The plugin requires a PHP newer than this site currently runs - so it
         // is already (or will be) incompatible regardless of the core jump.
         $php_blocks = $req_php && version_compare(PHP_VERSION, $req_php, '<');
 
@@ -779,7 +779,7 @@ class Phpinfo_WP_Update_Audit {
     }
 
     // -------------------------------------------------------------------------
-    // Pre-update interception (Pro) — banner on the core update screen
+    // Pre-update interception (Pro) - banner on the core update screen
     // -------------------------------------------------------------------------
 
     public static function register(): void {
@@ -841,14 +841,14 @@ class Phpinfo_WP_Update_Audit {
         if ($base !== 'update-core' && $base !== 'dashboard') return;
 
         $avail = self::available_core_update();
-        if (!$avail) return; // nothing to update to — stay quiet
+        if (!$avail) return; // nothing to update to - stay quiet
 
         $audit_url = admin_url('admin.php?page=piwp-update-audit&target=' . rawurlencode($avail));
         $result    = self::get_result();
         $fresh     = $result && ($result['target'] ?? '') === $avail
                      && (time() - (int) $result['scanned_at']) < WEEK_IN_SECONDS;
 
-        // Free users get a soft nudge — only on the Updates screen, never on
+        // Free users get a soft nudge - only on the Updates screen, never on
         // the main Dashboard (that would nag on every login). The live verdict
         if (!self::_pro()) {
             if ($base !== 'update-core') return;
@@ -873,7 +873,7 @@ class Phpinfo_WP_Update_Audit {
         $v = $result['verdict'];
         if ($v === 'safe') {
             printf(
-                '<div class="notice notice-success piwp-notice"><p><strong>Update Guard:</strong> audited against WordPress %s — no breakages detected across %d plugins/themes. Safe to update. <a href="%s">View report</a></p></div>',
+                '<div class="notice notice-success piwp-notice"><p><strong>Update Guard:</strong> audited against WordPress %s - no breakages detected across %d plugins/themes. Safe to update. <a href="%s">View report</a></p></div>',
                 esc_html($avail), (int) $result['owner_count'], esc_url($audit_url)
             );
         } else {

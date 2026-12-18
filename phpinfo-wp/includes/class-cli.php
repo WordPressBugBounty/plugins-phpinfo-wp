@@ -77,10 +77,10 @@ class Phpinfo_WP_CLI {
         $rows = [];
         foreach ($results as $r) {
             $rows[] = [
-                'host'   => $r['host'] ?? '—',
-                'expiry' => $r['expiry'] ?? '—',
-                'days'   => $r['days'] ?? '—',
-                'status' => $r['status'] ?? ($r['error'] ?? '—'),
+                'host'   => $r['host'] ?? '-',
+                'expiry' => $r['expiry'] ?? '-',
+                'days'   => $r['days'] ?? '-',
+                'status' => $r['status'] ?? ($r['error'] ?? '-'),
             ];
         }
         WP_CLI\Utils\format_items('table', $rows, ['host', 'expiry', 'days', 'status']);
@@ -167,8 +167,8 @@ class Phpinfo_WP_CLI {
             if ($key) {
                 $payload = Phpinfo_WP_License::payload();
                 if ($payload) {
-                    WP_CLI::log('Issued:   ' . ($payload['email'] ?? '—'));
-                    WP_CLI::log('Expires:  ' . ($payload['expiry_human'] ?? '—'));
+                    WP_CLI::log('Issued:   ' . ($payload['email'] ?? '-'));
+                    WP_CLI::log('Expires:  ' . ($payload['expiry_human'] ?? '-'));
                 }
             }
             return;

@@ -73,7 +73,7 @@ if (class_exists('Phpinfo_WP_Background_Scan')) {
                 <?php foreach ($targets as $t): 
                     $is_upgrade = version_compare($t, $current_minor, '>');
                     $is_current = version_compare($t, $current_minor, '=');
-                    $badge = $is_upgrade ? __(' — Upgrade Target', 'phpinfo-wp') : ($is_current ? __(' — Current Active', 'phpinfo-wp') : __(' — Legacy Check', 'phpinfo-wp'));
+                    $badge = $is_upgrade ? __(' - Upgrade Target', 'phpinfo-wp') : ($is_current ? __(' - Current Active', 'phpinfo-wp') : __(' - Legacy Check', 'phpinfo-wp'));
                 ?>
                     <option value="<?php echo esc_attr($t); ?>" <?php selected($target, $t); ?>>PHP <?php echo esc_html($t . $badge); ?></option>
                 <?php endforeach; ?>
@@ -120,7 +120,7 @@ if (class_exists('Phpinfo_WP_Background_Scan')) {
             <div style="background:#fff; border:1px solid #e2e8f0; border-radius:8px; padding:36px 24px; text-align:center; margin-top:20px; box-shadow:0 1px 3px rgba(0,0,0,0.03);">
                 <span class="dashicons dashicons-search" style="font-size:36px; width:36px; height:36px; color:#64748b; display:inline-block; margin-bottom:14px;"></span>
                 <h3 style="margin:0 0 6px; font-size:16px; font-weight:700; color:#0f172a;"><?php _e('No scan yet', 'phpinfo-wp'); ?></h3>
-                <p style="margin:0 0 6px; font-size:13px; color:#64748b;"><?php _e('Pick a target PHP version above and click "Run Scan" to analyze your installed plugins and themes. Runs in the background — you can safely leave anytime.', 'phpinfo-wp'); ?></p>
+                <p style="margin:0 0 6px; font-size:13px; color:#64748b;"><?php _e('Pick a target PHP version above and click "Run Scan" to analyze your installed plugins and themes. Runs in the background - you can safely leave anytime.', 'phpinfo-wp'); ?></p>
                 <p style="margin:0; font-size:12px; color:#94a3b8;"><?php _e('Scans all PHP files across your plugins & themes without any file limits. Takes 10–60 seconds.', 'phpinfo-wp'); ?></p>
             </div>
         <?php else:
@@ -151,7 +151,7 @@ if (class_exists('Phpinfo_WP_Background_Scan')) {
             <?php if ($files_scanned > 0): ?>
                 <p style="margin:0 0 14px; font-size:12px; color:#15803d;">
                     <span style="font-weight:700;">✓ <?php printf(__('Full uncapped coverage: %s PHP files scanned across all active plugins &amp; themes.', 'phpinfo-wp'), number_format($files_scanned)); ?></span>
-                    <span style="color:#64748b; margin-left:8px;"><?php printf(__('Scan completed in %ss.', 'phpinfo-wp'), esc_html($result['duration'] ?? '—')); ?></span>
+                    <span style="color:#64748b; margin-left:8px;"><?php printf(__('Scan completed in %ss.', 'phpinfo-wp'), esc_html($result['duration'] ?? '-')); ?></span>
                 </p>
             <?php endif; ?>
 
@@ -330,7 +330,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     if (isRunning) {
         if (window.phpinfowpShowScanBanner) {
-            window.phpinfowpShowScanBanner('<?php echo esc_js(__('Analyzing Codebase against PHP', 'phpinfo-wp')); ?> <?php echo esc_js($target); ?>...', '<?php echo esc_js(__('You can leave anytime — scan continues on server', 'phpinfo-wp')); ?>');
+            window.phpinfowpShowScanBanner('<?php echo esc_js(__('Analyzing Codebase against PHP', 'phpinfo-wp')); ?> <?php echo esc_js($target); ?>...', '<?php echo esc_js(__('You can leave anytime - scan continues on server', 'phpinfo-wp')); ?>');
         }
         pollStatus('<?php echo esc_js($target); ?>');
     }
@@ -361,7 +361,7 @@ document.addEventListener('DOMContentLoaded', function() {
             }
 
             if (window.phpinfowpShowScanBanner) {
-                window.phpinfowpShowScanBanner('<?php echo esc_js(__('Analyzing Codebase against PHP', 'phpinfo-wp')); ?> ' + targetVal + '...', '<?php echo esc_js(__('You can leave anytime — scan continues on server', 'phpinfo-wp')); ?>');
+                window.phpinfowpShowScanBanner('<?php echo esc_js(__('Analyzing Codebase against PHP', 'phpinfo-wp')); ?> ' + targetVal + '...', '<?php echo esc_js(__('You can leave anytime - scan continues on server', 'phpinfo-wp')); ?>');
             }
 
             pollStatus(targetVal);

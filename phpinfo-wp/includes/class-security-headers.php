@@ -205,7 +205,7 @@ class Phpinfo_WP_Security_Headers {
     }
 
     private static function _warn(string $key, ?string $value): ?string {
-        if ($value === null) return __('Missing — add this header to secure your HTTP responses.', 'phpinfo-wp');
+        if ($value === null) return __('Missing - add this header to secure your HTTP responses.', 'phpinfo-wp');
 
         switch ($key) {
             case 'strict-transport-security':

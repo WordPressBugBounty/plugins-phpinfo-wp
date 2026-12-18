@@ -110,7 +110,7 @@ if ($writable && isset($_POST['phpinfo_nonce']) && wp_verify_nonce($_POST['phpin
                 $current = file_exists("$root_dir.htaccess") ? file_get_contents("$root_dir.htaccess") : '';
                 $new = preg_replace("/\n?# BEGIN phpinfo-wp-{$block_name}.*?# END phpinfo-wp-{$block_name}\n?/s", "\n", $current);
                 file_put_contents("$root_dir.htaccess", rtrim($new) . "\n");
-                $notice = "Rolled back <strong>{$snippets[$snippet_id]['title']}</strong> — only this snippet was removed from .htaccess.";
+                $notice = "Rolled back <strong>{$snippets[$snippet_id]['title']}</strong> - only this snippet was removed from .htaccess.";
                 $log_append(".htaccess snippet {$snippet_id} rolled back on " . current_time('mysql') . " by {$user}<br />");
             }
         }
@@ -196,7 +196,7 @@ if ($writable && isset($_POST['phpinfo_nonce']) && wp_verify_nonce($_POST['phpin
             $test = wp_remote_get(get_site_url(), ['timeout' => 8, 'sslverify' => false]);
             if (!is_wp_error($test) && wp_remote_retrieve_response_code($test) === 500) {
                 file_put_contents("$root_dir.htaccess", $current);
-                $notice      = 'Save aborted — site returned HTTP 500. Original .htaccess restored automatically.';
+                $notice      = 'Save aborted - site returned HTTP 500. Original .htaccess restored automatically.';
                 $notice_type = 'error';
             } else {
                 file_put_contents($cache_file, $custom_raw);
@@ -699,7 +699,7 @@ Phpinfo_wp::thankyou();
           </div>
           <div class="phpinfowp-ide-footer">
             <?php if ($mode === 'htaccess'): ?>
-              One directive per line &mdash; write the name and value only, without the <code>php_value</code> prefix.
+              One directive per line - write the name and value only, without the <code>php_value</code> prefix.
               We will wrap your configuration inside a <code># BEGIN phpinfo-wp</code> block.<br>
               <strong><?php _e('Auto-rollback:', 'phpinfo-wp'); ?></strong> If the site returns HTTP 500 after saving, your original <code>.htaccess</code> will be restored automatically.
             <?php else: ?>
@@ -763,7 +763,7 @@ Phpinfo_wp::thankyou();
           <?php if ($preview): ?>
             <pre class="phpinfowp-ide-preview"><?php echo esc_html($preview); ?></pre>
           <?php else: ?>
-            <div class="phpinfowp-ide-preview" style="display:flex; align-items:center; justify-content:center; color:#94a3b8; font-style:italic;"><?php _e('File does not exist yet — it will be created on first save.', 'phpinfo-wp'); ?></div>
+            <div class="phpinfowp-ide-preview" style="display:flex; align-items:center; justify-content:center; color:#94a3b8; font-style:italic;"><?php _e('File does not exist yet - it will be created on first save.', 'phpinfo-wp'); ?></div>
           <?php endif; ?>
         </div>
         <div class="phpinfowp-ide-footer"><?php _e('Active directives on disk.', 'phpinfo-wp'); ?></div>

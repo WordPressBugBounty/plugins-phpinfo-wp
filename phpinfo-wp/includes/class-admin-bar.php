@@ -132,14 +132,14 @@ class Phpinfo_WP_Admin_Bar {
                             <?php
                             $hud_grade_display = esc_html($status['grade']) . (!empty($status['is_capped']) ? '*' : '');
                             $hud_title = !empty($status['is_capped'])
-                                ? sprintf(__('Config grade capped at %1$s*. Site is %2$s (%3$d/100), Server is %4$s (%5$d/100) with %6$d host-locked setting(s) — Click to see host-locked settings', 'phpinfo-wp'), $status['grade'], $status['grade_controllable'] ?? 'A+', (int)($status['score_controllable'] ?? 100), $status['grade_raw'] ?? $status['grade'], (int)($status['score_raw'] ?? $status['score']), (int)($status['locked_count'] ?? 0))
-                                : sprintf(__('Server config grade %1$s (%2$d/100) — Click to see host-locked settings', 'phpinfo-wp'), $status['grade'], (int)$status['score']);
+                                ? sprintf(__('Config grade capped at %1$s*. Site is %2$s (%3$d/100), Server is %4$s (%5$d/100) with %6$d host-locked setting(s) - Click to see host-locked settings', 'phpinfo-wp'), $status['grade'], $status['grade_controllable'] ?? 'A+', (int)($status['score_controllable'] ?? 100), $status['grade_raw'] ?? $status['grade'], (int)($status['score_raw'] ?? $status['score']), (int)($status['locked_count'] ?? 0))
+                                : sprintf(__('Server config grade %1$s (%2$d/100) - Click to see host-locked settings', 'phpinfo-wp'), $status['grade'], (int)$status['score']);
                             ?>
                             <a href="<?php echo esc_url(admin_url('admin.php?page=piwp-config-grader&tab=locked')); ?>" class="phpinfowp-hud-grade-badge grade-<?php echo strtolower(esc_attr(substr($status['grade'], 0, 1))); ?>" title="<?php echo esc_attr($hud_title); ?>">
                                 <?php echo $hud_grade_display; ?> <span style="font-weight:400;opacity:.75;font-size:10px;">(<?php echo (int)$status['score']; ?>)</span>
                             </a>
                         <?php else: ?>
-                            <a href="https://phpinfowp.com/pricing" target="_blank" rel="noopener noreferrer" class="phpinfowp-hud-grade-badge grade-pro-only" title="<?php esc_attr_e('Server Telemetry & host-locked analysis is a Pro feature — Click to unlock', 'phpinfo-wp'); ?>">
+                            <a href="https://phpinfowp.com/pricing" target="_blank" rel="noopener noreferrer" class="phpinfowp-hud-grade-badge grade-pro-only" title="<?php esc_attr_e('Server Telemetry & host-locked analysis is a Pro feature - Click to unlock', 'phpinfo-wp'); ?>">
                                 <?php _e('PRO ONLY', 'phpinfo-wp'); ?>
                             </a>
                         <?php endif; ?>
@@ -154,11 +154,11 @@ class Phpinfo_WP_Admin_Bar {
                             $site_ctl_score = (int)($status['score_controllable'] ?? 100);
                             $site_ctl_class = strtolower(substr($site_ctl_grade, 0, 1));
                             ?>
-                            <a href="<?php echo esc_url(admin_url('admin.php?page=piwp-config-grader&tab=issues')); ?>" class="phpinfowp-hud-grade-badge grade-<?php echo esc_attr($site_ctl_class); ?>" title="<?php echo esc_attr(sprintf(__('Site Controllable grade %1$s (%2$d/100) — Click to see actionable issues', 'phpinfo-wp'), $site_ctl_grade, $site_ctl_score)); ?>">
+                            <a href="<?php echo esc_url(admin_url('admin.php?page=piwp-config-grader&tab=issues')); ?>" class="phpinfowp-hud-grade-badge grade-<?php echo esc_attr($site_ctl_class); ?>" title="<?php echo esc_attr(sprintf(__('Site Controllable grade %1$s (%2$d/100) - Click to see actionable issues', 'phpinfo-wp'), $site_ctl_grade, $site_ctl_score)); ?>">
                                 <?php echo esc_html($site_ctl_grade); ?> <span style="font-weight:400;opacity:.75;font-size:10px;">(<?php echo $site_ctl_score; ?>)</span>
                             </a>
                         <?php else: ?>
-                            <a href="https://phpinfowp.com/pricing" target="_blank" rel="noopener noreferrer" class="phpinfowp-hud-grade-badge grade-pro-only" title="<?php esc_attr_e('Site Controllable actionable issue audit is a Pro feature — Click to unlock', 'phpinfo-wp'); ?>">
+                            <a href="https://phpinfowp.com/pricing" target="_blank" rel="noopener noreferrer" class="phpinfowp-hud-grade-badge grade-pro-only" title="<?php esc_attr_e('Site Controllable actionable issue audit is a Pro feature - Click to unlock', 'phpinfo-wp'); ?>">
                                 <?php _e('PRO ONLY', 'phpinfo-wp'); ?>
                             </a>
                         <?php endif; ?>
@@ -190,7 +190,7 @@ class Phpinfo_WP_Admin_Bar {
                     <div class="phpinfowp-hud-cell-lbl">🗄️ SQL Queries</div>
                     <div class="phpinfowp-hud-cell-val">
                         <a href="<?php echo esc_url(admin_url('admin.php?page=piwp-db-health')); ?>" class="phpinfowp-cell-link">
-                            <span class="phpinfowp-val-main"><?php echo esc_html($query_count !== null ? $query_count : '—'); ?></span>
+                            <span class="phpinfowp-val-main"><?php echo esc_html($query_count !== null ? $query_count : '-'); ?></span>
                             <span class="phpinfowp-val-sub">queries</span>
                         </a>
                     </div>
@@ -981,7 +981,7 @@ class Phpinfo_WP_Admin_Bar {
             $issues[] = [
                 'level'   => 'critical',
                 'label'   => 'PHP ' . $eol['minor'] . ' EOL',
-                'detail'  => 'EOL ' . $eol['eol'] . ' — past',
+                'detail'  => 'EOL ' . $eol['eol'] . ' - past',
                 'href'    => admin_url('admin.php?page=piwp-eol'),
                 'sort'    => 0,
             ];
@@ -1122,7 +1122,7 @@ class Phpinfo_WP_Admin_Bar {
                 if (!empty($oc['full'])) {
                     $issues[] = [
                         'level' => 'critical', 'label' => 'OPcache full',
-                        'detail' => 'Cache is full — increase memory',
+                        'detail' => 'Cache is full - increase memory',
                         'href' => admin_url('admin.php?page=piwp-opcache'),
                         'sort' => 4,
                     ];
@@ -1240,7 +1240,7 @@ class Phpinfo_WP_Admin_Bar {
 
     /**
      * Compute a simple WordPress Site Health grade from WP-native signals.
-     * No DB overhead — all checks use already-cached WP globals / options.
+     * No DB overhead - all checks use already-cached WP globals / options.
      *
      * Scoring buckets (out of 100):
      *  - WP_DEBUG off in non-local env   : 25 pts

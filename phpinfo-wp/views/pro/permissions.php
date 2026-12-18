@@ -204,7 +204,7 @@ if (class_exists('Phpinfo_WP_Background_Scan')) {
                 </p>
                 <div style="display:inline-flex; align-items:center; gap:8px; font-size:12px; color:#94a3b8;">
                     <span class="dashicons dashicons-yes-alt" style="color:#10b981; font-size:16px; width:16px; height:16px;"></span>
-                    <?php _e('100% Uncapped Coverage — Executes via non-blocking background AJAX in milliseconds.', 'phpinfo-wp'); ?>
+                    <?php _e('100% Uncapped Coverage - Executes via non-blocking background AJAX in milliseconds.', 'phpinfo-wp'); ?>
                 </div>
             </div>
 
@@ -641,7 +641,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     if (isRunning) {
         if (window.phpinfowpShowScanBanner) {
-            window.phpinfowpShowScanBanner('<?php echo esc_js(__('Auditing Filesystem Permissions...', 'phpinfo-wp')); ?>', '<?php echo esc_js(__('You can leave anytime — audit continues on server', 'phpinfo-wp')); ?>');
+            window.phpinfowpShowScanBanner('<?php echo esc_js(__('Auditing Filesystem Permissions...', 'phpinfo-wp')); ?>', '<?php echo esc_js(__('You can leave anytime - audit continues on server', 'phpinfo-wp')); ?>');
         }
         pollStatus();
     }
@@ -672,7 +672,7 @@ document.addEventListener('DOMContentLoaded', function() {
             }
 
             if (window.phpinfowpShowScanBanner) {
-                window.phpinfowpShowScanBanner('<?php echo esc_js(__('Auditing Filesystem Permissions...', 'phpinfo-wp')); ?>', '<?php echo esc_js(__('You can leave anytime — audit continues on server', 'phpinfo-wp')); ?>');
+                window.phpinfowpShowScanBanner('<?php echo esc_js(__('Auditing Filesystem Permissions...', 'phpinfo-wp')); ?>', '<?php echo esc_js(__('You can leave anytime - audit continues on server', 'phpinfo-wp')); ?>');
             }
 
             pollStatus();

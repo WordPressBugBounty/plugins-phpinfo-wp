@@ -5,7 +5,7 @@ class Phpinfo_WP_Snapshots {
 
     private static function _pro(): bool { return Phpinfo_WP_License::is_valid(); }
 
-    // Only track directives that actually matter — full ini_get_all() is hundreds of noisy keys
+    // Only track directives that actually matter - full ini_get_all() is hundreds of noisy keys
     const TRACKED = [
         'memory_limit', 'upload_max_filesize', 'post_max_size', 'max_execution_time',
         'max_input_time', 'max_input_vars', 'max_file_uploads', 'display_errors',

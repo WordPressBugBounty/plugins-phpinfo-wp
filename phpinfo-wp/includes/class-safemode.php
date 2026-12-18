@@ -15,7 +15,7 @@ class Phpinfo_WP_Safemode {
     public static function register(): void {
         add_action('admin_init', [self::class, 'handle_post_requests']);
 
-        // Apply filters from main plugin too — covers admin pages even when
+        // Apply filters from main plugin too - covers admin pages even when
         // the mu-plugin isn't installed. The mu-plugin gives full coverage.
         $token = self::current_token();
         if (!$token) return;
@@ -38,7 +38,7 @@ class Phpinfo_WP_Safemode {
             add_filter('template',   [self::class, 'default_theme'], 0);
         }
 
-        // Auto-exit on logout — be sure to nuke the cookie when the user
+        // Auto-exit on logout - be sure to nuke the cookie when the user
         // logs out of the admin, since their identity check no longer applies.
         add_action('wp_logout', [self::class, 'stop']);
     }
@@ -154,7 +154,7 @@ class Phpinfo_WP_Safemode {
             return null;
         }
         // If a different user is now logged in, refuse to apply this session.
-        // We don't clear the cookie here — the original user might log back in.
+        // We don't clear the cookie here - the original user might log back in.
         $current_uid = get_current_user_id();
         if ($current_uid > 0 && (int) ($session['user_id'] ?? 0) !== $current_uid) {
             return null;
@@ -247,13 +247,13 @@ class Phpinfo_WP_Safemode {
     /**
      * The mu-plugin runs before regular plugins load. It is harmless when no
      * cookie is present (early return). Hand-rolled to avoid coupling to the
-     * full phpinfo() WP runtime — mu-plugins should be minimal & dependency-free.
+     * full phpinfo() WP runtime - mu-plugins should be minimal & dependency-free.
      */
     private static function mu_plugin_source(): string {
         return <<<'PHP'
 <?php
 /**
- * phpinfo() WP — Troubleshooting Safemode mu-plugin
+ * phpinfo() WP - Troubleshooting Safemode mu-plugin
  *
  * Installed automatically by phpinfo() WP. Filters the active plugins list
  * and (optionally) the active theme for users carrying a valid safemode

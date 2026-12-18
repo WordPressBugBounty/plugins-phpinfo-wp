@@ -185,7 +185,7 @@ $paged_events = array_slice($events, ($paged - 1) * $per_page, $per_page);
                     <div class="phpinfowp-custom-alert-body">
                         <p style="margin:0">
                             <strong><?php _e('Why orphan events come back after you delete them:', 'phpinfo-wp'); ?></strong>
-                            <?php _e('"Delete" removes a single instance at one timestamp, but recurring events reschedule the next instance when WP processes cron — even with no callback. Use <strong>Purge hook</strong> on orphan rows to remove every instance of that hook in one shot (<code>wp_unschedule_hook()</code>). If it still reappears, an active plugin is re-registering it on every page load — check that plugin or fully uninstall it.', 'phpinfo-wp'); ?>
+                            <?php _e('"Delete" removes a single instance at one timestamp, but recurring events reschedule the next instance when WP processes cron - even with no callback. Use <strong>Purge hook</strong> on orphan rows to remove every instance of that hook in one shot (<code>wp_unschedule_hook()</code>). If it still reappears, an active plugin is re-registering it on every page load - check that plugin or fully uninstall it.', 'phpinfo-wp'); ?>
                         </p>
                     </div>
                 </div>
@@ -217,7 +217,7 @@ $paged_events = array_slice($events, ($paged - 1) * $per_page, $per_page);
                         <td>
                             <code><?php echo esc_html($e['hook']); ?></code>
                             <?php if (!$e['has_callback']): ?>
-                                <span class="phpinfowp-cron-orphan-badge" title="<?php esc_attr_e('No PHP callback registered for this hook — it will run with no effect', 'phpinfo-wp'); ?>"><?php _e('orphan', 'phpinfo-wp'); ?></span>
+                                <span class="phpinfowp-cron-orphan-badge" title="<?php esc_attr_e('No PHP callback registered for this hook - it will run with no effect', 'phpinfo-wp'); ?>"><?php _e('orphan', 'phpinfo-wp'); ?></span>
                             <?php endif; ?>
                         </td>
                         <td>

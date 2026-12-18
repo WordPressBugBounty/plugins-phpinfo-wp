@@ -46,7 +46,7 @@ class Phpinfo_WP_Admin_Nav {
             'tools' => [
                 'label' => __('Page Audit Tools', 'phpinfo-wp'),
                 'slug'  => 'piwp-tools',
-                'desc'  => __('Active operations — edit config, troubleshoot, take snapshots, run diagnostics', 'phpinfo-wp'),
+                'desc'  => __('Active operations - edit config, troubleshoot, take snapshots, run diagnostics', 'phpinfo-wp'),
                 'tabs'  => [
                     'piwp-viewer'     => ['label' => __('phpinfo() Viewer', 'phpinfo-wp'),  'pro' => false, 'icon' => 'dashicons-info'],
                     'piwp-htaccess'   => ['label' => __('PHP Config Editor', 'phpinfo-wp'), 'pro' => false, 'icon' => 'dashicons-editor-code'],
@@ -110,7 +110,7 @@ class Phpinfo_WP_Admin_Nav {
     }
 
     /**
-     * The first tab in a group — used as the default when the user lands
+     * The first tab in a group - used as the default when the user lands
      * on the group page without a specific tab.
      */
     public static function first_tab(string $group_key): ?string {
@@ -129,7 +129,7 @@ class Phpinfo_WP_Admin_Nav {
      * the page's .wrap to the right via a body class added in admin_body_class.
      */
     public static function render_tabs(?string $current_slug = null): void {
-        // Idempotent — render_group() calls this, then dispatches to a view
+        // Idempotent - render_group() calls this, then dispatches to a view
         // file that may also call it. Render only once per request.
         if (self::$tabs_rendered) return;
 
@@ -632,7 +632,7 @@ class Phpinfo_WP_Admin_Nav {
                 'safe'        => ['label' => __('Safe to update', 'phpinfo-wp'),       'badge' => __('SAFE', 'phpinfo-wp'),        'grade' => 'grade-a', 'icon' => '✓', 'color' => '#15803d'],
                 'likely_safe' => ['label' => __('Likely safe to update', 'phpinfo-wp'),'badge' => __('LIKELY SAFE', 'phpinfo-wp'), 'grade' => 'grade-a', 'icon' => '✓', 'color' => '#15803d'],
                 'caution'     => ['label' => __('Update with caution', 'phpinfo-wp'),   'badge' => __('CAUTION', 'phpinfo-wp'),     'grade' => 'grade-c', 'icon' => '!', 'color' => '#b45309'],
-                'risky'       => ['label' => __('Risky — review first', 'phpinfo-wp'), 'badge' => __('RISKY', 'phpinfo-wp'),       'grade' => 'grade-f', 'icon' => '✕', 'color' => '#b91c1c'],
+                'risky'       => ['label' => __('Risky - review first', 'phpinfo-wp'), 'badge' => __('RISKY', 'phpinfo-wp'),       'grade' => 'grade-f', 'icon' => '✕', 'color' => '#b91c1c'],
             ];
 
             $inplace_verdict_meta = [
@@ -966,7 +966,7 @@ class Phpinfo_WP_Admin_Nav {
         } elseif ($current_slug === 'piwp-security-headers' && class_exists('Phpinfo_WP_Security_Headers')) {
             $is_pro = Phpinfo_WP_License::is_valid();
             $audit = Phpinfo_WP_Security_Headers::get_cached();
-            $grade = $audit['grade'] ?? '—';
+            $grade = $audit['grade'] ?? '-';
             $score = (int) ($audit['score'] ?? 0);
             $grade_class = $is_pro ? 'grade-' . strtolower(str_replace('+', 'plus', $grade)) : 'grade-b';
             $passed  = count(array_filter($audit['results'] ?? [], function ($r) { return !empty($r['present']); }));
@@ -993,7 +993,7 @@ class Phpinfo_WP_Admin_Nav {
                         <span style="color:#334155; font-weight:600;"><?php _e('Score:', 'phpinfo-wp'); ?></span>
                         <?php if ($is_pro): ?>
                             <span style="color:<?php echo !$audit ? '#64748b' : (($score >= 80) ? '#15803d' : (($score >= 50) ? '#b45309' : '#b91c1c')); ?>; font-weight:800; font-size:13.5px;">
-                                <?php echo $audit ? ((int) $score . ' / 100') : '—'; ?>
+                                <?php echo $audit ? ((int) $score . ' / 100') : '-'; ?>
                             </span>
                         <?php else: ?>
                             <span style="color:#777BB3; font-weight:700; font-size:11.5px;"><?php _e('Pro Only 🔒', 'phpinfo-wp'); ?></span>
@@ -1003,7 +1003,7 @@ class Phpinfo_WP_Admin_Nav {
                         <span style="color:#334155; font-weight:600;"><?php _e('Headers Set:', 'phpinfo-wp'); ?></span>
                         <?php if ($is_pro): ?>
                             <span style="color:<?php echo !$audit ? '#64748b' : '#15803d'; ?>; font-weight:800; font-size:13.5px;">
-                                <?php echo $audit ? sprintf('%d / %d', (int) $passed, (int) $total) : '—'; ?>
+                                <?php echo $audit ? sprintf('%d / %d', (int) $passed, (int) $total) : '-'; ?>
                             </span>
                         <?php else: ?>
                             <span style="color:#777BB3; font-weight:700; font-size:11.5px;"><?php _e('Pro Only 🔒', 'phpinfo-wp'); ?></span>
@@ -1013,7 +1013,7 @@ class Phpinfo_WP_Admin_Nav {
                     <div style="display:flex; justify-content:space-between; align-items:center;">
                         <span style="color:#334155; font-weight:600;"><?php _e('Missing Headers:', 'phpinfo-wp'); ?></span>
                         <span style="color:<?php echo !$audit ? '#64748b' : ($missing > 0 ? '#b91c1c' : '#15803d'); ?>; font-weight:800; font-size:13.5px;">
-                            <?php echo $audit ? (int) $missing : '—'; ?>
+                            <?php echo $audit ? (int) $missing : '-'; ?>
                         </span>
                     </div>
 
@@ -1043,7 +1043,7 @@ class Phpinfo_WP_Admin_Nav {
             $days = (int) ($primary['days'] ?? 0);
             $is_valid = $status === 'ok';
             $grade_class = !$has_ssl ? 'grade-c' : ($is_valid ? 'grade-aplus' : ($status === 'warning' ? 'grade-c' : 'grade-f'));
-            $grade_icon  = !$has_ssl ? '—' : ($is_valid ? '✓' : ($status === 'warning' ? '!' : '✕'));
+            $grade_icon  = !$has_ssl ? '-' : ($is_valid ? '✓' : ($status === 'warning' ? '!' : '✕'));
             $status_label = $has_ssl ? Phpinfo_WP_SSL::status_label($status) : __('PENDING SCAN', 'phpinfo-wp');
             $status_color = $has_ssl ? Phpinfo_WP_SSL::status_color($status) : '#64748b';
             ?>
@@ -1073,14 +1073,14 @@ class Phpinfo_WP_Admin_Nav {
                     <div style="display:flex; justify-content:space-between; align-items:center;">
                         <span style="color:#334155; font-weight:600;"><?php _e('Expires:', 'phpinfo-wp'); ?></span>
                         <span style="color:#0f172a; font-weight:700; font-size:13px;">
-                            <?php echo esc_html($primary['expiry'] ?? '—'); ?>
+                            <?php echo esc_html($primary['expiry'] ?? '-'); ?>
                         </span>
                     </div>
 
                     <div style="display:flex; justify-content:space-between; align-items:center;">
                         <span style="color:#334155; font-weight:600;"><?php _e('Issuer:', 'phpinfo-wp'); ?></span>
-                        <span style="color:#0f172a; font-weight:600; font-size:12px; max-width:120px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="<?php echo esc_attr($primary['issuer'] ?? '—'); ?>">
-                            <?php echo esc_html($primary['issuer'] ?? '—'); ?>
+                        <span style="color:#0f172a; font-weight:600; font-size:12px; max-width:120px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="<?php echo esc_attr($primary['issuer'] ?? '-'); ?>">
+                            <?php echo esc_html($primary['issuer'] ?? '-'); ?>
                         </span>
                     </div>
                 </div>
@@ -1219,7 +1219,7 @@ class Phpinfo_WP_Admin_Nav {
             $mem_pct     = $mem_limit_b > 0 ? round($mem_used / $mem_limit_b * 100) : 0;
             $mem_used_fmt = $mem_used >= GB_IN_BYTES ? round($mem_used / GB_IN_BYTES, 2) . ' GB' : ($mem_used >= MB_IN_BYTES ? round($mem_used / MB_IN_BYTES, 1) . ' MB' : round($mem_used / KB_IN_BYTES, 1) . ' KB');
 
-            $db_version  = $wpdb->get_var('SELECT VERSION()') ?? '—';
+            $db_version  = $wpdb->get_var('SELECT VERSION()') ?? '-';
             $db_size_raw = get_transient('phpinfowp_db_size_raw');
             if (false === $db_size_raw) {
                 $db_size_raw = $wpdb->get_var($wpdb->prepare(
@@ -1228,7 +1228,7 @@ class Phpinfo_WP_Admin_Nav {
                 ));
                 set_transient('phpinfowp_db_size_raw', (int)$db_size_raw, HOUR_IN_SECONDS * 6);
             }
-            $db_size = $db_size_raw ? ($db_size_raw >= GB_IN_BYTES ? round($db_size_raw / GB_IN_BYTES, 2) . ' GB' : ($db_size_raw >= MB_IN_BYTES ? round($db_size_raw / MB_IN_BYTES, 1) . ' MB' : round($db_size_raw / KB_IN_BYTES, 1) . ' KB')) : '—';
+            $db_size = $db_size_raw ? ($db_size_raw >= GB_IN_BYTES ? round($db_size_raw / GB_IN_BYTES, 2) . ' GB' : ($db_size_raw >= MB_IN_BYTES ? round($db_size_raw / MB_IN_BYTES, 1) . ' MB' : round($db_size_raw / KB_IN_BYTES, 1) . ' KB')) : '-';
             $active_plugins_count = count((array)get_option('active_plugins', []));
             ?>
             <div class="phpinfowp-side-score-card" style="padding:16px 14px; border:1px solid #d8dae5; box-shadow:0 2px 5px rgba(0,0,0,0.04);">
@@ -1673,7 +1673,7 @@ class Phpinfo_WP_Admin_Nav {
     /**
      * Render the group landing page. The tab bar itself is injected by the
      * admin_notices hook (see auto_render below) so it appears above every
-     * grouped page — not just the group landing. Here we just dispatch to
+     * grouped page - not just the group landing. Here we just dispatch to
      * the active tab's view file.
      */
     public static function render_group(string $group_key): void {
@@ -1737,7 +1737,7 @@ class Phpinfo_WP_Admin_Nav {
     }
 
     /**
-     * Hook target — emits the tab bar at the very top of every grouped page,
+     * Hook target - emits the tab bar at the very top of every grouped page,
      * including direct legacy slugs and the new group landing slugs.
      */
     public static function auto_render(): void {

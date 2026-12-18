@@ -27,9 +27,9 @@ if ($can_monitor_extra && !empty($extra_domains)) {
                 'status'     => 'pending',
                 'days'       => null,
                 'cn'         => $d,
-                'issuer'     => '—',
-                'issued'     => '—',
-                'expiry'     => '—',
+                'issuer'     => '-',
+                'issued'     => '-',
+                'expiry'     => '-',
                 'error'      => null,
                 'is_pending' => true,
             ];
@@ -175,7 +175,7 @@ $paged_extra_domains = array_slice($extra_domains, ($ssl_paged - 1) * $ssl_per_p
                 </div>
                 <div style="display:inline-flex; align-items:center; gap:8px; font-size:12px; color:#94a3b8;">
                     <span class="dashicons dashicons-yes-alt" style="color:#10b981; font-size:16px; width:16px; height:16px;"></span>
-                    <?php _e('Zero Page Lag — Runs via non-blocking asynchronous AJAX probe.', 'phpinfo-wp'); ?>
+                    <?php _e('Zero Page Lag - Runs via non-blocking asynchronous AJAX probe.', 'phpinfo-wp'); ?>
                 </div>
             </div>
 
@@ -228,7 +228,7 @@ $paged_extra_domains = array_slice($extra_domains, ($ssl_paged - 1) * $ssl_per_p
                             <?php _e('HSTS Security Header', 'phpinfo-wp'); ?>
                         </div>
                         <div style="font-size:15px; font-weight:700; color:<?php echo $health['hsts_ok'] ? '#15803d' : '#64748b'; ?>; margin-bottom:4px;">
-                            <?php echo $health['hsts_ok'] ? '✓ ' . __('Active (Enforced)', 'phpinfo-wp') : '— ' . __('Not Enforced', 'phpinfo-wp'); ?>
+                            <?php echo $health['hsts_ok'] ? '✓ ' . __('Active (Enforced)', 'phpinfo-wp') : '- ' . __('Not Enforced', 'phpinfo-wp'); ?>
                         </div>
                         <div style="font-size:12px; color:#64748b; line-height:1.4;">
                             <?php _e('Enforces browser-level SSL protection against downgrade attacks.', 'phpinfo-wp'); ?>
@@ -243,7 +243,7 @@ $paged_extra_domains = array_slice($extra_domains, ($ssl_paged - 1) * $ssl_per_p
                     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px; border-bottom:1px solid #f1f5f9; padding-bottom:12px;">
                         <div>
                             <h2 style="margin:0 0 2px; font-size:16px; font-weight:700; color:#0f172a;"><?php _e('Primary Certificate Cryptography & Coverage', 'phpinfo-wp'); ?></h2>
-                            <p style="margin:0; font-size:12.5px; color:#64748b;"><?php printf(__('Issued for %s by %s', 'phpinfo-wp'), '<code>' . esc_html($primary['cn'] ?? '') . '</code>', '<strong>' . esc_html($primary['issuer'] ?? '—') . '</strong>'); ?></p>
+                            <p style="margin:0; font-size:12.5px; color:#64748b;"><?php printf(__('Issued for %s by %s', 'phpinfo-wp'), '<code>' . esc_html($primary['cn'] ?? '') . '</code>', '<strong>' . esc_html($primary['issuer'] ?? '-') . '</strong>'); ?></p>
                         </div>
                         <span class="eol-badge eol-badge-<?php echo ($primary['status'] ?? 'ok') === 'ok' ? 'ok' : (($primary['status'] ?? '') === 'warning' ? 'warning' : 'eol'); ?>">
                             <?php echo esc_html(Phpinfo_WP_SSL::status_label($primary['status'] ?? 'ok')); ?> (<?php echo (int) ($primary['days'] ?? 0); ?> <?php _e('days left', 'phpinfo-wp'); ?>)
@@ -253,7 +253,7 @@ $paged_extra_domains = array_slice($extra_domains, ($ssl_paged - 1) * $ssl_per_p
                     <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:16px;">
                         <div>
                             <div style="font-size:11px; font-weight:700; color:#64748b; text-transform:uppercase; letter-spacing:0.5px;"><?php _e('Public Key & Bits', 'phpinfo-wp'); ?></div>
-                            <div style="font-size:13.5px; font-weight:700; color:#0f172a; margin-top:3px;"><?php echo esc_html($primary['key_size'] ?? '—'); ?></div>
+                            <div style="font-size:13.5px; font-weight:700; color:#0f172a; margin-top:3px;"><?php echo esc_html($primary['key_size'] ?? '-'); ?></div>
                         </div>
                         <div>
                             <div style="font-size:11px; font-weight:700; color:#64748b; text-transform:uppercase; letter-spacing:0.5px;"><?php _e('Signature Algorithm', 'phpinfo-wp'); ?></div>
@@ -261,12 +261,12 @@ $paged_extra_domains = array_slice($extra_domains, ($ssl_paged - 1) * $ssl_per_p
                         </div>
                         <div>
                             <div style="font-size:11px; font-weight:700; color:#64748b; text-transform:uppercase; letter-spacing:0.5px;"><?php _e('Valid Period', 'phpinfo-wp'); ?></div>
-                            <div style="font-size:13px; color:#0f172a; margin-top:3px;"><?php echo esc_html($primary['issued'] ?? '—'); ?> &rarr; <?php echo esc_html($primary['expiry'] ?? '—'); ?></div>
+                            <div style="font-size:13px; color:#0f172a; margin-top:3px;"><?php echo esc_html($primary['issued'] ?? '-'); ?> &rarr; <?php echo esc_html($primary['expiry'] ?? '-'); ?></div>
                         </div>
                         <div>
                             <div style="font-size:11px; font-weight:700; color:#64748b; text-transform:uppercase; letter-spacing:0.5px;"><?php _e('Certificate Serial', 'phpinfo-wp'); ?></div>
                             <div style="font-size:12px; color:#0f172a; margin-top:3px; font-family:monospace; max-width:180px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="<?php echo esc_attr($primary['serial'] ?? ''); ?>">
-                                <?php echo esc_html($primary['serial'] ?? '—'); ?>
+                                <?php echo esc_html($primary['serial'] ?? '-'); ?>
                             </div>
                         </div>
                     </div>
@@ -307,7 +307,7 @@ $paged_extra_domains = array_slice($extra_domains, ($ssl_paged - 1) * $ssl_per_p
                     <?php if (!empty($health['mixed'])): ?>
                         <?php if ($health['mixed']['count'] === 0): ?>
                             <div style="background:#f0faf2; border:1px solid #bbf7d0; border-radius:6px; padding:10px 14px; color:#15803d; font-size:13px; font-weight:600;">
-                                ✓ <?php _e('Zero mixed content issues detected — all homepage assets are loaded securely over HTTPS!', 'phpinfo-wp'); ?>
+                                ✓ <?php _e('Zero mixed content issues detected - all homepage assets are loaded securely over HTTPS!', 'phpinfo-wp'); ?>
                             </div>
                         <?php else: ?>
                             <div style="background:#fff4f4; border:1px solid #fecaca; border-radius:6px; padding:12px 14px; color:#b91c1c; font-size:13px;">
@@ -407,7 +407,7 @@ $paged_extra_domains = array_slice($extra_domains, ($ssl_paged - 1) * $ssl_per_p
                                         <?php if ($has_err): ?>
                                             <span style="color:#dc2626; font-size:11.5px;"><?php echo esc_html($res['error']); ?></span>
                                         <?php elseif ($is_pending || $days === null): ?>
-                                            <span style="color:#94a3b8; font-size:12px;">—</span>
+                                            <span style="color:#94a3b8; font-size:12px;">-</span>
                                         <?php elseif ($days < 0): ?>
                                             <strong style="color:#dc2626; font-size:12.5px;"><?php printf(__('Expired %d days ago', 'phpinfo-wp'), abs($days)); ?></strong>
                                         <?php else:
@@ -417,15 +417,15 @@ $paged_extra_domains = array_slice($extra_domains, ($ssl_paged - 1) * $ssl_per_p
                                         <?php endif; ?>
                                     </td>
                                     <td style="padding:12px; font-size:12.5px; color:#334155;" class="cell-expiry">
-                                        <?php echo esc_html($res['expiry'] ?? '—'); ?>
+                                        <?php echo esc_html($res['expiry'] ?? '-'); ?>
                                     </td>
                                     <td style="padding:12px; font-size:12px; color:#334155; max-width:180px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" class="cell-issuer" title="<?php echo esc_attr($res['issuer'] ?? ''); ?>">
-                                        <strong><?php echo esc_html($res['issuer'] ?? '—'); ?></strong>
+                                        <strong><?php echo esc_html($res['issuer'] ?? '-'); ?></strong>
                                     </td>
                                     <td style="padding:12px; font-size:11.5px; color:#64748b;" class="cell-crypto">
                                         <?php
                                         $crypto_parts = array_filter([$res['key_size'] ?? '', $res['sig_alg'] ?? '']);
-                                        echo esc_html(!empty($crypto_parts) ? implode(' · ', $crypto_parts) : '—');
+                                        echo esc_html(!empty($crypto_parts) ? implode(' · ', $crypto_parts) : '-');
                                         ?>
                                     </td>
                                     <td style="padding:12px; text-align:right; white-space:nowrap;">
@@ -627,7 +627,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     if (res.success) {
                         var d = res.data;
                         if (d.count === 0) {
-                            mixedArea.innerHTML = '<div style="background:#f0faf2; border:1px solid #bbf7d0; border-radius:6px; padding:10px 14px; color:#15803d; font-size:13px; font-weight:600;">✓ <?php echo esc_js(__('Zero mixed content issues detected — all homepage assets are loaded securely over HTTPS!', 'phpinfo-wp')); ?></div>';
+                            mixedArea.innerHTML = '<div style="background:#f0faf2; border:1px solid #bbf7d0; border-radius:6px; padding:10px 14px; color:#15803d; font-size:13px; font-weight:600;">✓ <?php echo esc_js(__('Zero mixed content issues detected - all homepage assets are loaded securely over HTTPS!', 'phpinfo-wp')); ?></div>';
                         } else {
                             var itemsHtml = '';
                             if (d.items && d.items.length) {
@@ -744,12 +744,12 @@ document.addEventListener('DOMContentLoaded', function() {
                             var dColor = dDays < 7 ? '#dc2626' : (dDays < 30 ? '#d97706' : '#15803d');
                             var daysStr = dDays < 0 ? 'Expired ' + Math.abs(dDays) + ' days ago' : dDays + ' days left';
                             if (cellDays) cellDays.innerHTML = '<strong style="color:' + dColor + '; font-size:12.5px;">' + daysStr + '</strong>';
-                            if (cellExpiry) cellExpiry.textContent = d.expiry || '—';
-                            if (cellIssuer) cellIssuer.innerHTML = '<strong>' + (d.issuer || '—') + '</strong>';
+                            if (cellExpiry) cellExpiry.textContent = d.expiry || '-';
+                            if (cellIssuer) cellIssuer.innerHTML = '<strong>' + (d.issuer || '-') + '</strong>';
                             var cryptoArr = [];
                             if (d.key_size) cryptoArr.push(d.key_size);
                             if (d.sig_alg) cryptoArr.push(d.sig_alg);
-                            if (cellCrypto) cellCrypto.textContent = cryptoArr.join(' · ') || '—';
+                            if (cellCrypto) cellCrypto.textContent = cryptoArr.join(' · ') || '-';
                         }
                     }
                 })

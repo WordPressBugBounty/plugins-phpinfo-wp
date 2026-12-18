@@ -120,7 +120,7 @@ class Phpinfo_WP_Error_Log {
     public static function candidate_paths(): array {
         $paths = [];
 
-        // 1. WP_DEBUG_LOG — true (default) or explicit path
+        // 1. WP_DEBUG_LOG - true (default) or explicit path
         if (defined('WP_DEBUG_LOG') && WP_DEBUG_LOG !== false) {
             if (is_string(WP_DEBUG_LOG) && WP_DEBUG_LOG !== '1' && WP_DEBUG_LOG !== 'true') {
                 $paths[] = WP_DEBUG_LOG;
@@ -175,7 +175,7 @@ class Phpinfo_WP_Error_Log {
                 }
             } elseif ($debug_log_const && $p === $target_log) {
                 $entry['status'] = 'target_pending';
-                $entry['note']   = __('Active destination — WordPress will create this file automatically on the first PHP error.', 'phpinfo-wp');
+                $entry['note']   = __('Active destination - WordPress will create this file automatically on the first PHP error.', 'phpinfo-wp');
             } else {
                 $entry['note'] = 'Not found.';
             }
@@ -192,7 +192,7 @@ class Phpinfo_WP_Error_Log {
             $summary = 'WP_DEBUG_LOG is off, so WordPress is not writing a log. If your host writes PHP errors somewhere else, point WP_DEBUG_LOG at that path (or check your host control panel).';
             $verdict = 'disabled';
         } else {
-            $summary = "WP_DEBUG_LOG is on and actively monitoring. No log file has been created because your site hasn't logged any PHP errors or warnings yet — your site is running cleanly.";
+            $summary = "WP_DEBUG_LOG is on and actively monitoring. No log file has been created because your site hasn't logged any PHP errors or warnings yet - your site is running cleanly.";
             $verdict = 'empty';
         }
 

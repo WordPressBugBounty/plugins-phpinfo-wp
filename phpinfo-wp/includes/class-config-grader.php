@@ -2,7 +2,7 @@
 defined('ABSPATH') or die('Unauthorized Access');
 
 /**
- * Config Grader — context-aware PHP/WordPress configuration audit.
+ * Config Grader - context-aware PHP/WordPress configuration audit.
  */
 class Phpinfo_WP_Config_Grader {
 
@@ -30,7 +30,7 @@ class Phpinfo_WP_Config_Grader {
     private static function _pro(): bool { return Phpinfo_WP_License::is_valid(); }
 
     // ─────────────────────────────────────────────────────────────────
-    //  Site context — detected once per request
+    //  Site context - detected once per request
     // ─────────────────────────────────────────────────────────────────
 
     public static function context(): array {
@@ -98,7 +98,7 @@ class Phpinfo_WP_Config_Grader {
         foreach ($active as $p) {
             if (isset($map[$p])) $detected[$map[$p]] = true;
         }
-        // Theme detection — Divi
+        // Theme detection - Divi
         $theme = wp_get_theme();
         if (!$theme->errors() && (strtolower($theme->get('Name') ?? '') === 'divi' || strtolower($theme->get('Template') ?? '') === 'divi')) {
             $detected['divi'] = true;
@@ -222,7 +222,7 @@ class Phpinfo_WP_Config_Grader {
     }
 
     // ─────────────────────────────────────────────────────────────────
-    //  Recommendations — context-aware thresholds
+    //  Recommendations - context-aware thresholds
     // ─────────────────────────────────────────────────────────────────
 
     /** Recommended memory_limit in bytes, with the reason list. */
@@ -273,7 +273,7 @@ class Phpinfo_WP_Config_Grader {
     }
 
     // ─────────────────────────────────────────────────────────────────
-    //  Check definitions — single source of truth
+    //  Check definitions - single source of truth
     // ─────────────────────────────────────────────────────────────────
 
     /**
@@ -388,7 +388,7 @@ class Phpinfo_WP_Config_Grader {
                 'key' => 'display_errors', 'label' => 'Display Errors', 'category' => 'Security',
                 'severity' => ($ctx['is_production'] && empty($ctx['is_local'])) ? self::SEV_CRITICAL : self::SEV_LOW,
                 'target' => ($ctx['is_production'] && empty($ctx['is_local'])) ? '0' : '1',
-                'target_label' => ($ctx['is_production'] && empty($ctx['is_local'])) ? 'Off (production) — leaks code paths to attackers' : 'On (local development / debugging)',
+                'target_label' => ($ctx['is_production'] && empty($ctx['is_local'])) ? 'Off (production) - leaks code paths to attackers' : 'On (local development / debugging)',
                 'pass' => function ($v) use ($ctx) {
                     if (!empty($ctx['is_local'])) return true;
                     return in_array(strtolower($v), ['0', 'off', ''], true);
@@ -399,7 +399,7 @@ class Phpinfo_WP_Config_Grader {
                 'key' => 'expose_php', 'label' => 'Expose PHP Version', 'category' => 'Security',
                 'severity' => self::SEV_MEDIUM,
                 'target' => '0',
-                'target_label' => 'Off — hides X-Powered-By header',
+                'target_label' => 'Off - hides X-Powered-By header',
                 'pass' => function ($v) {
                     return in_array(strtolower($v), ['0', 'off', ''], true);
                 },
@@ -409,7 +409,7 @@ class Phpinfo_WP_Config_Grader {
                 'key' => 'allow_url_include', 'label' => 'Allow URL Include', 'category' => 'Security',
                 'severity' => self::SEV_CRITICAL,
                 'target' => '0',
-                'target_label' => 'Off — critical RCE vector if enabled',
+                'target_label' => 'Off - critical RCE vector if enabled',
                 'pass' => function ($v) {
                     return in_array(strtolower($v), ['0', 'off', ''], true);
                 },
@@ -419,7 +419,7 @@ class Phpinfo_WP_Config_Grader {
                 'key' => 'log_errors', 'label' => 'Log Errors', 'category' => 'Security',
                 'severity' => self::SEV_MEDIUM,
                 'target' => '1',
-                'target_label' => 'On — write errors to file, not to visitors',
+                'target_label' => 'On - write errors to file, not to visitors',
                 'pass' => function ($v) {
                     return in_array(strtolower($v), ['1', 'on'], true);
                 },
@@ -429,7 +429,7 @@ class Phpinfo_WP_Config_Grader {
                 'key' => 'session.cookie_httponly', 'label' => 'Session Cookie HttpOnly', 'category' => 'Security',
                 'severity' => self::SEV_HIGH,
                 'target' => '1',
-                'target_label' => 'On — blocks JS access to session cookies (mitigates XSS)',
+                'target_label' => 'On - blocks JS access to session cookies (mitigates XSS)',
                 'pass' => function ($v) {
                     return in_array(strtolower($v), ['1', 'on'], true);
                 },
@@ -439,7 +439,7 @@ class Phpinfo_WP_Config_Grader {
                 'key' => 'session.use_strict_mode', 'label' => 'Session Strict Mode', 'category' => 'Security',
                 'severity' => self::SEV_HIGH,
                 'target' => '1',
-                'target_label' => 'On — rejects uninitialized session IDs (anti-fixation)',
+                'target_label' => 'On - rejects uninitialized session IDs (anti-fixation)',
                 'pass' => function ($v) {
                     return in_array(strtolower($v), ['1', 'on'], true);
                 },
@@ -449,7 +449,7 @@ class Phpinfo_WP_Config_Grader {
                 'key' => 'session.cookie_secure', 'label' => 'Session Cookie Secure', 'category' => 'Security',
                 'severity' => $is_https ? self::SEV_HIGH : self::SEV_LOW,
                 'target' => $is_https ? '1' : '0',
-                'target_label' => $is_https ? 'On — required on HTTPS sites' : 'N/A (site is HTTP)',
+                'target_label' => $is_https ? 'On - required on HTTPS sites' : 'N/A (site is HTTP)',
                 'pass' => function ($v) use ($is_https) {
                     return !$is_https || in_array(strtolower($v), ['1', 'on'], true);
                 },
@@ -461,7 +461,7 @@ class Phpinfo_WP_Config_Grader {
                 'key' => 'opcache.enable', 'label' => 'OPcache Enabled', 'category' => 'OPcache',
                 'severity' => self::SEV_CRITICAL,
                 'target' => '1',
-                'target_label' => 'On — typical 50–80% PHP CPU reduction',
+                'target_label' => 'On - typical 50–80% PHP CPU reduction',
                 'pass' => function ($v) {
                     return in_array(strtolower($v), ['1', 'on'], true);
                 },
@@ -497,7 +497,7 @@ class Phpinfo_WP_Config_Grader {
                 'key' => 'opcache.validate_timestamps', 'label' => 'OPcache Validate Timestamps', 'category' => 'OPcache',
                 'severity' => $ctx['is_production'] ? self::SEV_MEDIUM : self::SEV_LOW,
                 'target' => $ctx['is_production'] ? '0' : '1',
-                'target_label' => $ctx['is_production'] ? 'Off (production) — biggest single perf win' : 'On (development) — sees edits without restart',
+                'target_label' => $ctx['is_production'] ? 'Off (production) - biggest single perf win' : 'On (development) - sees edits without restart',
                 'pass' => function ($v) use ($ctx) {
                     return $ctx['is_production'] ? in_array(strtolower($v), ['0', 'off', ''], true) : true;
                 },
@@ -508,7 +508,7 @@ class Phpinfo_WP_Config_Grader {
                 'severity' => self::SEV_MEDIUM,
                 'php_min' => '8.0',
                 'target' => 'tracing',
-                'target_label' => 'tracing — PHP 8\'s tracing JIT compiler',
+                'target_label' => 'tracing - PHP 8\'s tracing JIT compiler',
                 'pass' => function ($v) {
                     return !in_array(strtolower(trim($v)), ['', 'disable', 'off', '0'], true);
                 },
@@ -532,7 +532,7 @@ class Phpinfo_WP_Config_Grader {
                 'key' => 'opcache.huge_code_pages', 'label' => 'OPcache Huge Pages', 'category' => 'OPcache',
                 'severity' => self::SEV_LOW,
                 'target' => '1',
-                'target_label' => 'On — reduces TLB pressure on Linux',
+                'target_label' => 'On - reduces TLB pressure on Linux',
                 'pass' => function ($v) {
                     return in_array(strtolower($v), ['1', 'on'], true);
                 },
@@ -551,7 +551,7 @@ class Phpinfo_WP_Config_Grader {
                 'warn' => function ($v) {
                     return self::bytes($v) >= 1 * MB_IN_BYTES;
                 },
-                'note' => 'Caches resolved file paths. WordPress hits the filesystem hard — small cache = slow.',
+                'note' => 'Caches resolved file paths. WordPress hits the filesystem hard - small cache = slow.',
             ],
             [
                 'key' => 'realpath_cache_ttl', 'label' => 'Realpath Cache TTL', 'category' => 'Performance',
@@ -585,7 +585,7 @@ class Phpinfo_WP_Config_Grader {
                 'key' => 'date.timezone', 'label' => 'Default Timezone', 'category' => 'Configuration',
                 'severity' => self::SEV_LOW,
                 'target' => 'UTC',
-                'target_label' => 'UTC (or your local tz) — must not be empty',
+                'target_label' => 'UTC (or your local tz) - must not be empty',
                 'pass' => function ($v) {
                     return trim((string) $v) !== '';
                 },
@@ -852,7 +852,7 @@ class Phpinfo_WP_Config_Grader {
     }
 
     // ─────────────────────────────────────────────────────────────────
-    //  Live-data corroboration — upgrade severity when reality says so
+    //  Live-data corroboration - upgrade severity when reality says so
     // ─────────────────────────────────────────────────────────────────
 
     private static function corroborate(array &$results, array $ctx): void {
@@ -896,7 +896,7 @@ class Phpinfo_WP_Config_Grader {
                 case 'max_input_vars':
                     if (!empty($sigs['max_input_vars_exceeded'])) {
                         $r['live_evidence'] = sprintf(
-                            'Error log shows %d "Input variables exceeded" entr%s — forms are losing fields silently.',
+                            'Error log shows %d "Input variables exceeded" entr%s - forms are losing fields silently.',
                             (int) $sigs['max_input_vars_exceeded'],
                             $sigs['max_input_vars_exceeded'] === 1 ? 'y' : 'ies'
                         );
@@ -914,13 +914,13 @@ class Phpinfo_WP_Config_Grader {
                         $mem = $op['memory_usage'] ?? [];
                         $used = is_array($mem) ? (int) ($mem['used_memory'] ?? 0) : 0;
                         $r['live_evidence'] = sprintf(
-                            'OPcache memory is currently FULL (%s used). New scripts can\'t be cached — they recompile every hit.',
+                            'OPcache memory is currently FULL (%s used). New scripts can\'t be cached - they recompile every hit.',
                             size_format($used)
                         );
                         $r['health_status']  = 'fail';
                         $r['severity']       = self::SEV_HIGH;
                         $r['severity_label'] = self::severity_label(self::SEV_HIGH);
-                        // Controllability is host_locked — status remains host_locked!
+                        // Controllability is host_locked - status remains host_locked!
                         if (!$is_locked) {
                             $r['status'] = 'fail';
                         }
@@ -946,7 +946,7 @@ class Phpinfo_WP_Config_Grader {
                 case 'upload_max_filesize':
                 case 'post_max_size':
                     if (!empty($sigs['upload_too_large'])) {
-                        $r['live_evidence'] = 'Error log shows recent "POST Content-Length exceeds the limit" entries — uploads are being rejected.';
+                        $r['live_evidence'] = 'Error log shows recent "POST Content-Length exceeds the limit" entries - uploads are being rejected.';
                         $r['health_status']  = 'fail';
                         $r['severity']       = self::SEV_HIGH;
                         $r['severity_label'] = self::severity_label(self::SEV_HIGH);
@@ -980,7 +980,7 @@ class Phpinfo_WP_Config_Grader {
                 'severity' => self::SEV_HIGH,
                 'severity_label' => self::severity_label(self::SEV_HIGH),
                 'reason'   => sprintf(
-                    'post_max_size is %s but upload_max_filesize is %s. PHP rejects uploads as soon as the request body exceeds post_max_size — large files fail before they\'re even checked against upload_max_filesize.',
+                    'post_max_size is %s but upload_max_filesize is %s. PHP rejects uploads as soon as the request body exceeds post_max_size - large files fail before they\'re even checked against upload_max_filesize.',
                     size_format($post), size_format($upload)
                 ),
                 'fix'      => sprintf('Raise post_max_size to at least %s (match upload_max_filesize, or slightly higher).', size_format($upload)),
@@ -1008,7 +1008,7 @@ class Phpinfo_WP_Config_Grader {
                 'severity' => self::SEV_MEDIUM,
                 'severity_label' => self::severity_label(self::SEV_MEDIUM),
                 'reason'   => sprintf(
-                    'max_input_time is %ds but max_execution_time is %ds. max_input_time counts against max_execution_time — when max_input_time is larger, you get fewer effective execution seconds than you think.',
+                    'max_input_time is %ds but max_execution_time is %ds. max_input_time counts against max_execution_time - when max_input_time is larger, you get fewer effective execution seconds than you think.',
                     $mit, $met
                 ),
                 'fix'      => sprintf('Either lower max_input_time to ≤ %ds, or raise max_execution_time to ≥ %ds.', $met, $mit),
@@ -1038,7 +1038,7 @@ class Phpinfo_WP_Config_Grader {
                     '*' => [
                         'panel' => 'WP Engine User Portal',
                         'url'   => 'https://my.wpengine.com',
-                        'how'   => 'WP Engine manages php.ini at the platform level — most directives are read-only. Open a chat support ticket from the User Portal requesting the directive change.',
+                        'how'   => 'WP Engine manages php.ini at the platform level - most directives are read-only. Open a chat support ticket from the User Portal requesting the directive change.',
                     ],
                 ],
                 'siteground' => [
@@ -1059,7 +1059,7 @@ class Phpinfo_WP_Config_Grader {
                     '*' => [
                         'panel' => 'Pantheon Dashboard',
                         'url'   => 'https://dashboard.pantheon.io',
-                        'how'   => 'Add a pantheon.yml entry under php_version (for version) or commit a custom php.ini in private/ — see Pantheon docs for ini-set policies.',
+                        'how'   => 'Add a pantheon.yml entry under php_version (for version) or commit a custom php.ini in private/ - see Pantheon docs for ini-set policies.',
                     ],
                 ],
                 'flywheel' => [
@@ -1089,7 +1089,7 @@ class Phpinfo_WP_Config_Grader {
     }
 
     // ─────────────────────────────────────────────────────────────────
-    //  Trend tracking — last 30 days of scores
+    //  Trend tracking - last 30 days of scores
     // ─────────────────────────────────────────────────────────────────
 
     private static function record_and_load_trend(int $current_score): array {

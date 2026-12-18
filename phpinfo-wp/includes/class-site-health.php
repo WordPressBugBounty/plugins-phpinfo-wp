@@ -73,7 +73,7 @@ class Phpinfo_WP_Site_Health {
 
         if ($s['status'] === 'eol') {
             return [
-                'label'       => 'PHP ' . $s['minor'] . ' is past end-of-life — no security patches',
+                'label'       => 'PHP ' . $s['minor'] . ' is past end-of-life - no security patches',
                 'status'      => 'critical',
                 'badge'       => ['label' => 'Security', 'color' => 'red'],
                 'description' => '<p>PHP ' . esc_html($s['minor']) . ' reached end-of-life on <strong>' . esc_html($s['eol']) . '</strong>. '

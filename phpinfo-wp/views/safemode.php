@@ -6,7 +6,7 @@ if (!current_user_can('manage_options')) wp_die('Insufficient permissions.');
 $notice = '';
 $action = '';
 
-if (isset($_GET['safemode']) && $_GET['safemode'] === 'started') $notice = 'Troubleshooting Mode engaged — only your admin session sees plugins disabled. The site is normal for other visitors.';
+if (isset($_GET['safemode']) && $_GET['safemode'] === 'started') $notice = 'Troubleshooting Mode engaged - only your admin session sees plugins disabled. The site is normal for other visitors.';
 if (isset($_GET['safemode']) && $_GET['safemode'] === 'stopped') $notice = 'Troubleshooting Mode ended. All plugins restored.';
 if (isset($_GET['safemode']) && $_GET['safemode'] === 'mu_removed') $notice = 'mu-plugin removed.';
 if (isset($_GET['safemode']) && $_GET['safemode'] === 'mu_failed') $notice = 'Could not remove mu-plugin (check file permissions).';
@@ -425,7 +425,7 @@ $active_plugins = (array) get_option('active_plugins', []);
                             <?php _e('Safe DB Sandbox', 'phpinfo-wp'); ?>
                         </strong>
                         <div style="margin-left:26px;">
-                            <?php _e('The actual active_plugins DB table is never modified — site cannot be left broken.', 'phpinfo-wp'); ?>
+                            <?php _e('The actual active_plugins DB table is never modified - site cannot be left broken.', 'phpinfo-wp'); ?>
                         </div>
                     </div>
                     <div>

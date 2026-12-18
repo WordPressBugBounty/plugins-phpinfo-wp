@@ -61,16 +61,16 @@ class Phpinfo_WP_Config_Grader_Fixer {
             'date.timezone'             => ['value' => date_default_timezone_get() ?: 'UTC', 'requires_php_ini' => false],
             'output_buffering'          => ['value' => '4096',              'requires_php_ini' => false],
 
-            // realpath_cache_* are PHP_INI_SYSTEM — settable ONLY in php.ini,
+            // realpath_cache_* are PHP_INI_SYSTEM - settable ONLY in php.ini,
             // never via .user.ini or .htaccess. Writing them there is silently
             // ignored, so we surface them as manual instead of "fixing" them
             // and then flagging our own write as "not taking effect".
             'realpath_cache_size'       => ['value' => null, 'requires_php_ini' => true,
-                'note' => 'realpath_cache_size must be set in php.ini (PHP_INI_SYSTEM) — it cannot be changed per-directory.'],
+                'note' => 'realpath_cache_size must be set in php.ini (PHP_INI_SYSTEM) - it cannot be changed per-directory.'],
             'realpath_cache_ttl'        => ['value' => null, 'requires_php_ini' => true,
-                'note' => 'realpath_cache_ttl must be set in php.ini (PHP_INI_SYSTEM) — it cannot be changed per-directory.'],
+                'note' => 'realpath_cache_ttl must be set in php.ini (PHP_INI_SYSTEM) - it cannot be changed per-directory.'],
 
-            // ── PHP_INI_SYSTEM — cannot be set per-directory ──
+            // ── PHP_INI_SYSTEM - cannot be set per-directory ──
             'expose_php'                => ['value' => null, 'requires_php_ini' => true,
                 'note' => 'expose_php = Off must be set in php.ini and PHP restarted.'],
             'allow_url_include'         => ['value' => null, 'requires_php_ini' => true,
@@ -155,7 +155,7 @@ class Phpinfo_WP_Config_Grader_Fixer {
             $to_write[$k] = $map[$k]['value'];
         }
         if (!$to_write) {
-            return ['ok' => false, 'error' => 'Nothing to write — all selected directives require manual php.ini changes.', 'skipped' => $skipped];
+            return ['ok' => false, 'error' => 'Nothing to write - all selected directives require manual php.ini changes.', 'skipped' => $skipped];
         }
 
         $current = @file_exists($file) ? @file_get_contents($file) : '';
@@ -188,7 +188,7 @@ class Phpinfo_WP_Config_Grader_Fixer {
                 @file_put_contents($file, $current);
                 return [
                     'ok'          => false,
-                    'error'       => 'Configuration caused HTTP ' . $verify['code'] . ' — original config restored.',
+                    'error'       => 'Configuration caused HTTP ' . $verify['code'] . ' - original config restored.',
                     'rolled_back' => true,
                 ];
             }
@@ -202,7 +202,7 @@ class Phpinfo_WP_Config_Grader_Fixer {
         // Mark the propagation window. A .user.ini change never affects the
         // current request and is then cached for user_ini.cache_ttl seconds;
         // .htaccess applies on the *next* request. Either way, checking
-        // ini_get() right now is guaranteed stale — so we suppress the
+        // ini_get() right now is guaranteed stale - so we suppress the
         // override panel until the window passes (see detect_overrides()).
         self::mark_settle();
         self::set_settle_notice([
@@ -265,16 +265,16 @@ class Phpinfo_WP_Config_Grader_Fixer {
     }
 
     // Compare the autofix block on disk against what PHP actually reports.
-    // Returns rows where we wrote a value but PHP is using a different one —
+    // Returns rows where we wrote a value but PHP is using a different one -
     // usually a competing .user.ini in a parent directory, a stale cache,
     // or a host-level lockdown.
     //
-    // Returns: [['key', 'expected', 'actual'], ...] — empty if all match.
+    // Returns: [['key', 'expected', 'actual'], ...] - empty if all match.
     /**
      * How long after a write the new values can't yet be observed.
      * .user.ini: the current request never reflects it, and following requests
      * use the cached parse for user_ini.cache_ttl (default 300s).
-     * .htaccess: applies on the next request — a short gate covers the
+     * .htaccess: applies on the next request - a short gate covers the
      * same-request post-write render.
      */
     public static function settle_window(): int {
@@ -402,7 +402,7 @@ class Phpinfo_WP_Config_Grader_Fixer {
                     '0' => '0', 'off' => '0', 'false' => '0', 'no' => '0', '' => '0'];
         $e = $boolish[strtolower(trim($expected))] ?? trim($expected);
         $a = $boolish[strtolower(trim($actual))]   ?? trim($actual);
-        // Size shorthand: 256M vs 268435456, etc — normalize via bytes.
+        // Size shorthand: 256M vs 268435456, etc - normalize via bytes.
         if (preg_match('/^\d+\s*[kmg]?$/i', $e) && preg_match('/^\d+\s*[kmg]?$/i', $a)) {
             return self::to_bytes($e) === self::to_bytes($a);
         }
@@ -564,7 +564,7 @@ class Phpinfo_WP_Config_Grader_Fixer {
 
     private static function render_block(array $pairs, string $mode): string {
         $c     = $mode === 'htaccess' ? '#' : ';';
-        $lines = [self::mark_begin($mode), "$c Managed by phpinfo() WP — auto-fix. Edit via the Config Grader page."];
+        $lines = [self::mark_begin($mode), "$c Managed by phpinfo() WP - auto-fix. Edit via the Config Grader page."];
         if ($mode === 'htaccess') {
             $booleans = [
                 'display_errors', 'log_errors', 'session.cookie_httponly',

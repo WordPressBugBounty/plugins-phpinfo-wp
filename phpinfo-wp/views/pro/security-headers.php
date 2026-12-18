@@ -23,7 +23,7 @@ if (isset($_POST['phpinfowp_sec_scan']) && check_admin_referer('phpinfowp_sec_no
             <h1 style="display:flex; align-items:center; gap:10px; margin:0; font-size:24px; font-weight:800; color:#0f172a; letter-spacing:-0.02em;">
                 <?php _e('Security Headers', 'phpinfo-wp'); ?>
                 <span class="phpinfowp-pro-badge"><?php _e('PRO', 'phpinfo-wp'); ?></span>
-                <span class="piwp-page-info" data-tooltip="<?php esc_attr_e('HTTP response header audit — graded against OWASP recommendations with 1-click automated hardening.', 'phpinfo-wp'); ?>" tabindex="0" aria-label="<?php esc_attr_e('About this page', 'phpinfo-wp'); ?>"><span class="dashicons dashicons-info-outline"></span></span>
+                <span class="piwp-page-info" data-tooltip="<?php esc_attr_e('HTTP response header audit - graded against OWASP recommendations with 1-click automated hardening.', 'phpinfo-wp'); ?>" tabindex="0" aria-label="<?php esc_attr_e('About this page', 'phpinfo-wp'); ?>"><span class="dashicons dashicons-info-outline"></span></span>
             </h1>
         </div>
         <?php if ($is_pro): 
@@ -112,7 +112,7 @@ if (isset($_POST['phpinfowp_sec_scan']) && check_admin_referer('phpinfowp_sec_no
                                 <span style="background:<?php echo !empty($xfo['present']) ? '#dcfce7' : '#fee2e2'; ?>; color:<?php echo !empty($xfo['present']) ? '#15803d' : '#dc2626'; ?>; font-size:11px; font-weight:700; padding:1px 6px; border-radius:4px;"><?php echo !empty($xfo['present']) ? esc_html(strtoupper($xfo['value'] ?: 'SAMEORIGIN')) : 'MISSING'; ?></span>
                             </div>
                             <div style="font-size:12px; color:#64748b;">
-                                <?php _e('Configures frame embedding policies — prevents UI redressing and Clickjacking attacks.', 'phpinfo-wp'); ?>
+                                <?php _e('Configures frame embedding policies - prevents UI redressing and Clickjacking attacks.', 'phpinfo-wp'); ?>
                             </div>
                         </div>
                         <div style="text-align:right;">
@@ -170,7 +170,7 @@ if (isset($_POST['phpinfowp_sec_scan']) && check_admin_referer('phpinfowp_sec_no
                 </div>
                 <div style="display:inline-flex; align-items:center; gap:8px; font-size:12px; color:#94a3b8;">
                     <span class="dashicons dashicons-yes-alt" style="color:#10b981; font-size:16px; width:16px; height:16px;"></span>
-                    <?php _e('Zero Page Lag — Runs via non-blocking asynchronous AJAX loopback.', 'phpinfo-wp'); ?>
+                    <?php _e('Zero Page Lag - Runs via non-blocking asynchronous AJAX loopback.', 'phpinfo-wp'); ?>
                 </div>
             </div>
 

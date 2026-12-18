@@ -2,7 +2,7 @@
 defined('ABSPATH') or die('Unauthorized Access');
 
 /**
- * Plugin/Theme Update Guard — pre-update compatibility scanner.
+ * Plugin/Theme Update Guard - pre-update compatibility scanner.
  */
 class Phpinfo_WP_Update_Guard {
 
@@ -129,7 +129,7 @@ class Phpinfo_WP_Update_Guard {
         delete_option(self::OPT_RESULT);
     }
 
-    /** Count pending updates (plugins + themes). Lightweight — no API calls. */
+    /** Count pending updates (plugins + themes). Lightweight - no API calls. */
     public static function pending_count(): int {
         return count(self::pending_plugin_updates()) + count(self::pending_theme_updates());
     }
@@ -177,7 +177,7 @@ class Phpinfo_WP_Update_Guard {
                 'type'     => 'php_floor',
                 'severity' => 'risky',
                 'label'    => sprintf(
-                    __('Requires PHP %s — you run %s', 'phpinfo-wp'),
+                    __('Requires PHP %s - you run %s', 'phpinfo-wp'),
                     $new_php, $site_php
                 ),
             ];
@@ -189,7 +189,7 @@ class Phpinfo_WP_Update_Guard {
                 'type'     => 'wp_floor',
                 'severity' => 'risky',
                 'label'    => sprintf(
-                    __('Requires WordPress %s — you run %s', 'phpinfo-wp'),
+                    __('Requires WordPress %s - you run %s', 'phpinfo-wp'),
                     $new_wp, $site_wp
                 ),
             ];
@@ -209,7 +209,7 @@ class Phpinfo_WP_Update_Guard {
                     'type'     => 'sprint_cycle',
                     'severity' => 'info',
                     'label'    => sprintf(
-                        __('Scheduled release cycle (v%s.x) — Routine maintenance', 'phpinfo-wp'),
+                        __('Scheduled release cycle (v%s.x) - Routine maintenance', 'phpinfo-wp'),
                         esc_html($tp[0] ?? $new_ver)
                     ),
                     'detail'   => __('Standard bi-weekly sprint release with low architectural breaking risk', 'phpinfo-wp'),
@@ -238,7 +238,7 @@ class Phpinfo_WP_Update_Guard {
                 'type'     => 'tested_gap',
                 'severity' => 'caution',
                 'label'    => sprintf(
-                    __('Tested up to WordPress %s (you run %s) — multiple releases behind', 'phpinfo-wp'),
+                    __('Tested up to WordPress %s (you run %s) - multiple releases behind', 'phpinfo-wp'),
                     $tested, $site_wp
                 ),
             ];
@@ -265,7 +265,7 @@ class Phpinfo_WP_Update_Guard {
                         'type'     => 'abandoned',
                         'severity' => 'risky',
                         'label'    => sprintf(
-                            __('Not updated in %d months — likely abandoned', 'phpinfo-wp'),
+                            __('Not updated in %d months - likely abandoned', 'phpinfo-wp'),
                             (int) round($stale_days / 30)
                         ),
                     ];
@@ -274,7 +274,7 @@ class Phpinfo_WP_Update_Guard {
                         'type'     => 'fresh_release',
                         'severity' => 'caution',
                         'label'    => sprintf(
-                            _n('Fresh release (%d day old) — Early adoption window', 'Fresh release (%d days old) — Early adoption window', max(1, $stale_days), 'phpinfo-wp'),
+                            _n('Fresh release (%d day old) - Early adoption window', 'Fresh release (%d days old) - Early adoption window', max(1, $stale_days), 'phpinfo-wp'),
                             max(1, $stale_days)
                         ),
                         'detail'   => __('Consider waiting 48–72 hours for initial post-release patch revisions (.1)', 'phpinfo-wp'),
@@ -284,7 +284,7 @@ class Phpinfo_WP_Update_Guard {
                         'type'     => 'matured_release',
                         'severity' => 'info',
                         'label'    => sprintf(
-                            __('Matured release (%s ago) — Stable adoption in the wild', 'phpinfo-wp'),
+                            __('Matured release (%s ago) - Stable adoption in the wild', 'phpinfo-wp'),
                             human_time_diff(strtotime($meta['last_updated']))
                         ),
                         'detail'   => '',
@@ -356,7 +356,7 @@ class Phpinfo_WP_Update_Guard {
                 $signals[] = [
                     'type'     => 'activation_migration',
                     'severity' => 'caution',
-                    'label'    => __('Uses activation hook for DB migration — new tables/columns may not create on update', 'phpinfo-wp'),
+                    'label'    => __('Uses activation hook for DB migration - new tables/columns may not create on update', 'phpinfo-wp'),
                 ];
             }
 
@@ -365,7 +365,7 @@ class Phpinfo_WP_Update_Guard {
                 $signals[] = [
                     'type'     => 'inheritance_risk',
                     'severity' => 'caution',
-                    'label'    => __('Other active plugins extend this plugin\'s classes — major update may cause PHP 8 declaration incompatibilities', 'phpinfo-wp'),
+                    'label'    => __('Other active plugins extend this plugin\'s classes - major update may cause PHP 8 declaration incompatibilities', 'phpinfo-wp'),
                 ];
             }
         }
@@ -394,7 +394,7 @@ class Phpinfo_WP_Update_Guard {
             // Stability Dampener: 100% clean history dampens weak heuristic notes
             if ($stability === 100 && !$hard_caution) {
                 $verdict = 'safe';
-                $mitigation_suffix = ' — ' . __('(Mitigated: 100% site track record)', 'phpinfo-wp');
+                $mitigation_suffix = ' - ' . __('(Mitigated: 100% site track record)', 'phpinfo-wp');
                 foreach ($signals as &$sig) {
                     if ($sig['severity'] === 'caution') {
                         $sig['severity'] = 'info';
@@ -438,7 +438,7 @@ class Phpinfo_WP_Update_Guard {
                 'type'     => 'php_floor',
                 'severity' => 'risky',
                 'label'    => sprintf(
-                    __('Requires PHP %s — you run %s', 'phpinfo-wp'),
+                    __('Requires PHP %s - you run %s', 'phpinfo-wp'),
                     $new_php, $site_php
                 ),
             ];
@@ -450,7 +450,7 @@ class Phpinfo_WP_Update_Guard {
                 'type'     => 'wp_floor',
                 'severity' => 'risky',
                 'label'    => sprintf(
-                    __('Requires WordPress %s — you run %s', 'phpinfo-wp'),
+                    __('Requires WordPress %s - you run %s', 'phpinfo-wp'),
                     $new_wp, $site_wp
                 ),
             ];
@@ -470,7 +470,7 @@ class Phpinfo_WP_Update_Guard {
                     'type'     => 'sprint_cycle',
                     'severity' => 'info',
                     'label'    => sprintf(
-                        __('Scheduled release cycle (v%s.x) — Routine maintenance', 'phpinfo-wp'),
+                        __('Scheduled release cycle (v%s.x) - Routine maintenance', 'phpinfo-wp'),
                         esc_html($tp[0] ?? $new_ver)
                     ),
                     'detail'   => __('Standard sprint release with low architectural breaking risk', 'phpinfo-wp'),
@@ -505,7 +505,7 @@ class Phpinfo_WP_Update_Guard {
                         'type'     => 'abandoned',
                         'severity' => 'risky',
                         'label'    => sprintf(
-                            __('Not updated in %d months — likely abandoned', 'phpinfo-wp'),
+                            __('Not updated in %d months - likely abandoned', 'phpinfo-wp'),
                             (int) round($stale_days / 30)
                         ),
                     ];
@@ -514,7 +514,7 @@ class Phpinfo_WP_Update_Guard {
                         'type'     => 'fresh_release',
                         'severity' => 'caution',
                         'label'    => sprintf(
-                            _n('Fresh release (%d day old) — Early adoption window', 'Fresh release (%d days old) — Early adoption window', max(1, $stale_days), 'phpinfo-wp'),
+                            _n('Fresh release (%d day old) - Early adoption window', 'Fresh release (%d days old) - Early adoption window', max(1, $stale_days), 'phpinfo-wp'),
                             max(1, $stale_days)
                         ),
                         'detail'   => __('Consider waiting 48–72 hours for initial post-release patch revisions (.1)', 'phpinfo-wp'),
@@ -524,7 +524,7 @@ class Phpinfo_WP_Update_Guard {
                         'type'     => 'matured_release',
                         'severity' => 'info',
                         'label'    => sprintf(
-                            __('Matured release (%s ago) — Stable adoption in the wild', 'phpinfo-wp'),
+                            __('Matured release (%s ago) - Stable adoption in the wild', 'phpinfo-wp'),
                             human_time_diff(strtotime($meta['last_updated']))
                         ),
                         'detail'   => '',
@@ -595,7 +595,7 @@ class Phpinfo_WP_Update_Guard {
         } elseif ($has_caution) {
             if ($stability === 100 && !$hard_caution) {
                 $verdict = 'safe';
-                $mitigation_suffix = ' — ' . __('(Mitigated: 100% site track record)', 'phpinfo-wp');
+                $mitigation_suffix = ' - ' . __('(Mitigated: 100% site track record)', 'phpinfo-wp');
                 foreach ($signals as &$sig) {
                     if ($sig['severity'] === 'caution') {
                         $sig['severity'] = 'info';
@@ -719,7 +719,7 @@ class Phpinfo_WP_Update_Guard {
 
             // 3. Top-Level Fix Intent: If the entry begins with a fix indicator,
             // it is by definition resolving an issue, NOT introducing breaking risk.
-            if (preg_match('/^(?:[\*\-•\s]*)(?:\[|\()?(?:fix|fixed|fixes|bug\s*fix|bugfix|hotfix|patch|patched|resolved|resolves|repair|repaired|repairs|security\s*fix|prevented)(?:\]|\))?[\s:\-–—]/i', $clean_entry)) {
+            if (preg_match('/^(?:[\*\-•\s]*)(?:\[|\()?(?:fix|fixed|fixes|bug\s*fix|bugfix|hotfix|patch|patched|resolved|resolves|repair|repaired|repairs|security\s*fix|prevented)(?:\]|\))?[\s:\-–-]/i', $clean_entry)) {
                 continue;
             }
 
@@ -1078,7 +1078,7 @@ class Phpinfo_WP_Update_Guard {
     }
 
     // -------------------------------------------------------------------------
-    // Admin integration — inject risk badges on the Updates page
+    // Admin integration - inject risk badges on the Updates page
     // -------------------------------------------------------------------------
 
     public static function register(): void {
@@ -1279,9 +1279,9 @@ class Phpinfo_WP_Update_Guard {
             }
             $safe_labels = array_values(array_unique($safe_labels));
             if (!empty($safe_labels)) {
-                echo ' — ' . esc_html(implode(' | ', array_slice($safe_labels, 0, 2)));
+                echo ' - ' . esc_html(implode(' | ', array_slice($safe_labels, 0, 2)));
             } else {
-                echo ' — ' . esc_html__('Environment compatible. Pre-flight backup snapshot enabled.', 'phpinfo-wp');
+                echo ' - ' . esc_html__('Environment compatible. Pre-flight backup snapshot enabled.', 'phpinfo-wp');
             }
         } else {
             // Under Caution / Risky, only display active caution or risky warning labels, deduplicated
@@ -1293,9 +1293,9 @@ class Phpinfo_WP_Update_Guard {
             }
             $warn_labels = array_values(array_unique($warn_labels));
             if (!empty($warn_labels)) {
-                echo ' — ' . esc_html(implode(' | ', array_slice($warn_labels, 0, 2)));
+                echo ' - ' . esc_html(implode(' | ', array_slice($warn_labels, 0, 2)));
             } else {
-                echo ' — ' . esc_html__('Review compatibility details before updating.', 'phpinfo-wp');
+                echo ' - ' . esc_html__('Review compatibility details before updating.', 'phpinfo-wp');
             }
         }
 
@@ -1375,7 +1375,7 @@ class Phpinfo_WP_Update_Guard {
         $audit_url = admin_url('admin.php?page=piwp-update-audit');
 
         echo '<div class="phpinfowp-custom-alert is-info piwp-core-preamble" style="margin:15px 0;display:block;">';
-        echo '<h4 style="margin:0 0 8px 0;font-size:14px;color:#1e293b;"><span class="dashicons dashicons-shield" style="color:#777BB3;vertical-align:text-top;margin-right:4px;"></span> ' . esc_html__('Update Guard — Core Readiness Audit', 'phpinfo-wp') . '</h4>';
+        echo '<h4 style="margin:0 0 8px 0;font-size:14px;color:#1e293b;"><span class="dashicons dashicons-shield" style="color:#777BB3;vertical-align:text-top;margin-right:4px;"></span> ' . esc_html__('Update Guard - Core Readiness Audit', 'phpinfo-wp') . '</h4>';
 
         if ($cached && !empty($cached['summary'])) {
             $removals     = (int) ($cached['summary']['removals'] ?? 0);

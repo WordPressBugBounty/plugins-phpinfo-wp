@@ -1,6 +1,6 @@
 <?php
 /**
- * phpinfo() WP — uninstall cleanup.
+ * phpinfo() WP - uninstall cleanup.
  *
  * Fires once when the plugin is deleted via the WP admin (not on deactivate).
  * Remove the safemode mu-plugin we may have installed, clear our options and

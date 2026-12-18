@@ -4,7 +4,7 @@ defined('ABSPATH') or die('Unauthorized Access');
 // WP 7.0 AI Client integration. Adds an "Explain with AI" capability that
 // turns a php.ini directive name, a failing config check, or a security
 // header into a short plain-English explanation. Credentials are managed
-// entirely by the core Connectors API — we never touch API keys.
+// entirely by the core Connectors API - we never touch API keys.
 //
 // Falls back silently on cores without wp_ai_client_prompt() so the rest
 // of the plugin keeps working on WP < 7.0.
@@ -64,7 +64,7 @@ class Phpinfo_WP_AI_Explain {
         wp_send_json_success(['text' => (string) $result]);
     }
 
-    // Prompts are intentionally short, factual, and bounded — long answers
+    // Prompts are intentionally short, factual, and bounded - long answers
     // waste the user's connector budget and clutter the inline UI.
     private static function build_prompt(string $topic, string $context, string $value): string {
         switch ($topic) {

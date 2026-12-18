@@ -44,7 +44,7 @@ foreach ($sysinfo as $k => $v) {
         </div>
     </div>
 
-    <!-- Real-time Live Diagnostic Badges — Server + Site -->
+    <!-- Real-time Live Diagnostic Badges - Server + Site -->
     <?php
     // Site telemetry signals
     $wp_version      = get_bloginfo('version');

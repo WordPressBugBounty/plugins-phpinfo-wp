@@ -70,39 +70,39 @@ class Phpinfo_WP_Whats_New_Notice {
                 'headline' => 'WordPress 7.1 Update Guard & Compatibility Ready',
             ],
             '7.2.7' => [
-                'headline' => 'phpinfo() WP 7.2.7 — Security & Performance Update',
+                'headline' => 'phpinfo() WP 7.2.7 - Security & Performance Update',
             ],
             '8.0.0' => [
-                'headline' => 'phpinfo() WP 8.0.0 — Server Intelligence & Security Suite',
+                'headline' => 'phpinfo() WP 8.0.0 - Server Intelligence & Security Suite',
             ],
             '8.0.1' => [
-                'headline' => 'phpinfo() WP 8.0.1 — Server Intelligence & Security Suite',
+                'headline' => 'phpinfo() WP 8.0.1 - Server Intelligence & Security Suite',
             ],
             '8.0.2' => [
-                'headline' => 'phpinfo() WP 8.0.2 — Server Intelligence & Security Suite',
+                'headline' => 'phpinfo() WP 8.0.2 - Server Intelligence & Security Suite',
             ],
             '8.0.3' => [
-                'headline' => 'phpinfo() WP 8.0.3 — Server Intelligence & Security Suite',
+                'headline' => 'phpinfo() WP 8.0.3 - Server Intelligence & Security Suite',
             ],
             '8.0.4' => [
-                'headline' => 'phpinfo() WP 8.0.4 — Server Intelligence & Security Suite',
+                'headline' => 'phpinfo() WP 8.0.4 - Server Intelligence & Security Suite',
             ],
             '8.0.5' => [
-                'headline' => 'phpinfo() WP 8.0.5 — Zero-Day Security & Server Intelligence',
+                'headline' => 'phpinfo() WP 8.0.5 - Zero-Day Security & Server Intelligence',
             ],
             '8.0.6' => [
-                'headline' => 'phpinfo() WP 8.0.6 — Server Intelligence & Security Suite',
+                'headline' => 'phpinfo() WP 8.0.6 - Server Intelligence & Security Suite',
             ],
             '8.0.7' => [
-                'headline' => 'phpinfo() WP 8.0.7 — Server Intelligence & Security Suite',
+                'headline' => 'phpinfo() WP 8.0.7 - Server Intelligence & Security Suite',
             ],
             '8.0.8' => [
-                'headline' => 'phpinfo() WP 8.0.8 — Server Intelligence & Security Suite',
+                'headline' => 'phpinfo() WP 8.0.8 - Server Intelligence & Security Suite',
             ],
         ];
 
         $notice = $catalog[PHPINFOWP_VERSION] ?? [
-            'headline' => 'phpinfo() WP ' . PHPINFOWP_VERSION . ' — Server Intelligence & Security Suite',
+            'headline' => 'phpinfo() WP ' . PHPINFOWP_VERSION . ' - Server Intelligence & Security Suite',
         ];
         $dismiss_url = wp_nonce_url(
             add_query_arg('phpinfowp_dismiss_notice', '1'),

@@ -12,14 +12,14 @@ function phpinfowp_fmt_bytes(int $bytes): string {
 }
 
 function phpinfowp_dirsize_safe(string $path): string {
-    if (!is_dir($path)) return '—';
+    if (!is_dir($path)) return '-';
     $cache_key = 'phpinfowp_dirsize_' . md5($path);
     $size = get_transient($cache_key);
     if ($size === false) {
         $size = (int) get_dirsize($path);
         set_transient($cache_key, $size, 12 * HOUR_IN_SECONDS);
     }
-    return $size ? phpinfowp_fmt_bytes((int)$size) : '—';
+    return $size ? phpinfowp_fmt_bytes((int)$size) : '-';
 }
 
 // EOL status for the PHP badge
@@ -34,18 +34,18 @@ $mem_limit_b = wp_convert_hr_to_bytes($mem_limit);
 $mem_pct     = $mem_limit_b > 0 ? round($mem_used / $mem_limit_b * 100) : 0;
 
 // DB
-$db_version  = $wpdb->get_var('SELECT VERSION()') ?? '—';
+$db_version  = $wpdb->get_var('SELECT VERSION()') ?? '-';
 $db_size_raw = $wpdb->get_var($wpdb->prepare(
     "SELECT SUM(data_length + index_length) FROM information_schema.tables WHERE table_schema = %s",
     DB_NAME
 ));
-$db_size = $db_size_raw ? phpinfowp_fmt_bytes((int)$db_size_raw) : '—';
+$db_size = $db_size_raw ? phpinfowp_fmt_bytes((int)$db_size_raw) : '-';
 
 // cURL
-$curl_ver = function_exists('curl_version') ? (curl_version()['version'] ?? '—') : __('not loaded', 'phpinfo-wp');
+$curl_ver = function_exists('curl_version') ? (curl_version()['version'] ?? '-') : __('not loaded', 'phpinfo-wp');
 
 // Server
-$server_soft = $_SERVER['SERVER_SOFTWARE'] ?? '—';
+$server_soft = $_SERVER['SERVER_SOFTWARE'] ?? '-';
 ?>
 
 <div class="phpinfowp-info-page">
@@ -90,7 +90,7 @@ $server_soft = $_SERVER['SERVER_SOFTWARE'] ?? '—';
       </td></tr>
       <tr><td><?php _e('Debug Mode', 'phpinfo-wp'); ?></td>
           <td><?php if (defined('WP_DEBUG') && WP_DEBUG): ?>
-                <span style="color:#d63638;font-weight:600"><?php _e('ON', 'phpinfo-wp'); ?></span> — <?php _e('disable in production', 'phpinfo-wp'); ?>
+                <span style="color:#d63638;font-weight:600"><?php _e('ON', 'phpinfo-wp'); ?></span> - <?php _e('disable in production', 'phpinfo-wp'); ?>
               <?php else: ?>
                 <span style="color:#00a32a"><?php _e('Off', 'phpinfo-wp'); ?></span>
               <?php endif; ?></td></tr>
@@ -110,10 +110,10 @@ $server_soft = $_SERVER['SERVER_SOFTWARE'] ?? '—';
 
       <tr><th colspan="2" class="phpinfowp-info-section-head"><?php _e('Server', 'phpinfo-wp'); ?></th></tr>
       <tr><td><?php _e('Server Software', 'phpinfo-wp'); ?></td><td><?php echo esc_html($server_soft); ?></td></tr>
-      <tr><td><?php _e('Server Name', 'phpinfo-wp'); ?></td><td><?php echo esc_html($_SERVER['SERVER_NAME'] ?? '—'); ?></td></tr>
+      <tr><td><?php _e('Server Name', 'phpinfo-wp'); ?></td><td><?php echo esc_html($_SERVER['SERVER_NAME'] ?? '-'); ?></td></tr>
       <tr><td><?php _e('Document Root', 'phpinfo-wp'); ?></td><td><code><?php echo esc_html($_SERVER['DOCUMENT_ROOT'] ?? ABSPATH); ?></code></td></tr>
       <tr><td><?php _e('Operating System', 'phpinfo-wp'); ?></td><td><?php echo esc_html(PHP_OS_FAMILY . ' ' . php_uname('r')); ?></td></tr>
-      <tr><td><?php _e('Hostname', 'phpinfo-wp'); ?></td><td><?php echo esc_html(gethostname() ?: '—'); ?></td></tr>
+      <tr><td><?php _e('Hostname', 'phpinfo-wp'); ?></td><td><?php echo esc_html(gethostname() ?: '-'); ?></td></tr>
 
       <tr><th colspan="2" class="phpinfowp-info-section-head"><?php _e('Database', 'phpinfo-wp'); ?></th></tr>
       <tr><td><?php _e('MySQL Version', 'phpinfo-wp'); ?></td><td><?php echo esc_html($db_version); ?></td></tr>

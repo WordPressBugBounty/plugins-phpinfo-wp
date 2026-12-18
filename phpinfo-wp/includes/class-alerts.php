@@ -193,7 +193,7 @@ class Phpinfo_WP_Alerts {
         foreach ($problems as $cert) {
             $lines[] = $cert['days'] < 0
                 ? "  EXPIRED  {$cert['host']} (expired {$cert['expiry']})"
-                : "  EXPIRING {$cert['host']} — {$cert['days']} days left (expires {$cert['expiry']})";
+                : "  EXPIRING {$cert['host']} - {$cert['days']} days left (expires {$cert['expiry']})";
         }
 
         $count   = count($problems);
@@ -222,7 +222,7 @@ class Phpinfo_WP_Alerts {
         $lines[] = "PHP VERSION";
         $lines[] = "  PHP " . PHP_VERSION;
         if ($eol['status'] === 'eol') {
-            $lines[] = "  ⚠ End of life — upgrade immediately";
+            $lines[] = "  ⚠ End of life - upgrade immediately";
         } elseif ($eol['status'] === 'warning') {
             $lines[] = "  ⚠ EOL in {$eol['days']} days ({$eol['eol']})";
         } else {
@@ -272,7 +272,7 @@ class Phpinfo_WP_Alerts {
             }
         }
 
-        // Snapshots — any changes this week
+        // Snapshots - any changes this week
         $latest = Phpinfo_WP_Snapshots::get_latest();
         $prev   = $latest ? Phpinfo_WP_Snapshots::get_previous_to($latest->id) : null;
         if ($latest && $prev) {
@@ -282,7 +282,7 @@ class Phpinfo_WP_Alerts {
                 $lines[] = "CONFIG CHANGES SINCE LAST SNAPSHOT";
                 foreach (array_slice($diff, 0, 10) as $item) {
                     $lines[] = "  " . strtoupper($item['type']) . " {$item['key']}: "
-                             . ($item['old'] ?? '—') . " → " . ($item['new'] ?? '—');
+                             . ($item['old'] ?? '-') . " → " . ($item['new'] ?? '-');
                 }
             }
         }
@@ -291,10 +291,10 @@ class Phpinfo_WP_Alerts {
         $lines[] = str_repeat('─', 60);
         $lines[] = "View full dashboard: " . admin_url('admin.php?page=piwp');
 
-        self::send("Weekly health digest — " . get_bloginfo('name'), implode("\n", $lines));
+        self::send("Weekly health digest - " . get_bloginfo('name'), implode("\n", $lines));
     }
 
-    // Daily cron — runs all time-sensitive alert checks + auto-snapshot
+    // Daily cron - runs all time-sensitive alert checks + auto-snapshot
     public static function cron_daily(): void {
         if (!self::_pro()) return;
         
@@ -309,7 +309,7 @@ class Phpinfo_WP_Alerts {
         try { self::maybe_send_ssl(); } catch (\Throwable $e) {}
     }
 
-    // Weekly cron — strictly for reporting
+    // Weekly cron - strictly for reporting
     public static function cron_weekly(): void {
         if (!self::_pro()) return;
         try {

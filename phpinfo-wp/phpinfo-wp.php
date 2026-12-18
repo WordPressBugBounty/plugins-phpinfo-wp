@@ -2,8 +2,8 @@
 /*
 Plugin Name: phpinfo() WP
 Plugin URI:  https://phpinfowp.com
-Description: WordPress server health audit — PHP EOL timeline, config grader, security headers, SSL monitor, OPcache, error log, audit reports for clients. Free phpinfo viewer & .htaccess editor included.
-Version:     8.0.10
+Description: WordPress server health audit - PHP EOL timeline, config grader, security headers, SSL monitor, OPcache, error log, audit reports for clients. Free phpinfo viewer & .htaccess editor included.
+Version:     8.0.11
 Requires PHP: 7.3
 Author:      Exeebit
 Author URI:  https://phpinfowp.com
@@ -15,7 +15,7 @@ Domain Path: /languages
 
 defined('ABSPATH') or die('Unauthorized Access');
 
-define('PHPINFOWP_VERSION', '8.0.10');
+define('PHPINFOWP_VERSION', '8.0.11');
 define('PHPINFOWP_DIR',     plugin_dir_path(__FILE__));
 define('PHPINFOWP_URL',     plugin_dir_url(__FILE__));
 define('PHPINFOWP_SLUG_PREFIX', 'piwp');
@@ -91,7 +91,7 @@ class Phpinfo_wp {
         add_filter('plugin_action_links',         [$this, 'action_links'], 10, 2);
         add_filter('admin_body_class',            [$this, 'admin_body_class']);
         // When viewing a leaf page (e.g. Config Grader), highlight its group
-        // (Audit) in the WP submenu — the actual leaf <li> is CSS-hidden, so
+        // (Audit) in the WP submenu - the actual leaf <li> is CSS-hidden, so
         // without this nothing in the submenu appears active.
         add_filter('submenu_file',                [$this, 'fix_submenu_file']);
         // hovering Audit/Tools/Reports reveals all their leaf pages. Loaded
@@ -284,7 +284,7 @@ class Phpinfo_wp {
         add_submenu_page('piwp', 'Support', 'Support',
             'manage_options', 'piwp-support', [$this, 'view_support']);
 
-        // Hidden registrations — these slugs work as direct URLs (admin bar,
+        // Hidden registrations - these slugs work as direct URLs (admin bar,
         // dashboard widget, admin notices) but never appear in the sidebar.
         // Passing null as the parent is the WP-canonical way to register a
         // hidden admin page (supported since WP 5.3): the page is registered
@@ -326,7 +326,7 @@ class Phpinfo_wp {
         // natively highlights the toplevel + its submenu on every leaf
         // (parent_file/submenu_file filters were unreliable here). We hide
         // the extra <li>s from the visible sidebar via JS in render_sidebar_flyouts
-        // — only the 5 grouped items above stay visible.
+        // - only the 5 grouped items above stay visible.
         foreach ($hidden as [$slug, $title, $cb]) {
             add_submenu_page('piwp', $title, $title, 'manage_options', $slug, [$this, $cb]);
         }
@@ -378,7 +378,7 @@ class Phpinfo_wp {
     public function register_dashboard_widget(): void {
         wp_add_dashboard_widget(
             'phpinfowp_health',
-            'PHP Health — phpinfo() WP',
+            'PHP Health · phpinfo() WP',
             [$this, 'render_dashboard_widget'],
             null,
             null,
@@ -445,24 +445,19 @@ class Phpinfo_wp {
 
         switch ($eol['status']) {
             case 'eol':
-                $eol_color = '#d63638';
+                $eol_bg    = '#FEE2E2';
+                $eol_fg    = '#B91C1C';
+                $eol_label = __('End of Life', 'phpinfo-wp');
                 break;
             case 'warning':
-                $eol_color = '#dba617';
+                $eol_bg    = '#FEF3C7';
+                $eol_fg    = '#B45309';
+                $eol_label = __('Expiring Soon', 'phpinfo-wp');
                 break;
             default:
-                $eol_color = '#00a32a';
-                break;
-        }
-        switch ($eol['status']) {
-            case 'eol':
-                $eol_label = 'END OF LIFE';
-                break;
-            case 'warning':
-                $eol_label = 'EXPIRING SOON';
-                break;
-            default:
-                $eol_label = 'SUPPORTED';
+                $eol_bg    = '#DCFCE7';
+                $eol_fg    = '#15803D';
+                $eol_label = __('Supported', 'phpinfo-wp');
                 break;
         }
 
@@ -471,146 +466,143 @@ class Phpinfo_wp {
         $mem_used_fmt  = size_format($mem_used_raw);
         $mem_limit_fmt = ini_get('memory_limit');
         $mem_pct       = $mem_limit_raw > 0 ? min(100, round($mem_used_raw / $mem_limit_raw * 100)) : 0;
-        $mem_bar_color = $mem_pct > 85 ? '#d63638' : ($mem_pct > 65 ? '#dba617' : '#777BB3');
-        ?>
-        <div style="font-size:13px;line-height:1.6">
+        $mem_bar_color = $mem_pct > 85 ? '#DC2626' : ($mem_pct > 65 ? '#D97706' : '#5B609B');
 
-            <!-- PHP version + EOL -->
-            <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #f0f0f0">
-                <div>
-                    <span style="font-size:20px;font-weight:700;color:#1d2327">PHP <?php echo esc_html(PHP_VERSION); ?></span>
-                    <div style="font-size:11px;color:#666;margin-top:1px">EOL: <?php echo esc_html($eol['eol']); ?>
-                        <?php if ($eol['status'] !== 'eol'): ?>
-                            · <?php echo esc_html($eol['days']); ?> days
-                        <?php endif; ?>
+        $grade_summary    = $is_pro ? Phpinfo_WP_Config_Grader::run() : Phpinfo_WP_Config_Grader::summary();
+        $grade_score      = (int) ($grade_summary['score_controllable'] ?? ($grade_summary['score'] ?? 0));
+        $grade_letter     = $grade_summary['grade_controllable'] ?? ($grade_summary['grade'] ?? 'F');
+        $grade_score_raw  = (int) ($grade_summary['score'] ?? $grade_score);
+        $grade_letter_raw = $grade_summary['grade'] ?? $grade_letter;
+        $is_capped        = !empty($grade_summary['is_capped']);
+        $grade_eff        = $grade_summary['grade_effective'] ?? $grade_letter;
+        $score_eff        = (int) ($grade_summary['score_effective'] ?? $grade_score);
+        $widget_show_dual = ($grade_score !== $grade_score_raw);
+
+        $grade_display = $is_capped ? ($grade_eff . '*') : $grade_eff;
+        $grade_num     = $score_eff;
+        if ($grade_num >= 85) {
+            $grade_bg = '#DCFCE7';
+            $grade_fg = '#15803D';
+        } elseif ($grade_num >= 65) {
+            $grade_bg = '#FEF3C7';
+            $grade_fg = '#B45309';
+        } else {
+            $grade_bg = '#FEE2E2';
+            $grade_fg = '#B91C1C';
+        }
+        $widget_sub = $widget_show_dual ? sprintf(__('Server: %s', 'phpinfo-wp'), $grade_letter_raw) : '';
+        ?>
+        <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-variant-numeric:tabular-nums;color:#0F172A;margin:-4px 0;">
+
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0 12px;">
+                <div style="display:flex;align-items:center;gap:10px;">
+                    <span style="width:34px;height:34px;border-radius:9px;background:#EEF0F8;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">
+                        <img src="<?php echo esc_url(PHPINFOWP_URL . 'images/icon-purple.svg'); ?>" width="20" height="18" alt="">
+                    </span>
+                    <div>
+                        <div style="font-size:18px;font-weight:700;letter-spacing:-0.01em;line-height:1.2;color:#0F172A;">
+                            PHP <?php echo esc_html(PHP_VERSION); ?>
+                        </div>
+                        <div style="font-size:11.5px;color:#64748B;margin-top:2px;">
+                            SAPI: <?php echo esc_html(PHP_SAPI); ?>
+                            <?php if (!empty($eol['eol'])): ?>
+                                &middot; EOL <?php echo esc_html($eol['eol']); ?>
+                                <?php if ($eol['status'] !== 'eol' && $eol['days'] !== null): ?>
+                                    (<?php echo esc_html(number_format_i18n((int) $eol['days'])); ?>d)
+                                <?php endif; ?>
+                            <?php endif; ?>
+                        </div>
                     </div>
                 </div>
-                <span style="font-size:10px;font-weight:700;letter-spacing:.5px;padding:3px 8px;border-radius:3px;background:<?php echo $eol_color; ?>;color:#fff">
+                <span style="display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700;background:<?php echo esc_attr($eol_bg); ?>;color:<?php echo esc_attr($eol_fg); ?>;white-space:nowrap;">
+                    <span style="width:6px;height:6px;border-radius:50%;background:currentColor;"></span>
                     <?php echo esc_html($eol_label); ?>
                 </span>
             </div>
 
-            <!-- Memory -->
-            <div style="padding:10px 0;border-bottom:1px solid #f0f0f0">
-                <div style="display:flex;justify-content:space-between;margin-bottom:5px">
-                    <span style="color:#555">Memory</span>
-                    <span style="color:#333;font-weight:500"><?php echo esc_html($mem_used_fmt); ?> / <?php echo esc_html($mem_limit_fmt); ?></span>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">
+                <div style="padding:12px;border-radius:10px;background:#F8FAFC;border:1px solid #E2E8F0;">
+                    <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;">
+                        <span style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:#64748B;"><?php _e('Memory', 'phpinfo-wp'); ?></span>
+                        <span style="font-size:12px;font-weight:700;color:#0F172A;"><?php echo esc_html($mem_used_fmt); ?> / <?php echo esc_html($mem_limit_fmt); ?></span>
+                    </div>
+                    <div style="background:#E2E8F0;border-radius:999px;height:6px;overflow:hidden;">
+                        <div style="width:<?php echo (int) $mem_pct; ?>%;height:6px;background:<?php echo esc_attr($mem_bar_color); ?>;border-radius:999px;"></div>
+                    </div>
+                    <div style="font-size:11px;color:#64748B;margin-top:6px;"><?php echo (int) $mem_pct; ?>% <?php _e('of PHP limit used', 'phpinfo-wp'); ?></div>
                 </div>
-                <div style="background:#e0e0e0;border-radius:3px;height:6px;overflow:hidden">
-                    <div style="width:<?php echo $mem_pct; ?>%;height:6px;background:<?php echo $mem_bar_color; ?>;border-radius:3px;transition:width .3s"></div>
-                </div>
-            </div>
 
-            <?php
-            // Config grade — shown for everyone; free shows summary, Pro adds OPcache + SSL detail
-            $grade_summary = $is_pro
-                ? Phpinfo_WP_Config_Grader::run()
-                : Phpinfo_WP_Config_Grader::summary();
-            // Server Telemetry grade & score: letter and numeric score stay in mathematical agreement
-            $grade_score      = (int) ($grade_summary['score_controllable'] ?? ($grade_summary['score'] ?? 0));
-            $grade_letter     = $grade_summary['grade_controllable'] ?? ($grade_summary['grade'] ?? 'F');
-            $grade_score_raw  = (int) ($grade_summary['score'] ?? $grade_score);
-            $grade_letter_raw = $grade_summary['grade'] ?? $grade_letter;
-            $is_capped        = !empty($grade_summary['is_capped']);
-            $grade_eff        = $grade_summary['grade_effective'] ?? $grade_letter;
-            $score_eff        = (int) ($grade_summary['score_effective'] ?? $grade_score);
-            $widget_show_dual = ($grade_score !== $grade_score_raw);
-
-            if ($is_capped) {
-                $grade_display = $grade_eff . '*';
-                $grade_num     = $score_eff;
-                $grade_color   = ($score_eff >= 85) ? '#00a32a' : (($score_eff >= 70) ? '#dba617' : '#d63638');
-                $widget_title  = sprintf(
-                    __('Server Telemetry %1$s* (%2$d/100): Balanced average with host-locked settings. Site: %3$s (%4$d/100), Server: %5$s (%6$d/100)', 'phpinfo-wp'),
-                    $grade_eff, $score_eff, $grade_letter, $grade_score, $grade_letter_raw, $grade_score_raw
-                );
-            } else {
-                $grade_display = $grade_eff;
-                $grade_num     = $score_eff;
-                $grade_color   = ($grade_num >= 85) ? '#00a32a' : (($grade_num >= 60) ? '#dba617' : '#d63638');
-                $widget_title  = $widget_show_dual
-                    ? sprintf(__('Site: %1$s (%2$d/100). Server: %3$s (%4$d/100)', 'phpinfo-wp'), $grade_letter, $grade_score, $grade_letter_raw, $grade_score_raw)
-                    : sprintf(__('Server Telemetry: %1$s (%2$d/100)', 'phpinfo-wp'), $grade_letter, $grade_num);
-            }
-            $widget_sub = $widget_show_dual ? sprintf(__('server: %s', 'phpinfo-wp'), $grade_letter_raw) : '';
-            ?>
-            <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #f0f0f0">
-                <span style="color:#555"><?php _e('Config Grade', 'phpinfo-wp'); ?></span>
-                <a href="<?php echo esc_url(admin_url('admin.php?page=piwp-config-grader')); ?>" style="text-decoration:none;font-weight:700;font-size:16px;color:<?php echo $grade_color; ?>;text-align:right" title="<?php echo esc_attr($widget_title); ?>">
-                    <?php echo esc_html($grade_display); ?> <span style="font-size:11px;font-weight:400;color:#666"><?php echo (int)$grade_num; ?>/100</span>
-                    <?php if (!empty($widget_sub)): ?>
-                    <span style="font-size:10px;font-weight:400;color:#999;display:block;line-height:1.2"><?php echo esc_html($widget_sub); ?></span>
-                    <?php endif; ?>
+                <a href="<?php echo esc_url(admin_url('admin.php?page=piwp-config-grader')); ?>" style="display:block;text-decoration:none;padding:12px;border-radius:10px;background:#F8FAFC;border:1px solid #E2E8F0;">
+                    <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:#64748B;margin-bottom:6px;"><?php _e('Config Grade', 'phpinfo-wp'); ?></div>
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                        <span style="display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;padding:0 8px;border-radius:7px;font-size:14px;font-weight:800;background:<?php echo esc_attr($grade_bg); ?>;color:<?php echo esc_attr($grade_fg); ?>;">
+                            <?php echo esc_html($grade_display); ?>
+                        </span>
+                        <div style="text-align:right;">
+                            <div style="font-size:14px;font-weight:700;color:#0F172A;line-height:1.1;"><?php echo (int) $grade_num; ?>/100</div>
+                            <?php if ($widget_sub !== ''): ?>
+                                <div style="font-size:10.5px;color:#64748B;margin-top:2px;"><?php echo esc_html($widget_sub); ?></div>
+                            <?php endif; ?>
+                        </div>
+                    </div>
                 </a>
             </div>
 
             <?php if ($is_pro): ?>
-
-                <!-- OPcache -->
-                <?php if (Phpinfo_WP_OPcache::is_available()):
-                    $oc = Phpinfo_WP_OPcache::status();
-                    if ($oc && $oc['enabled'] && $oc['hit_rate'] !== null): ?>
-                <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #f0f0f0">
-                    <span style="color:#555">OPcache</span>
-                    <span style="font-weight:600;color:<?php echo $oc['hit_rate'] >= 90 ? '#00a32a' : ($oc['hit_rate'] >= 70 ? '#dba617' : '#d63638'); ?>">
-                        <?php echo esc_html($oc['hit_rate']); ?>% hit rate
-                    </span>
-                </div>
+                <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:12px;">
+                    <?php if (Phpinfo_WP_OPcache::is_available()):
+                        $oc = Phpinfo_WP_OPcache::status();
+                        if ($oc && $oc['enabled'] && $oc['hit_rate'] !== null): ?>
+                        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-radius:8px;background:#F8FAFC;border:1px solid #E2E8F0;font-size:12.5px;">
+                            <span style="color:#475569;font-weight:600;">OPcache</span>
+                            <span style="font-weight:700;color:<?php echo $oc['hit_rate'] >= 90 ? '#15803D' : ($oc['hit_rate'] >= 70 ? '#B45309' : '#B91C1C'); ?>;">
+                                <?php echo esc_html($oc['hit_rate']); ?>% hit rate
+                            </span>
+                        </div>
                     <?php endif; endif; ?>
 
-                <!-- SSL -->
-                <?php
-                $ssl_results = Phpinfo_WP_SSL::check_all();
-                $ssl_worst   = null;
-                foreach ($ssl_results as $r) {
-                    if (!empty($r['error'])) continue;
-                    if ($ssl_worst === null || $r['days'] < $ssl_worst['days']) $ssl_worst = $r;
-                }
-                if ($ssl_worst): ?>
-                <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #f0f0f0">
-                    <span style="color:#555">SSL <span style="font-size:11px;color:#999">(<?php echo esc_html($ssl_worst['host']); ?>)</span></span>
-                    <span style="font-weight:600;color:<?php echo esc_html(Phpinfo_WP_SSL::status_color($ssl_worst['status'])); ?>">
-                        <?php echo $ssl_worst['days'] < 0
-                            ? 'EXPIRED'
-                            : esc_html($ssl_worst['days']) . ' days'; ?>
-                    </span>
+                    <?php
+                    $ssl_results = Phpinfo_WP_SSL::check_all();
+                    $ssl_worst   = null;
+                    foreach ($ssl_results as $r) {
+                        if (!empty($r['error'])) continue;
+                        if ($ssl_worst === null || $r['days'] < $ssl_worst['days']) $ssl_worst = $r;
+                    }
+                    if ($ssl_worst): ?>
+                        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-radius:8px;background:#F8FAFC;border:1px solid #E2E8F0;font-size:12.5px;">
+                            <span style="color:#475569;font-weight:600;">SSL <span style="font-weight:400;color:#64748B;">(<?php echo esc_html($ssl_worst['host']); ?>)</span></span>
+                            <span style="font-weight:700;color:<?php echo esc_attr(Phpinfo_WP_SSL::status_color($ssl_worst['status'])); ?>;">
+                                <?php echo $ssl_worst['days'] < 0 ? 'EXPIRED' : esc_html($ssl_worst['days']) . ' days'; ?>
+                            </span>
+                        </div>
+                    <?php endif; ?>
                 </div>
-                <?php endif; ?>
-
             <?php else:
-                $upsell_lines = [];
+                $fails = (int) ($grade_summary['fails'] ?? 0);
                 if ($eol['status'] === 'eol') {
-                    $upsell_lines[] = sprintf('PHP %s reached end-of-life on %s. Pro scans every plugin for compatibility before you upgrade.', esc_html($eol['minor']), esc_html($eol['eol']));
-                } elseif ($eol['status'] === 'warning') {
-                    $upsell_lines[] = sprintf('PHP %s reaches EOL in %d days. Pro scans every plugin for compatibility before you upgrade.', esc_html($eol['minor']), (int)$eol['days']);
-                }
-                $fails = (int)($grade_summary['fails'] ?? 0);
-                if ($fails > 0) {
-                    $upsell_lines[] = sprintf('%d failing config check%s. Pro shows exactly what to change and where.', $fails, $fails === 1 ? '' : 's');
-                }
-                if (!$upsell_lines) {
-                    $upsell_lines[] = 'Track SSL expiry, scan security headers, monitor OPcache, and email yourself a weekly digest.';
+                    $callout = sprintf(__('PHP %s reached end-of-life on %s. Pro scans plugins for compatibility.', 'phpinfo-wp'), $eol['minor'], $eol['eol']);
+                } elseif ($fails > 0) {
+                    $callout = sprintf(_n('%d failing config check. Pro shows what to change and where.', '%d failing config checks. Pro shows what to change and where.', $fails, 'phpinfo-wp'), $fails);
+                } else {
+                    $callout = __('Track SSL expiry, security headers, OPcache, and weekly digests with Pro.', 'phpinfo-wp');
                 }
             ?>
-                <div style="padding:12px 0 8px 0;border-bottom:1px solid #f0f0f0">
-                    <?php foreach ($upsell_lines as $line): ?>
-                        <div style="font-size:12px;color:#555;margin-bottom:6px;line-height:1.5">▸ <?php echo esc_html( $line ); ?></div>
-                    <?php endforeach; ?>
-                    <a href="https://phpinfowp.com/pricing" target="_blank" style="display:inline-block;margin-top:6px;color:#777BB3;font-weight:600;text-decoration:none">
-                        Upgrade to Pro &rarr;
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:10px;background:#EEF0F8;border:1px solid #D7DCF0;margin-bottom:12px;">
+                    <span style="font-size:12px;color:#3B3F6E;line-height:1.4;font-weight:500;"><?php echo esc_html($callout); ?></span>
+                    <a href="https://phpinfowp.com/pricing" target="_blank" rel="noopener" style="background:#5B609B;color:#fff;padding:5px 11px;border-radius:7px;font-size:11.5px;font-weight:600;text-decoration:none;white-space:nowrap;flex-shrink:0;">
+                        <?php _e('Upgrade to Pro →', 'phpinfo-wp'); ?>
                     </a>
                 </div>
-
             <?php endif; ?>
 
-            <!-- Footer link -->
-            <div style="padding-top:10px;display:flex;gap:12px;font-size:12px;flex-wrap:wrap">
-                <a href="<?php echo esc_url(admin_url('admin.php?page=piwp-viewer')); ?>">Full phpinfo →</a>
-                <a href="<?php echo esc_url(admin_url('admin.php?page=piwp-eol')); ?>">PHP EOL</a>
-                <a href="<?php echo esc_url(admin_url('admin.php?page=piwp-config-grader')); ?>">Config Grader</a>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;padding-top:4px;">
+                <a href="<?php echo esc_url(admin_url('admin.php?page=piwp')); ?>" style="padding:5px 10px;border-radius:7px;background:#F1F5F9;color:#334155;font-size:12px;font-weight:600;text-decoration:none;"><?php _e('Overview', 'phpinfo-wp'); ?></a>
+                <a href="<?php echo esc_url(admin_url('admin.php?page=piwp-viewer')); ?>" style="padding:5px 10px;border-radius:7px;background:#F1F5F9;color:#334155;font-size:12px;font-weight:600;text-decoration:none;"><?php _e('phpinfo()', 'phpinfo-wp'); ?></a>
+                <a href="<?php echo esc_url(admin_url('admin.php?page=piwp-eol')); ?>" style="padding:5px 10px;border-radius:7px;background:#F1F5F9;color:#334155;font-size:12px;font-weight:600;text-decoration:none;"><?php _e('PHP EOL', 'phpinfo-wp'); ?></a>
+                <a href="<?php echo esc_url(admin_url('admin.php?page=piwp-config-grader')); ?>" style="padding:5px 10px;border-radius:7px;background:#F1F5F9;color:#334155;font-size:12px;font-weight:600;text-decoration:none;"><?php _e('Config Grader', 'phpinfo-wp'); ?></a>
                 <?php if ($is_pro): ?>
-                    <a href="<?php echo esc_url(admin_url('admin.php?page=piwp-report')); ?>">Audit Report</a>
-                    <a href="<?php echo esc_url(admin_url('admin.php?page=piwp-alerts')); ?>">Alerts</a>
+                    <a href="<?php echo esc_url(admin_url('admin.php?page=piwp-report')); ?>" style="padding:5px 10px;border-radius:7px;background:#F1F5F9;color:#334155;font-size:12px;font-weight:600;text-decoration:none;"><?php _e('Audit Report', 'phpinfo-wp'); ?></a>
+                    <a href="<?php echo esc_url(admin_url('admin.php?page=piwp-alerts')); ?>" style="padding:5px 10px;border-radius:7px;background:#F1F5F9;color:#334155;font-size:12px;font-weight:600;text-decoration:none;"><?php _e('Alerts', 'phpinfo-wp'); ?></a>
                 <?php endif; ?>
             </div>
 
@@ -640,7 +632,7 @@ class Phpinfo_wp {
         }
     }
 
-    // EOL notice — free feature, only on plugin admin pages
+    // EOL notice - free feature, only on plugin admin pages
     public function eol_admin_notice(): void {
         if (!class_exists('Phpinfo_WP_Admin_Nav') || !Phpinfo_WP_Admin_Nav::is_plugin_page()) return;
         Phpinfo_WP_EOL::admin_notice();
@@ -769,7 +761,7 @@ body.folded #toplevel_page_piwp .phpinfowp-wpnav-flyout { display: none !importa
 }
 FLYOUT;
 
-        // Attach to WP's built-in common stylesheet — always loaded.
+        // Attach to WP's built-in common stylesheet - always loaded.
         wp_add_inline_style('common', $css);
     }
 
@@ -825,7 +817,7 @@ FLYOUT;
         }
         ?>
         <style id="phpinfowp-wpnav-flyout-css">
-        /* Duplicate of enqueue_sidebar_css — kept as fallback for edge cases
+        /* Duplicate of enqueue_sidebar_css - kept as fallback for edge cases
            where admin_enqueue_scripts didn't fire (e.g. mu-plugin conflicts).
            The browser deduplicates identical declarations, so no harm. */
         <?php
@@ -851,7 +843,7 @@ FLYOUT;
             if (!root) return;
             // Hide every submenu <li> that isn't one of the 5 visible group items.
             // The leaf pages are registered as real submenus (so WP highlights the
-            // toplevel natively) — we just suppress them in the sidebar list.
+            // toplevel natively) - we just suppress them in the sidebar list.
             var visible = ['piwp','piwp-performance','piwp-audit','piwp-tools','piwp-reports','piwp-license','piwp-support'];
             root.querySelectorAll('.wp-submenu li > a').forEach(function(a) {
                 var href = a.getAttribute('href') || '';
@@ -940,8 +932,8 @@ FLYOUT;
     }
 
     // Body classes for layout:
-    //   .phpinfowp-page         — on every plugin admin page (topbar + margins)
-    //   .phpinfowp-has-sidenav  — only on grouped pages (Audit/Tools/Reports)
+    //   .phpinfowp-page         - on every plugin admin page (topbar + margins)
+    //   .phpinfowp-has-sidenav  - only on grouped pages (Audit/Tools/Reports)
     public function admin_body_class($classes = ''): string {
         $classes = (string) $classes;
         if ($this->is_plugin_page()) {
@@ -955,7 +947,7 @@ FLYOUT;
 
     // Highlight the correct group submenu item (Audit/Tools/Reports) when on
     // any of its leaf pages. Returning the group's slug tells WP which
-    // submenu <li> to mark current. ?string in/out — WP can pass null.
+    // submenu <li> to mark current. ?string in/out - WP can pass null.
     public function fix_submenu_file(?string $submenu_file): ?string {
         $page = sanitize_key($_GET['page'] ?? '');
         $info = Phpinfo_WP_Admin_Nav::find($page);
@@ -1050,7 +1042,7 @@ FLYOUT;
         $is_pro = Phpinfo_WP_License::is_valid();
         if ($is_pro) {
             return sprintf(
-                '<span>%s<strong>%s</strong> — <span style="color:#00a32a;font-weight:600;">&#10003; %s</span> %s · <a href="%s" target="_blank" rel="noopener" style="color:#777BB3;text-decoration:none;font-weight:500;">%s</a></span>',
+                '<span>%s<strong>%s</strong> - <span style="color:#00a32a;font-weight:600;">&#10003; %s</span> %s · <a href="%s" target="_blank" rel="noopener" style="color:#777BB3;text-decoration:none;font-weight:500;">%s</a></span>',
                 $logo_img,
                 esc_html__('phpinfo() WP Pro', 'phpinfo-wp'),
                 esc_html__('Active & Protected:', 'phpinfo-wp'),
@@ -1061,7 +1053,7 @@ FLYOUT;
         }
 
         return sprintf(
-            '<span>%s<strong><a href="%s" target="_blank" rel="noopener" style="color:#777BB3;font-weight:700;text-decoration:none;">%s</a></strong> — %s %s <a href="%s" target="_blank" rel="noopener" style="display:inline-block;margin-left:8px;background:#777BB3;color:#fff;padding:3px 10px;border-radius:4px;font-size:11.5px;font-weight:700;text-decoration:none;letter-spacing:0.2px;box-shadow:0 1px 2px rgba(119,123,179,0.25);">%s &rarr;</a></span>',
+            '<span>%s<strong><a href="%s" target="_blank" rel="noopener" style="color:#777BB3;font-weight:700;text-decoration:none;">%s</a></strong> - %s %s <a href="%s" target="_blank" rel="noopener" style="display:inline-block;margin-left:8px;background:#777BB3;color:#fff;padding:3px 10px;border-radius:4px;font-size:11.5px;font-weight:700;text-decoration:none;letter-spacing:0.2px;box-shadow:0 1px 2px rgba(119,123,179,0.25);">%s &rarr;</a></span>',
             $logo_img,
             'https://phpinfowp.com/pricing',
             esc_html__('phpinfo() WP Pro', 'phpinfo-wp'),
@@ -1096,7 +1088,7 @@ FLYOUT;
         wp_clear_scheduled_hook('phpinfowp_weekly_maintenance');
         wp_clear_scheduled_hook('phpinfowp_daily_monitoring');
         wp_clear_scheduled_hook('phpinfowp_deferred_health_check');
-        // Clean up safemode artifacts — leaving an orphaned mu-plugin behind
+        // Clean up safemode artifacts - leaving an orphaned mu-plugin behind
         // could keep filtering plugins even after this one is gone.
         // Skip uninstalling mu-plugin on deactivate for multisite, since other subsites may need it.
         // (It gets removed globally on uninstall).

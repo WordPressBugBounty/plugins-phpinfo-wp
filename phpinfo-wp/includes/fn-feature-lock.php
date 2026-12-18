@@ -73,7 +73,7 @@ function phpinfowp_render_feature_lock(array $args = []): void {
                 <?php endforeach; ?>
             </div>
             <p style="margin:-16px 0 20px;font-size:12px;color:#888;font-style:italic;">
-                <?php _e('↑ Sample data — unlock to see your real numbers', 'phpinfo-wp'); ?>
+                <?php _e('↑ Sample data - unlock to see your real numbers', 'phpinfo-wp'); ?>
             </p>
             <?php endif; ?>
 
@@ -87,7 +87,7 @@ function phpinfowp_render_feature_lock(array $args = []): void {
                        font-size:14px;font-weight:600;text-decoration:none;
                        box-sizing:border-box;
                    ">
-                    <?php printf(__('Unlock %s — from $39/yr', 'phpinfo-wp'), esc_html($feature)); ?>
+                    <?php printf(__('Unlock %s - from $39/yr', 'phpinfo-wp'), esc_html($feature)); ?>
                 </a>
                 <a href="<?php echo esc_url($lic_url); ?>"
                    style="font-size:12.5px;color:#777;text-decoration:underline;">

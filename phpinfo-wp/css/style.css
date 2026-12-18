@@ -1,5 +1,5 @@
 /* =========================================================
-   phpinfo() page — override phpinfo's own dated CSS
+   phpinfo() page - override phpinfo's own dated CSS
    ========================================================= */
 
 /* Strip phpinfo's default table width, re-lay it out cleanly */
@@ -393,7 +393,7 @@ html {
 }
 
 /* =========================================================
-   Design system — shared across all pages
+   Design system - shared across all pages
    ========================================================= */
 
 /* Fix WP 7.x overriding dashicons color and alignment inside buttons */
@@ -1742,7 +1742,7 @@ body.phpinfowp-page .button.phpinfowp-btn-danger:active,
 }
 
 /* =========================================================
-   phpinfo page — search toolbar
+   phpinfo page - search toolbar
    ========================================================= */
 .phpinfowp-toolbar {
   display: flex;
@@ -1958,7 +1958,7 @@ body.phpinfowp-page .button.phpinfowp-btn-danger:active,
    Activity Log
    ========================================================= */
 /* .phpinfowp-log-page composes with .phpinfowp-pro-page for consistent
-   width and top-padding — no overrides needed here. */
+   width and top-padding - no overrides needed here. */
 
 .phpinfowp-log-controls {
   display: flex;
@@ -2276,7 +2276,7 @@ body.phpinfowp-page .button.phpinfowp-btn-danger:active,
 }
 
 /* =========================================================
-   Topbar (Elementor-style header) — every plugin page
+   Topbar (Elementor-style header) - every plugin page
    ========================================================= */
 .phpinfowp-topbar {
   display: none;
@@ -2397,7 +2397,7 @@ body.phpinfowp-page .phpinfowp-topbar {
 }
 
 /* =========================================================
-   Secondary sidebar — Audit / Tools / Reports
+   Secondary sidebar - Audit / Tools / Reports
    Layout: an absolutely-positioned column on the left of #wpbody-content,
    sitting below the topbar. body.phpinfowp-has-sidenav pushes content right.
    ========================================================= */
@@ -2758,7 +2758,7 @@ body.phpinfowp-has-sidenav #wpfooter {
 }
 
 /* =========================================================
-   Security Headers — row cards
+   Security Headers - row cards
    ========================================================= */
 .phpinfowp-sec-rows {
   display: flex;
@@ -2874,7 +2874,7 @@ body.phpinfowp-has-sidenav #wpfooter {
 }
 
 /* =========================================================
-   Config Grader — section + check cards
+   Config Grader - section + check cards
    ========================================================= */
 
 /* ----- Context banner: what we tuned the recommendations for ----- */
@@ -3227,7 +3227,7 @@ a.phpinfowp-cg-chip-php:hover {
 }
 
 /* =========================================================
-   Extension page — heading count badge
+   Extension page - heading count badge
    ========================================================= */
 .phpinfowp-ext-heading-count {
   display: inline-flex;
@@ -3283,7 +3283,7 @@ a.phpinfowp-cg-chip-php:hover {
   outline: none;
 }
 
-/* Vertically center the dashicon against the button label — inline
+/* Vertically center the dashicon against the button label - inline
    vertical-align:middle leaves the 20px glyph sitting low, so use flex. */
 .phpinfowp-compat-controls .button {
   display: inline-flex;
@@ -4474,7 +4474,7 @@ a.phpinfowp-cg-chip-php:hover {
     break-inside: avoid;
   }
 
-  /* Don't force the page break before "Top actions" in print — modern browsers
+  /* Don't force the page break before "Top actions" in print - modern browsers
      handle this gracefully with break-inside above. The forced break was for
      A4 layout but it can leave a near-empty page 1 on shorter reports. */
   .phpinfowp-report-h-page2 {
@@ -4504,7 +4504,7 @@ a.phpinfowp-cg-chip-php:hover {
   .phpinfowp-page-header,
   .phpinfowp-pro-page>h1,
   .phpinfowp-pro-page>.phpinfowp-pro-badge,
-  /* Plugin's own chrome — top bar with breadcrumb + Pro badge,
+  /* Plugin's own chrome - top bar with breadcrumb + Pro badge,
      and the per-group sidebar nav rendered inside the page body. */
   .phpinfowp-topbar,
   .phpinfowp-side-nav,
@@ -4516,7 +4516,7 @@ a.phpinfowp-cg-chip-php:hover {
      top of the page with no left margin from the admin sidebar.
      The trailing selector overrides body.phpinfowp-has-sidenav, which adds
      260px of left padding to make room for the absolutely-positioned plugin
-     side nav — that nav is hidden above, so the gutter must collapse too. */
+     side nav - that nav is hidden above, so the gutter must collapse too. */
   html,
   body,
   #wpwrap,
@@ -4585,7 +4585,7 @@ a.phpinfowp-cg-chip-php:hover {
     page-break-after: avoid;
   }
 
-  /* Force backgrounds and colors to actually print — Chrome strips them
+  /* Force backgrounds and colors to actually print - Chrome strips them
      by default unless you opt into the exact color profile. */
   *,
   *::before,
@@ -6122,7 +6122,7 @@ table.phpinfowp-compare {
 }
 
 
-/* Notice Isolation — suppress top-level 3rd-party theme & plugin banners on phpinfo() WP pages */
+/* Notice Isolation - suppress top-level 3rd-party theme & plugin banners on phpinfo() WP pages */
 body.phpinfowp-page #wpbody-content>.notice:not([class*="phpinfowp"]):not([class*="piwp"]):not(.inline),
 body.phpinfowp-page #wpbody-content>.updated:not([class*="phpinfowp"]):not([class*="piwp"]):not(.inline),
 body.phpinfowp-page #wpbody-content>.error:not([class*="phpinfowp"]):not([class*="piwp"]):not(.inline),
@@ -6639,7 +6639,7 @@ select {
 }
 
 /* =========================================================
-   Live Scanning Banner — Fast Scans (2-8s)
+   Live Scanning Banner - Fast Scans (2-8s)
    ========================================================= */
 
 .phpinfowp-scan-banner {

@@ -2,7 +2,7 @@
 defined('ABSPATH') or die('Unauthorized Access');
 
 /**
- * Update History — persistent log of plugin, theme, and core updates.
+ * Update History - persistent log of plugin, theme, and core updates.
  */
 class Phpinfo_WP_Update_History {
 
@@ -81,7 +81,7 @@ class Phpinfo_WP_Update_History {
                 $entries = self::record_core_update();
                 break;
             default:
-                return; // translations, etc. — not tracked
+                return; // translations, etc. - not tracked
         }
 
         if (empty($entries)) return;
@@ -536,7 +536,7 @@ class Phpinfo_WP_Update_History {
         $detail_url = admin_url('admin.php?page=piwp-update-audit');
 
         echo '<div class="notice notice-warning is-dismissible piwp-notice">';
-        echo '<p><strong>' . esc_html__('Update Guard — Post-Update Health Check:', 'phpinfo-wp') . '</strong></p>';
+        echo '<p><strong>' . esc_html__('Update Guard - Post-Update Health Check:', 'phpinfo-wp') . '</strong></p>';
         echo '<ul style="margin:0 0 8px 16px;list-style:disc">';
         foreach ($alerts as $a) {
             echo '<li>';
@@ -934,7 +934,7 @@ class Phpinfo_WP_Update_History {
         }
 
         $ver = $snapshots[$slug]['from_version'] ?? '';
-        $detail = $reason . ($ver ? ' — restored to v' . $ver : '');
+        $detail = $reason . ($ver ? ' - restored to v' . $ver : '');
         self::log_rollback_event($slug, 'rollback_success', $detail);
         self::notify_admin_rollback($slug, $reason, true);
 
@@ -990,7 +990,7 @@ class Phpinfo_WP_Update_History {
         if ($admin_email) {
             $subject = $success
                 ? sprintf(__('[phpinfo() WP] Auto-rollback executed for %s', 'phpinfo-wp'), $slug)
-                : sprintf(__('[phpinfo() WP] Update problem detected for %s — rollback failed', 'phpinfo-wp'), $slug);
+                : sprintf(__('[phpinfo() WP] Update problem detected for %s - rollback failed', 'phpinfo-wp'), $slug);
             $body = $success
                 ? sprintf("The update to \"%s\" caused an issue and was rolled back automatically.\n\nReason: %s\n\nNote: Files have been restored to the previous version. If the update executed database migrations, those require manual review.", $slug, $reason)
                 : sprintf("A problem was detected after updating \"%s\", but automatic rollback could not complete.\n\nReason: %s\n\nPlease check your site immediately.", $slug, $reason);

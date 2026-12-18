@@ -6,7 +6,7 @@ global $wpdb;
 
 $is_pro = Phpinfo_WP_License::is_valid();
 
-// 1. Config Grader Telemetry — using run() to obtain real checks
+// 1. Config Grader Telemetry - using run() to obtain real checks
 $full_grader = class_exists('Phpinfo_WP_Config_Grader') ? Phpinfo_WP_Config_Grader::run() : [];
 $grader_summary = class_exists('Phpinfo_WP_Config_Grader') ? Phpinfo_WP_Config_Grader::summary() : [];
 
@@ -106,10 +106,10 @@ if (stripos($web_server, 'litespeed') !== false) {
 $db_version = $wpdb->get_var('SELECT VERSION()') ?? 'MySQL';
 $db_software = (stripos($db_version, 'mariadb') !== false) ? 'MariaDB ' . explode('-', $db_version)[0] : 'MySQL ' . explode('-', $db_version)[0];
 $wp_core_version = get_bloginfo('version');
-$max_exec = ini_get('max_execution_time') ? ini_get('max_execution_time') . 's' : '—';
-$upload_max = ini_get('upload_max_filesize') ?: '—';
-$post_max = ini_get('post_max_size') ?: '—';
-$max_vars = ini_get('max_input_vars') ? number_format((int)ini_get('max_input_vars')) : '—';
+$max_exec = ini_get('max_execution_time') ? ini_get('max_execution_time') . 's' : '-';
+$upload_max = ini_get('upload_max_filesize') ?: '-';
+$post_max = ini_get('post_max_size') ?: '-';
+$max_vars = ini_get('max_input_vars') ? number_format((int)ini_get('max_input_vars')) : '-';
 
 // 5. Database Autoload Telemetry
 $db_stats = class_exists('Phpinfo_WP_DB_Health') ? Phpinfo_WP_DB_Health::autoload_size() : ['total_kb' => 0, 'bytes' => 0];
@@ -121,8 +121,8 @@ $db_color = $db_kb > 800 ? '#dc2626' : ($db_kb > 400 ? '#d97706' : '#16a34a');
 $db_status_text = $db_kb > 800 ? __('High TTFB Impact', 'phpinfo-wp') : ($db_kb > 400 ? __('Moderate Size', 'phpinfo-wp') : __('Optimal (<400 KB)', 'phpinfo-wp'));
 
 $db_size_info = class_exists('Phpinfo_WP_DB_Health') ? Phpinfo_WP_DB_Health::db_size() : [];
-$total_db_size_fmt = isset($db_size_info['total']) ? size_format($db_size_info['total']) : '—';
-$table_count = isset($db_size_info['tables']) ? (int) $db_size_info['tables'] : '—';
+$total_db_size_fmt = isset($db_size_info['total']) ? size_format($db_size_info['total']) : '-';
+$table_count = isset($db_size_info['tables']) ? (int) $db_size_info['tables'] : '-';
 
 // 6. Outbound API Telemetry
 $api_stats = class_exists('Phpinfo_WP_API_Monitor') ? Phpinfo_WP_API_Monitor::get_stats() : [];
@@ -174,7 +174,7 @@ if (!empty($full_grader['checks'])) {
                 'type'     => 'danger',
                 'icon'     => 'dashicons-warning',
                 'title'    => sprintf(__('PHP Directive Risk: %s', 'phpinfo-wp'), esc_html($c['label'] ?? $key)),
-                'desc'     => sprintf(__('Current: "%s" (Target: %s) — %s', 'phpinfo-wp'), esc_html($c['value'] ?? ''), esc_html($c['target_label'] ?? ''), esc_html($c['note'] ?? '')),
+                'desc'     => sprintf(__('Current: "%s" (Target: %s) - %s', 'phpinfo-wp'), esc_html($c['value'] ?? ''), esc_html($c['target_label'] ?? ''), esc_html($c['note'] ?? '')),
                 'link'     => admin_url('admin.php?page=piwp-config-grader'),
                 'link_lbl' => $link_lbl,
             ];
@@ -239,7 +239,7 @@ if (count($triage_items) < 3 && !empty($full_grader['checks'])) {
                 'type'     => 'warning',
                 'icon'     => 'dashicons-info',
                 'title'    => sprintf(__('Optimization Tip: %s', 'phpinfo-wp'), esc_html($c['label'] ?? $key)),
-                'desc'     => sprintf(__('Current: "%s" (Target: %s) — %s', 'phpinfo-wp'), esc_html($c['value'] ?? ''), esc_html($c['target_label'] ?? ''), esc_html($c['note'] ?? '')),
+                'desc'     => sprintf(__('Current: "%s" (Target: %s) - %s', 'phpinfo-wp'), esc_html($c['value'] ?? ''), esc_html($c['target_label'] ?? ''), esc_html($c['note'] ?? '')),
                 'link'     => admin_url('admin.php?page=piwp-config-grader'),
                 'link_lbl' => $link_lbl,
             ];
@@ -255,7 +255,7 @@ if (count($triage_items) < 3 && !empty($full_grader['cross'])) {
             'type'     => 'warning',
             'icon'     => 'dashicons-randomize',
             'title'    => sprintf(__('Consistency Issue: %s', 'phpinfo-wp'), esc_html($x['label'] ?? '')),
-            'desc'     => sprintf(__('%s — Fix: %s', 'phpinfo-wp'), esc_html($x['reason'] ?? ''), esc_html($x['fix'] ?? '')),
+            'desc'     => sprintf(__('%s - Fix: %s', 'phpinfo-wp'), esc_html($x['reason'] ?? ''), esc_html($x['fix'] ?? '')),
             'link'     => admin_url('admin.php?page=piwp-config-grader&tab=consistency'),
             'link_lbl' => __('Review', 'phpinfo-wp'),
         ];
@@ -478,7 +478,7 @@ if ($is_pro && empty($triage_items) && $is_capped && (int)$locked_n > 0) {
                                 <div style="display:inline-flex; align-items:center; justify-content:center; width:36px; height:36px; border-radius:50%; background:#eef2ff; margin-bottom:10px;">
                                     <span class="dashicons dashicons-lock" style="font-size:18px; width:18px; height:18px; color:#6366f1;"></span>
                                 </div>
-                                <p style="margin:0 0 4px; font-size:13.5px; font-weight:800; color:#0f172a;"><?php _e('Full Server Audit — Pro Only', 'phpinfo-wp'); ?></p>
+                                <p style="margin:0 0 4px; font-size:13.5px; font-weight:800; color:#0f172a;"><?php _e('Full Server Audit - Pro Only', 'phpinfo-wp'); ?></p>
                                 <p style="margin:0 0 12px; font-size:12px; color:#64748b; line-height:1.5;"><?php _e('Unlock the complete dual-track audit: see your server&#39;s real configuration score alongside your site-level score, with actionable server-level recommendations.', 'phpinfo-wp'); ?></p>
                                 <a href="https://phpinfowp.com/pricing" target="_blank" rel="noopener" class="button" style="background:#6366f1; border-color:#4f46e5; color:#fff; font-weight:700; font-size:12px; height:32px; line-height:30px; padding:0 16px; border-radius:6px; text-decoration:none; display:inline-block;">
                                     <span class="dashicons dashicons-star-filled" style="font-size:13px; width:13px; height:13px; color:#fbbf24; margin-right:4px; vertical-align:middle;"></span>
@@ -615,7 +615,7 @@ if ($is_pro && empty($triage_items) && $is_capped && (int)$locked_n > 0) {
                         <span class="dashicons dashicons-lock"></span>
                     </div>
                     <strong class="phpinfowp-pct-title"><?php _e('Security Triage & Priority Alerts', 'phpinfo-wp'); ?></strong>
-                    <p class="phpinfowp-pct-desc"><?php _e('Automatically surface your top PHP security risks, config inconsistencies, and overdue background tasks — ranked by severity with one-click remediation.', 'phpinfo-wp'); ?></p>
+                    <p class="phpinfowp-pct-desc"><?php _e('Automatically surface your top PHP security risks, config inconsistencies, and overdue background tasks - ranked by severity with one-click remediation.', 'phpinfo-wp'); ?></p>
                     <a href="https://phpinfowp.com/pricing" target="_blank" rel="noopener" class="button" style="background:#6366f1; border-color:#4f46e5; color:#fff; font-weight:700; font-size:12px; margin-top:4px; text-decoration:none;">
                         <span class="dashicons dashicons-star-filled" style="font-size:13px; width:13px; height:13px; color:#fbbf24; margin-right:4px; vertical-align:middle;"></span>
                         <?php _e('Upgrade to Pro &rarr;', 'phpinfo-wp'); ?>
@@ -852,7 +852,7 @@ if ($is_pro && empty($triage_items) && $is_capped && (int)$locked_n > 0) {
                             <span class="dashicons dashicons-lock"></span>
                         </div>
                         <strong class="phpinfowp-pct-title"><?php _e('WP-Cron Queue Inspector', 'phpinfo-wp'); ?></strong>
-                        <p class="phpinfowp-pct-desc"><?php _e('See all scheduled events, detect overdue cron jobs, spot orphaned callbacks, and monitor upcoming tasks — with health alerts when jobs go missing.', 'phpinfo-wp'); ?></p>
+                        <p class="phpinfowp-pct-desc"><?php _e('See all scheduled events, detect overdue cron jobs, spot orphaned callbacks, and monitor upcoming tasks - with health alerts when jobs go missing.', 'phpinfo-wp'); ?></p>
                     </div>
                 <?php endif; ?>
             </div>

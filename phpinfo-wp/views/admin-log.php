@@ -319,7 +319,7 @@ $nonce = wp_create_nonce('phpinfowp_activity_log_nonce');
                                     <?php _e('View', 'phpinfo-wp'); ?>
                                 </button>
                             <?php else: ?>
-                                <span style="color:#cbd5e1;">—</span>
+                                <span style="color:#cbd5e1;">-</span>
                             <?php endif; ?>
                         </td>
                     </tr>

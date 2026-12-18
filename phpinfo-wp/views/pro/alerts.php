@@ -24,13 +24,13 @@ if ($is_pro && isset($_POST['phpinfowp_test_alert']) && check_admin_referer('php
     $sent = wp_mail($to, '[phpinfo() WP] Test alert', "This is a test alert from phpinfo() WP Pro.\nSite: {$site}");
     
     $to_list = implode(', ', $to);
-    $message  = $sent ? 'Test email sent to ' . esc_html($to_list) : 'wp_mail() failed — check your mail configuration.';
+    $message  = $sent ? 'Test email sent to ' . esc_html($to_list) : 'wp_mail() failed - check your mail configuration.';
     $msg_type = $sent ? 'success' : 'error';
 }
 
 if ($is_pro && isset($_POST['phpinfowp_test_webhook']) && check_admin_referer('phpinfowp_alerts_nonce')) {
     $ok = Phpinfo_WP_Alerts::send_webhook('Webhook test', 'This is a webhook test from phpinfo() WP Pro.');
-    $message  = $ok ? 'Webhook payload delivered successfully.' : 'Webhook delivery failed — check the URL and provider settings.';
+    $message  = $ok ? 'Webhook payload delivered successfully.' : 'Webhook delivery failed - check the URL and provider settings.';
     $msg_type = $ok ? 'success' : 'error';
 }
 
@@ -190,11 +190,11 @@ $next_cron = wp_next_scheduled('phpinfowp_weekly_maintenance');
                         <fieldset>
                             <label style="display:block;margin-bottom:8px">
                                 <input type="checkbox" name="eol_warning" value="1" <?php checked($s['eol_warning']); ?>>
-                                <strong><?php _e('PHP EOL warning', 'phpinfo-wp'); ?></strong> — <?php _e('Warn within 90 days of active/security support end', 'phpinfo-wp'); ?>
+                                <strong><?php _e('PHP EOL warning', 'phpinfo-wp'); ?></strong> - <?php _e('Warn within 90 days of active/security support end', 'phpinfo-wp'); ?>
                             </label>
                             <label style="display:block;margin-bottom:8px">
                                 <input type="checkbox" name="config_change" value="1" <?php checked($s['config_change']); ?>>
-                                <strong><?php _e('Config drift', 'phpinfo-wp'); ?></strong> — <?php _e('Alert when critical php.ini directives change unexpectedly', 'phpinfo-wp'); ?>
+                                <strong><?php _e('Config drift', 'phpinfo-wp'); ?></strong> - <?php _e('Alert when critical php.ini directives change unexpectedly', 'phpinfo-wp'); ?>
                             </label>
                             <label style="display:block;margin-bottom:8px">
                                 <input type="checkbox" name="opcache_low" value="1" <?php checked($s['opcache_low']); ?>>
@@ -209,10 +209,10 @@ $next_cron = wp_next_scheduled('phpinfowp_weekly_maintenance');
                             <label style="display:block;margin-bottom:0">
                                 <?php $can_digest = Phpinfo_WP_License::is_unlimited(); ?>
                                 <input type="checkbox" name="weekly_digest" value="1" <?php checked($s['weekly_digest'] && $can_digest); ?> <?php disabled(!$can_digest); ?>>
-                                <strong><?php _e('Weekly health digest', 'phpinfo-wp'); ?></strong> — <?php _e('Send a weekly summary email with score, EOL status, and log summary', 'phpinfo-wp'); ?>
+                                <strong><?php _e('Weekly health digest', 'phpinfo-wp'); ?></strong> - <?php _e('Send a weekly summary email with score, EOL status, and log summary', 'phpinfo-wp'); ?>
                                 <?php if (!$can_digest): ?>
                                     <span style="display:inline-block;margin-left:6px;padding:1px 6px;border-radius:3px;background:#777BB3;color:#fff;font-size:10px;font-weight:700;letter-spacing:.5px"><?php _e('UNLIMITED', 'phpinfo-wp'); ?></span>
-                                    <span style="font-size:12px;color:#666"> — <a href="https://phpinfowp.com/pricing" target="_blank"><?php _e('Upgrade to Unlimited', 'phpinfo-wp'); ?></a></span>
+                                    <span style="font-size:12px;color:#666"> - <a href="https://phpinfowp.com/pricing" target="_blank"><?php _e('Upgrade to Unlimited', 'phpinfo-wp'); ?></a></span>
                                 <?php endif; ?>
                             </label>
                         </fieldset>

@@ -21,6 +21,8 @@ class Phpinfo_WP_EOL {
         '8.2' => '2026-12-31',
         '8.3' => '2027-12-31',
         '8.4' => '2028-12-31',
+        '8.5' => '2029-12-31',
+        '8.6' => '2030-12-31',
     ];
 
     public static function minor(): string {
@@ -49,7 +51,7 @@ class Phpinfo_WP_EOL {
         return ['status' => $state, 'eol' => $eol, 'days' => $days, 'minor' => $minor];
     }
 
-    // Shown on every admin page — free feature, drives urgency
+    // Shown on every admin page - free feature, drives urgency
     public static function admin_notice(): void {
         $s = self::status();
         if ($s['status'] === 'ok' || $s['status'] === 'unknown') return;

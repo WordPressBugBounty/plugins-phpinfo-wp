@@ -65,7 +65,7 @@ $status_labels = [
     </table>
     <p class="description" style="margin-top:10px">
         <?php printf(
-            __('Source: %s — updated in each plugin release.', 'phpinfo-wp'),
+            __('Source: %s - updated in each plugin release.', 'phpinfo-wp'),
             '<a href="https://www.php.net/supported-versions.php" target="_blank">php.net/supported-versions</a>'
         ); ?>
     </p>
@@ -81,13 +81,13 @@ $status_labels = [
                     <?php _e('Before you upgrade, scan every plugin and theme for compatibility with your target PHP version. Save snapshots, monitor changes, and email yourself a digest.', 'phpinfo-wp'); ?>
                 </p>
                 <ul class="phpinfowp-eol-upsell-list">
-                    <li><strong><?php _e('PHP Compatibility Scanner', 'phpinfo-wp'); ?></strong> — <?php _e('find breaking changes across all plugins/themes', 'phpinfo-wp'); ?></li>
-                    <li><strong><?php _e('Config Snapshots', 'phpinfo-wp'); ?></strong> — <?php _e('diff php.ini before and after the upgrade', 'phpinfo-wp'); ?></li>
-                    <li><strong><?php _e('Audit Report', 'phpinfo-wp'); ?></strong> — <?php _e('single-page PDF for clients or your records', 'phpinfo-wp'); ?></li>
-                    <li><strong><?php _e('Email Alerts', 'phpinfo-wp'); ?></strong> — <?php _e('get warned 90/30/7 days before any PHP EOL', 'phpinfo-wp'); ?></li>
+                    <li><strong><?php _e('PHP Compatibility Scanner', 'phpinfo-wp'); ?></strong> - <?php _e('find breaking changes across all plugins/themes', 'phpinfo-wp'); ?></li>
+                    <li><strong><?php _e('Config Snapshots', 'phpinfo-wp'); ?></strong> - <?php _e('diff php.ini before and after the upgrade', 'phpinfo-wp'); ?></li>
+                    <li><strong><?php _e('Audit Report', 'phpinfo-wp'); ?></strong> - <?php _e('single-page PDF for clients or your records', 'phpinfo-wp'); ?></li>
+                    <li><strong><?php _e('Email Alerts', 'phpinfo-wp'); ?></strong> - <?php _e('get warned 90/30/7 days before any PHP EOL', 'phpinfo-wp'); ?></li>
                 </ul>
                 <a href="https://phpinfowp.com/pricing" target="_blank" class="phpinfowp-upgrade-cta">
-                    <?php _e('Upgrade safely — Get Pro &rarr;', 'phpinfo-wp'); ?>
+                    <?php _e('Upgrade safely - Get Pro &rarr;', 'phpinfo-wp'); ?>
                 </a>
             </div>
         </div>

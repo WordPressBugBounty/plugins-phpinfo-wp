@@ -76,18 +76,18 @@ class Phpinfo_WP_Upgrade_Notice {
             '7.0.1' => [
                 'headline' => 'Quality-of-life fix for Config Grader auto-fix.',
                 'bullets'  => [
-                    '<strong>New:</strong> when the Config Grader auto-fix writes a directive but your host silently overrides it, you\'ll now see a red warning card on the Grader page showing exactly which directives weren\'t honored, what we wrote, and what PHP reports — no more "Applied!" notices for changes that didn\'t actually apply.',
+                    '<strong>New:</strong> when the Config Grader auto-fix writes a directive but your host silently overrides it, you\'ll now see a red warning card on the Grader page showing exactly which directives weren\'t honored, what we wrote, and what PHP reports - no more "Applied!" notices for changes that didn\'t actually apply.',
                     '<strong>Improved:</strong> auto-fix success notice now mentions the 5-minute <code>.user.ini</code> cache delay.',
                 ],
                 'cta_url'   => 'https://wordpress.org/plugins/phpinfo-wp/#developers',
                 'cta_label' => 'See full changelog',
             ],
             '7.0.0' => [
-                'headline' => 'Major release — full WordPress site-health & server-audit suite, WP 7.0 ready.',
+                'headline' => 'Major release - full WordPress site-health & server-audit suite, WP 7.0 ready.',
                 'bullets'  => [
                     '<strong>New free tools:</strong> PHP EOL Timeline, Config Grader summary, Troubleshooting Mode, PHP Compatibility Scanner, admin-bar health scoreboard, dashboard widget.',
                     '<strong>New Pro tools:</strong> one-click Config Auto-Fix, Security Headers, SSL Monitor, OPcache dashboard, Error Log viewer, white-label PDF audit reports, email alerts.',
-                    '<strong>WordPress 7.0 integration:</strong> exposes 6 audit abilities via the new Abilities API for AI assistants, and adds an <code>Explain with AI</code> button on failing Config Grader checks (uses core AI Client + Connectors API — no keys handled here).',
+                    '<strong>WordPress 7.0 integration:</strong> exposes 6 audit abilities via the new Abilities API for AI assistants, and adds an <code>Explain with AI</code> button on failing Config Grader checks (uses core AI Client + Connectors API - no keys handled here).',
                     'Repositioned as a maintained alternative to the abandoned Health Check & Troubleshooting plugin.',
                 ],
                 'cta_url'   => 'https://phpinfowp.com',
@@ -98,7 +98,7 @@ class Phpinfo_WP_Upgrade_Notice {
         if (isset($catalog[$new_version])) return $catalog[$new_version];
 
         // For any future version we haven't written copy for yet, return
-        // empty so WordPress just shows its default message — no broken
+        // empty so WordPress just shows its default message - no broken
         // placeholder.
         return [];
     }

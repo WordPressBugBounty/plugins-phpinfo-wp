@@ -117,7 +117,7 @@ class Phpinfo_WP_Mail_Check {
                     'value'    => $txt,
                     'strict'   => $strict,
                     'soft'     => $soft,
-                    'warning'  => (!$strict && !$soft) ? 'SPF has no "all" mechanism — policy is undefined.' : null,
+                    'warning'  => (!$strict && !$soft) ? 'SPF has no "all" mechanism - policy is undefined.' : null,
                 ];
             }
         }
@@ -137,7 +137,7 @@ class Phpinfo_WP_Mail_Check {
                     'present' => true,
                     'value'   => $txt,
                     'policy'  => $policy,
-                    'warning' => $policy === 'none' ? 'DMARC policy is "none" — no enforcement, monitoring only.' : null,
+                    'warning' => $policy === 'none' ? 'DMARC policy is "none" - no enforcement, monitoring only.' : null,
                 ];
             }
         }

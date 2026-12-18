@@ -118,16 +118,16 @@ class Phpinfo_WP_SSL {
         return [
             'host'       => $host,
             'cn'         => $c['Subject'] ?? $host,
-            'issuer'     => $c['Issuer'] ?? '—',
-            'issued'     => $issued ? gmdate('Y-m-d', $issued) : '—',
-            'expiry'     => $expiry ? gmdate('Y-m-d', $expiry) : '—',
+            'issuer'     => $c['Issuer'] ?? '-',
+            'issued'     => $issued ? gmdate('Y-m-d', $issued) : '-',
+            'expiry'     => $expiry ? gmdate('Y-m-d', $expiry) : '-',
             'expiry_ts'  => $expiry,
             'days'       => $days,
             'status'     => self::_status($days),
             'sans'       => [],
-            'sig_alg'    => '—',
-            'serial'     => '—',
-            'key_size'   => '—',
+            'sig_alg'    => '-',
+            'serial'     => '-',
+            'key_size'   => '-',
             'error'      => null,
         ];
     }
@@ -146,12 +146,12 @@ class Phpinfo_WP_SSL {
         }
 
         $cn     = $info['subject']['CN'] ?? $host;
-        $issuer = $info['issuer']['O']   ?? ($info['issuer']['CN'] ?? '—');
+        $issuer = $info['issuer']['O']   ?? ($info['issuer']['CN'] ?? '-');
         $sig_alg = $info['signatureTypeSN'] ?? ($info['signatureTypeLN'] ?? 'SHA-256');
-        $serial  = $info['serialNumberHex'] ?? ($info['serialNumber'] ?? '—');
+        $serial  = $info['serialNumberHex'] ?? ($info['serialNumber'] ?? '-');
 
         $pub_key = openssl_pkey_get_public($cert);
-        $key_size = '—';
+        $key_size = '-';
         if ($pub_key) {
             $key_details = openssl_pkey_get_details($pub_key);
             if (!empty($key_details['bits'])) {
@@ -164,8 +164,8 @@ class Phpinfo_WP_SSL {
             'host'       => $host,
             'cn'         => $cn,
             'issuer'     => $issuer,
-            'issued'     => $issued ? gmdate('Y-m-d', $issued) : '—',
-            'expiry'     => $expiry ? gmdate('Y-m-d', $expiry) : '—',
+            'issued'     => $issued ? gmdate('Y-m-d', $issued) : '-',
+            'expiry'     => $expiry ? gmdate('Y-m-d', $expiry) : '-',
             'expiry_ts'  => $expiry,
             'days'       => $days,
             'status'     => self::_status($days),

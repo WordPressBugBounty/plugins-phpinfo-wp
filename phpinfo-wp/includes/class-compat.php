@@ -14,7 +14,7 @@ class Phpinfo_WP_Compat {
         return [
             'func_exact' => [
                 'split'                => ['name' => 'split()', 'in' => '5.3', 'out' => '7.0', 'severity' => 'removed', 'fix' => 'Use preg_split() or explode()'],
-                'sql_regcase'          => ['name' => 'sql_regcase()', 'in' => '5.3', 'out' => '7.0', 'severity' => 'removed', 'fix' => 'No replacement — build the pattern manually'],
+                'sql_regcase'          => ['name' => 'sql_regcase()', 'in' => '5.3', 'out' => '7.0', 'severity' => 'removed', 'fix' => 'No replacement - build the pattern manually'],
                 'create_function'      => ['name' => 'create_function()', 'in' => '7.2', 'out' => '8.0', 'severity' => 'removed', 'fix' => 'Use anonymous functions (closures)'],
                 'each'                 => ['name' => 'each()', 'in' => '7.2', 'out' => '8.0', 'severity' => 'removed', 'fix' => 'Use foreach()'],
                 'get_magic_quotes_gpc' => ['name' => 'get_magic_quotes_gpc()', 'in' => '7.4', 'out' => '8.0', 'severity' => 'removed', 'fix' => 'Always returns false in 7.4+; remove the call'],
@@ -44,7 +44,7 @@ class Phpinfo_WP_Compat {
             'special' => [
                 'real_cast'  => ['name' => '(real) cast', 'in' => '7.4', 'out' => '8.0', 'severity' => 'removed', 'fix' => 'Use (float) instead'],
                 'dollar_brace'=>['name' => '${var} string interpolation', 'in' => '8.2', 'out' => null, 'severity' => 'deprecated', 'fix' => 'Use {$var} syntax'],
-                'short_open' => ['name' => 'Short open tag <?', 'in' => '7.4', 'out' => null, 'severity' => 'deprecated', 'fix' => 'Use <?php — short_open_tag may be off'],
+                'short_open' => ['name' => 'Short open tag <?', 'in' => '7.4', 'out' => null, 'severity' => 'deprecated', 'fix' => 'Use <?php - short_open_tag may be off'],
             ]
         ];
     }
@@ -364,7 +364,7 @@ class Phpinfo_WP_Compat {
                 'badge_color' => '#b45309',
                 'badge_text'  => sprintf(_n('%d DEPR', '%d DEPR', $total_deprecated, 'phpinfo-wp'), $total_deprecated),
                 'plugin_color'=> '#b45309',
-                'title'       => sprintf(__('Deprecation notices only — safe to upgrade to PHP %s', 'phpinfo-wp'), esc_html($result['target'] ?? '')),
+                'title'       => sprintf(__('Deprecation notices only - safe to upgrade to PHP %s', 'phpinfo-wp'), esc_html($result['target'] ?? '')),
             ];
         }
 
@@ -595,7 +595,7 @@ class Phpinfo_WP_Compat {
 
         printf(
             '<br><span style="display:inline-block;margin-top:8px;padding:6px 10px;background:#fcf0f1;border-left:3px solid #d63638;color:#7a1a1a;font-weight:600">' .
-            '⚠ This update requires PHP %s but your site runs PHP %s — installing it will likely break the plugin. ' .
+            '⚠ This update requires PHP %s but your site runs PHP %s - installing it will likely break the plugin. ' .
             '<a href="%s" style="color:#7a1a1a;text-decoration:underline" target="_blank">%s</a>' .
             '</span>',
             esc_html($req_php),

@@ -9,7 +9,7 @@ $msg_type        = 'success';
 
 if ($is_pro && isset($_POST['phpinfowp_opcache_reset']) && check_admin_referer('phpinfowp_opcache_nonce')) {
     $ok       = Phpinfo_WP_OPcache::reset();
-    $message  = $ok ? 'OPcache cleared successfully.' : 'Could not clear OPcache — function not available.';
+    $message  = $ok ? 'OPcache cleared successfully.' : 'Could not clear OPcache - function not available.';
     $msg_type = $ok ? 'success' : 'error';
 }
 
@@ -51,7 +51,7 @@ $s = Phpinfo_WP_OPcache::status();
                     ⚡ <?php _e('OPcache is not available on this server', 'phpinfo-wp'); ?>
                 </strong>
                 <p style="margin:4px 0 0; color:#555870; font-size:12.5px; line-height:1.5;">
-                    <?php _e('Ask your host to enable the <code>opcache</code> PHP extension — it is free and reduces PHP CPU load by 50%–80%.', 'phpinfo-wp'); ?>
+                    <?php _e('Ask your host to enable the <code>opcache</code> PHP extension - it is free and reduces PHP CPU load by 50%–80%.', 'phpinfo-wp'); ?>
                 </p>
             </div>
             <div>
@@ -121,7 +121,7 @@ $s = Phpinfo_WP_OPcache::status();
                     <?php if ($s['full']): ?>
                         <div class="phpinfowp-opcache-warn-banner">
                             <span class="dashicons dashicons-warning" style="font-size:16px; width:16px; height:16px;"></span>
-                            <span><?php _e('Buffer Full — increase <code>opcache.memory_consumption</code>', 'phpinfo-wp'); ?></span>
+                            <span><?php _e('Buffer Full - increase <code>opcache.memory_consumption</code>', 'phpinfo-wp'); ?></span>
                         </div>
                     <?php endif; ?>
                 </div>

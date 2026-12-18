@@ -5,7 +5,7 @@ class Phpinfo_WP_DB_Health {
 
     const OPT_CACHE = 'phpinfowp_db_health_cache';
 
-    // MySQL EOL dates — https://endoflife.date/mysql
+    // MySQL EOL dates - https://endoflife.date/mysql
     /**
      * @var mixed[]
      */
@@ -18,7 +18,7 @@ class Phpinfo_WP_DB_Health {
         '8.3'  => '2024-07-31',
         '8.4'  => '2032-04-30',
     ];
-    // MariaDB EOL dates — https://endoflife.date/mariadb
+    // MariaDB EOL dates - https://endoflife.date/mariadb
     /**
      * @var mixed[]
      */

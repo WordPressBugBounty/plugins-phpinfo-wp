@@ -1,7 +1,7 @@
 {
   "$schema": "https://playground.wordpress.net/blueprint-schema.json",
   "meta": {
-    "title": "phpinfo() WP — Site Health, PHP Compatibility & Server Audit",
+    "title": "phpinfo() WP - Site Health, PHP Compatibility & Server Audit",
     "description": "Modern WordPress site health, PHP compatibility scanner, troubleshooting mode, and config audit. A maintained, in-admin alternative to Health Check.",
     "author": "Exeebit",
     "categories": [

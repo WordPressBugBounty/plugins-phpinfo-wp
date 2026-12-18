@@ -5,7 +5,7 @@ if (!current_user_can('manage_options')) wp_die(__('Unauthorized.', 'phpinfo-wp'
 $is_pro = Phpinfo_WP_License::is_valid();
 
 if (!$is_pro) {
-    // Free tier — show grade + counts only, gate the details
+    // Free tier - show grade + counts only, gate the details
     $summary = Phpinfo_WP_Config_Grader::summary();
     $score   = $summary['score'];
     $grade   = $summary['grade'];
@@ -119,7 +119,7 @@ if (!$is_pro) {
                 <span class="dashicons dashicons-admin-settings" style="font-size:36px; width:36px; height:36px; color:#6366f1; display:inline-block; margin-bottom:10px;"></span>
                 <h3 style="margin:0 0 8px; font-size:19px; font-weight:700; color:#0f172a;"><?php _e('See Every Failing Directive & How to Fix It', 'phpinfo-wp'); ?></h3>
                 <p style="margin:0 0 16px; font-size:13.5px; color:#475569; line-height:1.5;">
-                    <?php _e('Pro unlocks the full breakdown across Performance, Security, OPcache, and Session categories — with exact recommended values, benchmark explanations, and 1-click auto-fixes.', 'phpinfo-wp'); ?>
+                    <?php _e('Pro unlocks the full breakdown across Performance, Security, OPcache, and Session categories - with exact recommended values, benchmark explanations, and 1-click auto-fixes.', 'phpinfo-wp'); ?>
                 </p>
                 <div style="text-align:left; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:14px 16px; margin:0 0 20px; font-size:12.5px; color:#334155; line-height:1.6; display:flex; flex-direction:column; gap:8px;">
                     <div style="display:flex; align-items:flex-start; gap:8px;">
@@ -159,7 +159,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $mins   = $settle > 60 ? ceil($settle / 60) . ' minute' . (ceil($settle / 60) === 1.0 ? '' : 's') : $settle . ' seconds';
             $fix_notice = 'Wrote ' . count($res['applied']) . ' directive(s) to <code>' . esc_html(basename($res['file'])) . '</code>: ' . esc_html(implode(', ', $res['applied'])) . '. '
                 . ($res['mode'] === 'userini'
-                    ? '<br>New values activate once the <code>.user.ini</code> cache clears — about <strong>' . esc_html($mins) . '</strong>. We\'ll automatically re-check for host overrides after that; nothing to do until then.'
+                    ? '<br>New values activate once the <code>.user.ini</code> cache clears - about <strong>' . esc_html($mins) . '</strong>. We\'ll automatically re-check for host overrides after that; nothing to do until then.'
                     : '<br>New values activate on the next page load. We\'ll re-check for host overrides shortly.');
         } else {
             $fix_notice = $res['error'] ?? 'Auto-fix failed.';
@@ -268,7 +268,7 @@ if ($active_settle_notice && !$is_settle_dismissed && $fix_notice_type !== 'erro
         $settle_banner_html = sprintf(__('Wrote %d directive(s) to <code>%s</code>: %s.', 'phpinfo-wp'), $applied_count, $file_name, $applied_names);
         if ($mode === 'userini') {
             $settle_banner_html .= '<br>' . sprintf(
-                __('New values activate once the <code>.user.ini</code> cache clears — about <strong><span class="piwp-autofix-countdown-time">%s</span></strong>. We\'ll automatically re-check for host overrides after that; nothing to do until then.', 'phpinfo-wp'),
+                __('New values activate once the <code>.user.ini</code> cache clears - about <strong><span class="piwp-autofix-countdown-time">%s</span></strong>. We\'ll automatically re-check for host overrides after that; nothing to do until then.', 'phpinfo-wp'),
                 esc_html($mins_str)
             );
         } else {
@@ -817,7 +817,7 @@ if ($active_settle_notice && !$is_settle_dismissed && $fix_notice_type !== 'erro
                 <h3 class="phpinfowp-cg-cross-heading">
                     <span class="dashicons dashicons-warning" style="color:#dba617"></span>
                     <?php echo count($cross); ?> consistency issue<?php echo count($cross) === 1 ? '' : 's'; ?>
-                    <span class="phpinfowp-cg-cross-sub">— directives that contradict each other</span>
+                    <span class="phpinfowp-cg-cross-sub">- directives that contradict each other</span>
                 </h3>
                 <?php foreach ($cross as $x): ?>
                     <div class="phpinfowp-cg-cross-row">
@@ -932,7 +932,7 @@ if ($active_settle_notice && !$is_settle_dismissed && $fix_notice_type !== 'erro
                                     $diag_method = $target_info['mode'] === 'htaccess' ? '.htaccess (php_value)' : '.user.ini';
                                     $diag_file   = $target_info['file'] ?? '';
                                     $diag_text   = sprintf(
-                                        "Directive: %s\nValue attempted: %s\nValue observed after write: %s\nMethod: phpinfo() WP wrote via %s\nFile: %s\nTimestamp: %s UTC\n\nEmprical conclusion: phpinfo() WP attempted to write this value and the server explicitly rejected it. This is not a plugin limitation — your hosting environment is enforcing a ceiling on this directive. Please update your server-level php.ini or pool configuration to allow this value.",
+                                        "Directive: %s\nValue attempted: %s\nValue observed after write: %s\nMethod: phpinfo() WP wrote via %s\nFile: %s\nTimestamp: %s UTC\n\nEmprical conclusion: phpinfo() WP attempted to write this value and the server explicitly rejected it. This is not a plugin limitation - your hosting environment is enforcing a ceiling on this directive. Please update your server-level php.ini or pool configuration to allow this value.",
                                         $o['key'],
                                         $o['expected'],
                                         $o['actual'] ?: '(empty/default)',
@@ -960,7 +960,7 @@ if ($active_settle_notice && !$is_settle_dismissed && $fix_notice_type !== 'erro
                             <?php _e('Why does this happen?', 'phpinfo-wp'); ?>
                         </strong>
                         <p style="margin:6px 0 0;color:#64748b;font-size:12.5px;line-height:1.5;">
-                            <?php _e('Web hosts set fixed limits on their servers to ensure stability across accounts. WordPress plugins cannot override these server-wide limits directly. Your site is already fully optimized — if you ever need higher limits, your hosting provider or server administrator can adjust them.', 'phpinfo-wp'); ?>
+                            <?php _e('Web hosts set fixed limits on their servers to ensure stability across accounts. WordPress plugins cannot override these server-wide limits directly. Your site is already fully optimized - if you ever need higher limits, your hosting provider or server administrator can adjust them.', 'phpinfo-wp'); ?>
                         </p>
                     </div>
 
@@ -1222,7 +1222,7 @@ jQuery(document).ready(function($) {
         }
     });
 
-    // Copy Diagnostic Report button — for host-blocked directives in the Locked tab
+    // Copy Diagnostic Report button - for host-blocked directives in the Locked tab
     $(document).on('click', '.piwp-copy-diagnostic', function() {
         var btn  = $(this);
         var text = btn.data('report');

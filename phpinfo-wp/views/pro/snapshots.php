@@ -176,7 +176,7 @@ if ($is_pro && $view_snap_id > 0) {
                             <label style="display:block;font-size:12px;margin-bottom:3px"><?php _e('From (older)', 'phpinfo-wp'); ?></label>
                             <select name="snap_a" class="phpinfowp-snap-select" style="width:100%;max-width:100%;padding-right:32px;">
                                 <?php foreach ($snapshots as $s): ?>
-                                    <option value="<?php echo esc_attr($s->id); ?>"><?php echo esc_html("#{$s->id} {$s->label} — {$s->created_at}"); ?></option>
+                                    <option value="<?php echo esc_attr($s->id); ?>"><?php echo esc_html("#{$s->id} {$s->label} - {$s->created_at}"); ?></option>
                                 <?php endforeach; ?>
                             </select>
                         </div>
@@ -184,7 +184,7 @@ if ($is_pro && $view_snap_id > 0) {
                             <label style="display:block;font-size:12px;margin-bottom:3px"><?php _e('To (newer)', 'phpinfo-wp'); ?></label>
                             <select name="snap_b" class="phpinfowp-snap-select" style="width:100%;max-width:100%;padding-right:32px;">
                                 <?php foreach ($snapshots as $i => $s): ?>
-                                    <option value="<?php echo esc_attr($s->id); ?>" <?php selected($i, 0); ?>><?php echo esc_html("#{$s->id} {$s->label} — {$s->created_at}"); ?></option>
+                                    <option value="<?php echo esc_attr($s->id); ?>" <?php selected($i, 0); ?>><?php echo esc_html("#{$s->id} {$s->label} - {$s->created_at}"); ?></option>
                                 <?php endforeach; ?>
                             </select>
                         </div>
@@ -220,8 +220,8 @@ if ($is_pro && $view_snap_id > 0) {
                             <tr class="diff-<?php echo esc_attr($item['type']); ?>">
                                 <td><span class="diff-badge diff-badge-<?php echo $item['type']; ?>"><?php echo strtoupper($item['type']); ?></span></td>
                                 <td><code><?php echo esc_html($item['key']); ?></code></td>
-                                <td><?php echo $item['old'] !== null ? '<code>' . esc_html($item['old']) . '</code>' : '—'; ?></td>
-                                <td><?php echo $item['new'] !== null ? '<code>' . esc_html($item['new']) . '</code>' : '—'; ?></td>
+                                <td><?php echo $item['old'] !== null ? '<code>' . esc_html($item['old']) . '</code>' : '-'; ?></td>
+                                <td><?php echo $item['new'] !== null ? '<code>' . esc_html($item['new']) . '</code>' : '-'; ?></td>
                             </tr>
                         <?php endforeach; ?>
                         </tbody>
@@ -233,7 +233,7 @@ if ($is_pro && $view_snap_id > 0) {
         <!-- Snapshot list -->
         <h2 style="margin-top:32px"><?php printf(__('Saved Snapshots (%d)', 'phpinfo-wp'), count($snapshots)); ?></h2>
         <?php if (empty($snapshots)): ?>
-            <p style="color:#666"><?php _e('No snapshots yet. Take one above — weekly auto-snapshots will accumulate here over time.', 'phpinfo-wp'); ?></p>
+            <p style="color:#666"><?php _e('No snapshots yet. Take one above - weekly auto-snapshots will accumulate here over time.', 'phpinfo-wp'); ?></p>
         <?php else: 
             $snap_per_page    = 15;
             $snap_total       = count($snapshots);
@@ -385,7 +385,7 @@ if ($is_pro && $view_snap_id > 0) {
                 }
 
                 modalTitle.textContent = 'Snapshot #' + id + ': ' + label;
-                modalSub.textContent = 'Recorded on ' + date + ' — safe historical snapshot';
+                modalSub.textContent = 'Recorded on ' + date + ' - safe historical snapshot';
                 modalTbody.innerHTML = '';
                 if (filterInput) filterInput.value = '';
 
